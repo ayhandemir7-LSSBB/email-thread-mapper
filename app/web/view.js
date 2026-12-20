@@ -13,6 +13,7 @@ function status(text="",error=false){
 function home(){
   generation++; busy=false; session=null; selected=null; reviewed=false;
   modal.close(); modal.replaceChildren(); status();
+  stage.inert=false;
   q("#mode").textContent="Local session";
   q("#clear").hidden=true;
   stage.innerHTML=`<section class="intro">
@@ -110,7 +111,7 @@ function renderPreview(){
   const {thread,ready}=session;
   stage.innerHTML=`<div class="heading"><div class="eyebrow">Source review · ${thread.messages.length} messages</div><h1>${esc(thread.subject)}</h1></div>
     <div class="review-grid"><div>${warnings()}${thread.messages.map(messageCard).join("")}</div>
-    <aside class="card"><h2>Check the history</h2><p>Check dates, senders and missing replies. Expand hidden history and export again if anything is missing.</p>
+    <aside class="card"><h2>Check the history</h2><p>Check dates, senders and missing replies. Remove identifiers before external analysis. Expand hidden history and export again if anything is missing.</p>
     <p>Analysis sends the displayed subject, senders, dates and message bodies to OpenAI. Usage may incur charges.</p>
     ${ready?`<label class="consent"><input type="checkbox" id="consent">I have permission to send this text to OpenAI for analysis.</label><button class="primary wide" id="analyse" disabled>Map this thread <span>→</span></button>`:`<p class="warning">For AI analysis, set OPENAI_API_KEY and restart. You can explore the example offline.</p><button class="primary wide" id="demo">Open example</button>`}
     <button class="ghost wide" id="again">Choose another thread</button></aside></div>`;
@@ -222,5 +223,5 @@ function bindReview(){
   q("#confirm").onclick=()=>{reviewed=true;renderMap();status("Brief confirmed for this session. Clear removes the current brief.")};
   if(!reviewed)status();
 }
-q("#clear").onclick=()=>{stage.inert=false;home()};
+q("#clear").onclick=home;
 home();

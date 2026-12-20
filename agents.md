@@ -13,6 +13,7 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
+node --test tests/plan.test.cjs
 python -m ruff check .
 python -m ruff format --check .
 python -m app

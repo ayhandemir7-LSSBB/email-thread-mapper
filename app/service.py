@@ -3,8 +3,6 @@
 import base64
 import os
 
-from pydantic import ValidationError
-
 from .analysis import example, extract
 from .intake import MAX_BYTES, IntakeError, Thread, read_thread
 
@@ -40,7 +38,7 @@ def exchange(request: dict) -> dict:
         raise IntakeError("Unknown action. Start again.")
     except IntakeError as exc:
         return {"error": str(exc)}
-    except (ValueError, ValidationError, KeyError):
+    except (ValueError, KeyError):
         return {
             "error": "Could not verify the input or its evidence. Check the source text and try again."
         }

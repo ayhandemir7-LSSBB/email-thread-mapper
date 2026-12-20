@@ -18,11 +18,15 @@ Select **Open example** to explore the fictional Main St grade crossing upgrade 
 
 The worked example puts all three open decisions with the City. A conversation with the City PM and City finance could address them together. Open the cited messages and check what they actually say. The utility confirms a permit is needed. The supplied emails alone do not prove whether anyone has applied.
 
+[Sample two-page PDF](examples/main-st.pdf) · [Same thread as text](examples/main-st.txt) · [Manual annotations](examples/main-st.json)
+
 ## Run locally
 
-Use Python 3.12. Run these commands from the repository root in a terminal on macOS or Linux.
+Use Python 3.12. Run these commands in a terminal on macOS or Linux with access to the private repository. Skip the first two commands if you are in the project directory.
 
 ```sh
+git clone --branch feature/thread-mapper-mvp https://github.com/ayhandemir7-LSSBB/email-thread-mapper.git
+cd email-thread-mapper
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -43,15 +47,19 @@ Open the local address printed in the terminal. The example and message preview 
 2. For optional analysis, approve sending the recovered text to OpenAI. Inspect cited messages alongside the suggested decisions.
 3. Correct owners, statuses, urgency and rough costs. Confirm the brief when it reflects your understanding. Clear the session when finished.
 
+Pilot limits are 12 MiB per file, 80 PDF pages, 180,000 characters and 300 messages. These are app settings. The parser recognises common English headers and warns when it cannot reconstruct the order.
+
 Scanned PDFs need a readable text layer. Password-protected PDFs require an unlocked copy. The app cannot recover messages omitted from the original export. All assessments require review.
 
 ## Data handling
 
 Start with the included fictional example. Use a closed, redacted thread only with permission. The local app is designed for in-memory processing. Enabling model analysis sends text to an external provider and can incur charges. Check applicable terms and processing locations before using confidential data. This is a local pilot, with no hosted service or inbox permissions.
 
+[Review the data flow and pilot checklist](docs/data-handling.md)
+
 ## Development
 
-Use a feature branch and follow [the acceptance criteria](project_structure.md). Install `requirements-dev.txt` and run `python -m pytest -q`. Offline tests verify the sample and code behaviour. They do not measure performance on real client threads.
+Use a feature branch and follow [the acceptance criteria](project_structure.md). Install `requirements-dev.txt` and run `python -m pytest -q`. Run `node --test tests/plan.test.cjs` to check the review and ranking logic. See [evaluation](docs/evaluation.md) for the manual rubric. Offline tests verify the sample and code behaviour. They do not measure performance on real client threads.
 
 The model is configurable. See OpenAI's [model documentation](https://developers.openai.com/api/docs/models/gpt-6-luna), [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) and [retirement schedule](https://developers.openai.com/api/docs/deprecations).
 

@@ -1,3 +1,4 @@
+import logging
 import os
 from pathlib import Path
 
@@ -26,6 +27,8 @@ def page():
 
 if __name__ == "__main__":
     load_dotenv(WEB.parent.parent / ".env")
+    for name in ("openai", "httpx", "httpx2"):
+        logging.getLogger(name).setLevel(logging.WARNING)
     page().launch(
         server_name="127.0.0.1",
         share=False,
