@@ -1,0 +1,36 @@
+# Local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python and tools
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+workbench_*.ipynb
+.ipynb_checkpoints/
+.DS_Store
+
+# Private source material and local runs
+*.pdf
+!examples/main-st.pdf
+*.eml
+*.msg
+*.mbox
+*.log
+.gradio/
+uploads/
+outputs/
+private/
+data/
+tmp/
