@@ -31,6 +31,8 @@ Use a fresh branch name for each new workstream. Start from the agreed base. Kee
 | `app/web/` | Gradio page, rail diagram, review controls and local browser state |
 | `app/__main__.py` | Local entry point |
 | `app/hosted.py`, `app/preview.py` | Public example, gated workspace and bounded parser process |
+| `app/access.py` | Owner password verification and optional guest codes |
+| `scripts/check_deployment.py` | Public and signed-in checks using a fictional fixture |
 | `examples/` | Fictional inputs and annotated reference |
 | `tests/` | Offline contract, regression and privacy checks |
 | `docs/`, `visuals/`, `pitch/` | Original product and design sources |
