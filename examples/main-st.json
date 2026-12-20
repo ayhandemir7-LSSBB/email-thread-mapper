@@ -1,0 +1,167 @@
+{
+  "title": "Main St grade crossing upgrade",
+  "main": {
+    "id": "Main",
+    "title": "Crossing upgrade",
+    "message_ids": [
+      "M1",
+      "M2"
+    ],
+    "status": "Blocked",
+    "reason": "Installation depends on the permit and the cost split.",
+    "owner": null,
+    "basis": "Inferred",
+    "gates_main": false,
+    "evidence": [
+      {
+        "message_id": "M2",
+        "quote": "Proposes new gates and a signal house upgrade"
+      },
+      {
+        "message_id": "M5",
+        "quote": "Can move it, needs a city permit"
+      },
+      {
+        "message_id": "M7",
+        "quote": "Who pays for the signal house?"
+      }
+    ]
+  },
+  "branches": [
+    {
+      "id": "A",
+      "title": "Utilities",
+      "message_ids": [
+        "M3",
+        "M5"
+      ],
+      "status": "Blocked",
+      "reason": "A city permit is needed. Filing is unconfirmed.",
+      "owner": "City PM",
+      "basis": "Inferred",
+      "gates_main": true,
+      "evidence": [
+        {
+          "message_id": "M5",
+          "quote": "Can move it, needs a city permit"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Track time",
+      "message_ids": [
+        "M4",
+        "M6"
+      ],
+      "status": "Decided",
+      "reason": "Night work agreed after the June timetable change.",
+      "owner": "Operator",
+      "basis": "Explicit",
+      "gates_main": false,
+      "evidence": [
+        {
+          "message_id": "M4",
+          "quote": "Needs 2 night work windows"
+        },
+        {
+          "message_id": "M6",
+          "quote": "OK after the June timetable change"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Cost split",
+      "message_ids": [
+        "M7",
+        "M8"
+      ],
+      "status": "Waiting",
+      "reason": "A breakdown was sent. The payer is still unclear.",
+      "owner": "City finance",
+      "basis": "Inferred",
+      "gates_main": true,
+      "evidence": [
+        {
+          "message_id": "M7",
+          "quote": "Who pays for the signal house?"
+        },
+        {
+          "message_id": "M8",
+          "quote": "Sent the cost breakdown"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "track_id": "A",
+      "action": "Request the utility relocation permit",
+      "owner": "City PM",
+      "state": "Open",
+      "basis": "Inferred",
+      "urgency": "High",
+      "cost": "$",
+      "evidence": [
+        {
+          "message_id": "M5",
+          "quote": "Can move it, needs a city permit"
+        }
+      ]
+    },
+    {
+      "track_id": "C",
+      "action": "Agree who pays for the signal house",
+      "owner": "City finance",
+      "state": "Open",
+      "basis": "Inferred",
+      "urgency": "High",
+      "cost": "$$$",
+      "evidence": [
+        {
+          "message_id": "M7",
+          "quote": "Who pays for the signal house?"
+        },
+        {
+          "message_id": "M8",
+          "quote": "Sent the cost breakdown"
+        }
+      ]
+    },
+    {
+      "track_id": "Main",
+      "action": "Approve the March 10 upgrade proposal",
+      "owner": "City PM",
+      "state": "Open",
+      "basis": "Inferred",
+      "urgency": "Medium",
+      "cost": "$$",
+      "evidence": [
+        {
+          "message_id": "M2",
+          "quote": "Proposes new gates and a signal house upgrade"
+        }
+      ]
+    },
+    {
+      "track_id": "B",
+      "action": "Allow night work after the June timetable change",
+      "owner": "Operator",
+      "state": "Decided",
+      "basis": "Explicit",
+      "urgency": null,
+      "cost": null,
+      "evidence": [
+        {
+          "message_id": "M4",
+          "quote": "Needs 2 night work windows"
+        },
+        {
+          "message_id": "M6",
+          "quote": "OK after the June timetable change"
+        }
+      ]
+    }
+  ]
+}
