@@ -126,3 +126,28 @@ def test_uncertain_date_does_not_invent_order():
     )
     assert thread.messages[0].sender == "A"
     assert any("Source order" in w for w in thread.warnings)
+
+
+def test_pdf_print_banner_and_footers():
+    data = make_pdf(
+        "Gmail - Crossing\nCrossing\n2 messages\nOperator <op@example.invalid> Wed, Mar 3, 2021 at 9:30 AM\nTo: team@example.invalid\nAgreed\nhttps://mail.google.com/mail/u/0/print 1/2",
+        "Gmail - Crossing\nCity <city@example.invalid> Tue, Mar 2, 2021 at 9:30 AM\nTo: op@example.invalid\nCan we proceed?\n2/2",
+    )
+    thread = read_thread("pdf", data)
+    assert thread.subject == "Crossing"
+    assert [m.body for m in thread.messages] == ["Can we proceed?", "Agreed"]
+    assert thread.messages[0].pages == [2]
+
+
+def test_pdf_outlook_without_colons():
+    data = make_pdf(
+        "Outlook\nCrossing\nFrom Operator\nDate Mar 10\nTo Team\nAgreed\nFrom: City PM\nSent: Mar 3\nMay we proceed?"
+    )
+    thread = read_thread("pdf", data)
+    assert thread.subject == "Crossing"
+    assert [m.sender for m in thread.messages] == ["City PM", "Operator"]
+
+
+def test_page_numbers_alone_are_not_text():
+    with pytest.raises(IntakeError, match="selectable"):
+        read_thread("pdf", make_pdf("Page 1 of 1"))

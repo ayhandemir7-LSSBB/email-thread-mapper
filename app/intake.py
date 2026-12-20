@@ -67,6 +67,65 @@ DIVIDER = re.compile(
 )
 
 
+def _print_lines(pages: list[str]) -> tuple[list[tuple[int, str]], str, list[str]]:
+    """Only remove recognisable print furniture. Keep the original page numbers."""
+    result = []
+    notes = []
+    subject = ""
+    printed_subject = re.compile(r"^(?:[\d/.,: \-APM]+\s+)?Gmail\s+-\s+(.+)$", re.I)
+    footer = re.compile(
+        r"^https://(?:mail\.google\.com|outlook\.(?:office|live)\.com)/\S+\s+\d+\s*/\s*\d+$", re.I
+    )
+    for n, page in enumerate(pages, 1):
+        content = []
+        rows = page.replace("\xa0", " ").splitlines()
+        for i, raw in enumerate(rows):
+            line = raw.strip()
+            if i < 2 and (heading := printed_subject.match(line)):
+                subject = subject or heading[1]
+                continue
+            if i >= len(rows) - 3 and (
+                re.fullmatch(r"(?:Page\s+)?\d+\s*(?:/|of)\s*\d+", line, re.I) or footer.match(line)
+            ):
+                continue
+            if line:
+                content.append(line)
+        if not content:
+            notes.append(f"Page {n} has no readable text. This history may be incomplete.")
+        # Outlook web printouts sometimes omit colons on a complete header group.
+        for j in range(len(content) - 1):
+            if content[j].startswith("From ") and content[j + 1].startswith(("Date ", "Sent ")):
+                for k in range(j, min(j + 6, len(content))):
+                    label, _, value = content[k].partition(" ")
+                    if label not in ("From", "Sent", "Date", "Subject", "To", "Cc", "Bcc"):
+                        break
+                    content[k] = f"{label}: {value}"
+        result.extend((n, line) for line in content)
+    if not result:
+        raise IntakeError("No selectable text found. Use a searchable PDF or paste the thread.")
+    # In a Gmail printout the subject and message count precede the first sender.
+    for i, (_, line) in enumerate(result[:10]):
+        if (
+            re.fullmatch(r"\d+ messages?", line, re.I)
+            and i + 1 < len(result)
+            and PRINTED.match(result[i + 1][1])
+        ):
+            if i:
+                subject = subject or result[i - 1][1]
+            result = result[i + 1 :]
+            break
+        if HEADER.match(line) or PRINTED.match(line):
+            break
+    if (
+        len(result) > 2
+        and result[0][1].lower() == "outlook"
+        and result[2][1].lower().startswith("from:")
+    ):
+        subject = subject or result[1][1]
+        result = result[2:]
+    return result, subject, notes
+
+
 def _pdf(data: bytes) -> list[str]:
     if not data.startswith(b"%PDF-"):
         raise IntakeError("This file is not a readable PDF. Save a fresh PDF with selectable text.")
@@ -153,7 +212,10 @@ def _start(lines: list[tuple[int, str]], i: int):
                 stamp, sender = match.groups()
                 return end, {"from": sender, "date": stamp.rstrip(",")}
     if len(value) < 800 and (printed := PRINTED.match(value)):
-        return i + 1, {"from": printed[1], "date": printed[2]}
+        end = i + 1
+        while end < len(lines) and lines[end][1].lower().startswith(("to:", "cc:", "bcc:")):
+            end += 1
+        return end, {"from": printed[1], "date": printed[2]}
     first = HEADER.match(value)
     if not first or first[1].lower() not in ("from", "sent", "date", "subject"):
         return None
@@ -198,20 +260,16 @@ def read_thread(kind: str, data: bytes) -> Thread:
         raise IntakeError("Choose PDF or EML, or paste the conversation.")
     if sum(map(len, pages)) > MAX_CHARS:
         raise IntakeError("The text is too long. Choose a shorter thread.")
-    notes = []
-    lines = []
-    for number, page in enumerate(pages, 1):
-        if not page.strip() and kind == "pdf":
-            notes.append(f"Page {number} has no readable text. This history may be incomplete.")
-        for raw in page.replace("\xa0", " ").splitlines():
-            line = re.sub(r"^(?:\s*>\s*)+", "", raw.strip())
-            if kind == "pdf" and re.fullmatch(r"(?:Page\s+)?\d+\s*(?:/|of)\s*\d+", line, re.I):
-                continue
-            lines.append((number, line))
+    if kind == "pdf":
+        source, subject, notes = _print_lines(pages)
+    else:
+        source = [(1, row.strip()) for row in pages[0].replace("\xa0", " ").splitlines()]
+        subject = ""
+        notes = []
+    lines = [(n, re.sub(r"^(?:\s*>\s*)+", "", line)) for n, line in source]
     messages = []
     seen = set()
     fields = {}
-    subject = ""
     start = 0
     body = []
 
