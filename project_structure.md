@@ -48,8 +48,8 @@
 | Language | English first | The director supplies other header formats |
 | Source coverage | Only the supplied history is available | Decisions live in attachments or separate threads |
 | Cost and urgency | Editable suggestions, unknown unless supported | The user defines bands and priority rules |
-| Hosting | Local pilot | Access controls and data processing are agreed |
+| Hosting | Local app plus a public fictional demo and an invitation-only Render workspace | Before expanding to additional people or sensitive data |
 
 ## Later
 
-Consider scanned-document OCR, Outlook MSG, Microsoft 365 or Gmail access, attachment extraction, export and hosted access after feedback. PDF **input** is part of M1. PDF **export** is a separate feature.
+Consider scanned-document OCR, Outlook MSG, Microsoft 365 or Gmail access, attachment extraction and export after feedback. PDF **input** is part of M1. PDF **export** is a separate feature.

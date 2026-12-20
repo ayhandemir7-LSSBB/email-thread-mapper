@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Email Thread Mapper</title>
+    <meta
+      name="description"
+      content="Follow eight emails about a rail crossing upgrade. See which decisions are holding up installation and who can move it forward."
+    />
+    <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/style.css" />
+    $script
+  </head>
+  <body id="mapper">
+    <div class="etm" data-mode="$mode" data-ready="$ready">
+      <header class="mast">
+        <a href="/" class="wordmark"
+          ><img width="38" height="38" src="/assets/icon.svg" alt="" />Email Thread Mapper</a
+        >
+        <div class="tools">
+          <span id="mode">$badge</span>
+          <button class="ghost" id="clear" hidden>Clear</button>
+          $controls
+        </div>
+      </header>
+      <div id="notice" role="status" aria-live="polite" hidden></div>
+      <main id="stage">$content</main>
+      <noscript>Enable JavaScript to explore the map and review messages.</noscript>
+      <dialog id="source" aria-label="Source message"></dialog>
+    </div>
+  </body>
+</html>
