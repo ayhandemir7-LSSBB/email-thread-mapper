@@ -125,3 +125,11 @@ body, .gradio-container {background:#f4f6f9!important}
  .etm .track:before,.etm .track:first-child:before{top:17px;left:-13px;width:14px}.etm .track h3:before,.etm .spine:after{display:none}
  .etm .outcome{min-height:0}.etm .mini{margin-top:24px}.etm .showcase{padding:16px}
 }
+.etm .edit{margin-left:auto;font-weight:650}
+.etm .outcome>.edit{margin-top:7px}
+.etm dialog h2{margin:8px 0 16px}
+.etm #correction{display:grid;gap:12px}
+.etm #correction label{display:grid;gap:5px;font-weight:610}
+.etm #correction :is(input,textarea,select){border-radius:8px;padding:9px 10px;font-weight:400;border:1px solid #b5c5d8;background:white;width:100%}
+.etm #correction textarea{min-height:84px;height:85px}
+.etm #correction .primary{padding:10px 18px;font-weight:600;border-radius:10px}

@@ -164,7 +164,7 @@ function renderMap(){
       <div class="line"><h2>Thread map</h2>${pill(blockers.length?"Blocked":main.status)}</div>
       <div class="spine"><div class="eyebrow">${esc(main.title)}</div>${stations(main)}</div>
       <div class="rails" style="--tracks:${Math.max(1,brief.branches.length)}">${brief.branches.map((t,i)=>lane(t,i+1)).join("")}</div>
-      <div class="terminus"><b>${esc(gate)}</b><p>${esc(main.reason)}</p><div class="meta">${esc(main.basis)} ${sourceButtons(main)} ${trackControl(0)}</div></div>
+      <div class="terminus"><b>${esc(gate)}</b><p>${esc(main.reason)}</p><div class="meta">${esc(main.owner||"Owner unknown")} · ${esc(main.basis)} ${sourceButtons(main)} ${trackControl(0)}</div></div>
     </div>
     <aside class="card decisions"><h2>Open decisions</h2>
       <p class="fine">Dependencies first, then urgency and rough cost. Confirm estimates before use.</p>
@@ -177,9 +177,50 @@ function renderMap(){
   bindReview();
 }
 
-function trackControl(){return ""}
-function decisionControl(){return ""}
-function reviewControl(){return ""}
-function bindReview(){}
+function trackControl(index){return `<button class="edit" data-track="${index}">Edit track</button>`}
+function decisionControl(index){return `<button class="edit" data-decision="${index}">Edit</button>`}
+function reviewControl(){
+  return `<p class="fine">${reviewed?"Confirmed for this session. Any change reopens the draft.":"Review inferred claims and missing owners. Changes stay in this session."}</p>
+   <button id="confirm" class="primary wide" ${reviewed?"disabled":""}>${reviewed?"Brief confirmed ✓":"Confirm brief"}</button>`;
+}
+function choices(field,label,values,current){
+  return `<label>${label}<select name="${field}">${values.map(v=>`<option value="${esc(v)}" ${current===v?"selected":""}>${esc(v||"Unknown")}</option>`).join("")}</select></label>`;
+}
+function edit(kind,index){
+  const brief=session.brief, {tracks}=plan(brief), decision=kind==="decision";
+  const item=decision?brief.decisions[index]:tracks[index];
+  const track=decision?tracks.find(t=>t.id===item.track_id):item;
+  const linked=brief.decisions.filter(d=>d.track_id===track.id);
+  const related=linked.length===1 && track!==brief.main;
+  modal.innerHTML=`<div class="eyebrow">Reviewer correction</div>
+    <h2>${esc(item.action||item.title)}</h2>
+    <form id="correction">
+      <label>${decision?"Decision owner":"Track owner"}<input name="owner" maxlength="180" value="${esc(item.owner)}" placeholder="Unknown"></label>
+      ${decision?choices("state","Decision",["Open","Decided"],item.state)+
+                 choices("urgency","Urgency",[null,"High","Medium","Low"],item.urgency)+
+                 choices("cost","Rough cost",[null,"$","$$","$$$"],item.cost):
+                 choices("status","Track status",["Unknown","Blocked","Waiting","Decided"],item.status)+
+                 `<label>Reason<textarea name="reason" maxlength="800" required>${esc(item.reason)}</textarea></label>`}
+      ${related?`<p class="fine">This track has one decision. Owner and resolution changes apply to both. Mark it decided only after confirmation.</p>`:""}
+      <div class="line"><button class="ghost" type="button" id="cancel">Cancel</button><button type="submit" class="primary">Save changes</button></div>
+    </form>`;
+  q("#cancel").onclick=()=>modal.close();
+  q("#correction").onsubmit=e=>{
+    e.preventDefault();
+    const fields=e.currentTarget.elements;
+    const value=name=>fields.namedItem(name).value.trim()||null;
+    const changes=decision?{state:value("state"),owner:value("owner"),urgency:value("urgency"),cost:value("cost")}:
+      {owner:value("owner"),status:value("status"),reason:value("reason")||track.reason};
+    revise(brief,kind,index,changes);
+    reviewed=false;modal.close();renderMap();
+  };
+  modal.showModal();
+}
+function bindReview(){
+  for(const b of root.querySelectorAll("[data-track]"))b.onclick=()=>edit("track",Number(b.dataset.track));
+  for(const b of root.querySelectorAll("[data-decision]"))b.onclick=()=>edit("decision",Number(b.dataset.decision));
+  q("#confirm").onclick=()=>{reviewed=true;renderMap();status("Brief confirmed for this session. Clear removes the current brief.")};
+  if(!reviewed)status();
+}
 q("#clear").onclick=()=>{stage.inert=false;home()};
 home();
