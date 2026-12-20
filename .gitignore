@@ -1,0 +1,16 @@
+# Secrets: never commit keys
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Scratch notebooks
+workbench_*.ipynb
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
