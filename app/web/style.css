@@ -785,3 +785,92 @@ body,
 .etm dialog .mail p {
   overflow-wrap: anywhere;
 }
+
+/* The public demo and invitation-only workspace share the local map. */
+body#mapper {
+  margin: 0;
+}
+.etm[data-mode] a {
+  color: var(--blue);
+  text-underline-offset: 3px;
+  font-weight: 640;
+}
+.etm[data-mode] a.wordmark,
+.etm[data-mode] a.ghost {
+  text-decoration: none;
+}
+.etm[data-mode] a.wordmark {
+  color: var(--navy);
+  font-weight: 720;
+  line-height: 1.15;
+}
+.etm[data-mode] a:focus-visible {
+  outline: 3px solid #4898ed;
+  outline-offset: 3px;
+}
+.etm[data-mode] .tools {
+  white-space: nowrap;
+}
+.etm[data-mode] .tools .ghost {
+  line-height: 1.35;
+}
+.etm .signin {
+  margin: clamp(32px, 8vh, 85px) auto;
+  max-width: 470px;
+  padding: clamp(22px, 4vw, 40px);
+  box-shadow: 0 12px 40px #1f4e8c0c;
+}
+.etm .signin h1 {
+  margin: 8px 0 12px;
+}
+.etm .signin form {
+  margin: 25px 0 18px;
+}
+.etm .signin label {
+  font-weight: 640;
+}
+.etm .signin input {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  border: 1px solid #96a9c2;
+  padding: 11px 13px;
+  border-radius: 9px;
+}
+.etm .signin .login-error {
+  color: #a52a21;
+  font-weight: 600;
+  font-size: 14px;
+}
+.etm .signin .explore {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 14px;
+}
+.etm .demo-guide {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  font-size: 14px;
+}
+.etm .demo-guide a {
+  white-space: nowrap;
+}
+@media (max-width: 500px) {
+  .etm[data-mode] .wordmark {
+    max-width: 165px;
+    font-size: 15px;
+  }
+  .etm[data-mode] .tools {
+    gap: 5px;
+  }
+  .etm[data-mode] .tools .ghost {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .etm[data-mode] .wordmark img {
+    width: 30px;
+    height: 30px;
+  }
+}

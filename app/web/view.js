@@ -1,5 +1,8 @@
-// Gradio passes the component root and the registered Python operations.
+// The Gradio component and the hosted adapter both supply element and server.
 const root = element.querySelector(".etm");
+const publicDemo = root.dataset.mode === "public";
+const workspace = root.dataset.mode === "workspace";
+const hosted = publicDemo || workspace;
 const q = (selector) => root.querySelector(selector);
 const stage = q("#stage"),
   modal = q("#source"),
@@ -30,7 +33,12 @@ function home() {
   modal.replaceChildren();
   status();
   stage.inert = false;
-  q("#mode").textContent = "Local session";
+  if (publicDemo) {
+    q("#clear").textContent = "Reset demo";
+    stage.replaceChildren();
+    return request({ op: "demo" });
+  }
+  q("#mode").textContent = workspace ? "Private workspace" : "Local session";
   q("#clear").hidden = true;
   stage.innerHTML = `<section class="intro">
    <div class="intake">
@@ -49,7 +57,18 @@ function home() {
       </div>
       <div id="text-panel" hidden><textarea id="paste" maxlength="180000" aria-label="Pasted thread" placeholder="Paste the expanded conversation with From, Date and Subject lines."></textarea></div>
       <button id="preview" class="primary wide" disabled>Review messages <span>→</span></button>
-      <p class="fine">Expand replies before saving. PDF text must be selectable. Preview runs locally. You decide whether to send text to OpenAI.</p>
+      <p class="fine">Expand replies before saving. PDF text must be selectable. ${
+        workspace
+          ? "Review sends your file or text to the app server in Frankfurt. Use only permitted, redacted material. The app does not save a thread history."
+          : "Preview runs locally. You decide whether to send text to OpenAI."
+      }</p>
+      ${
+        workspace
+          ? root.dataset.ready === "yes"
+            ? '<p class="fine">Sending extracted messages to OpenAI requires separate confirmation.</p>'
+            : '<p class="fine"><strong>Preview only.</strong> AI mapping is currently disabled. You can explore a complete map in the example.</p>'
+          : ""
+      }
     </div>
    </div>
    <div class="showcase">
@@ -79,7 +98,9 @@ function home() {
       selected = files[0];
     else status("Choose one nonempty PDF or EML up to 12 MiB.", true);
     q("#filename").textContent = selected?.name || "Choose a PDF or EML";
-    q("#hint").textContent = selected ? "Click to change file" : "or drop one file here · up to 12 MiB";
+    q("#hint").textContent = selected
+      ? "Click to change file"
+      : "or drop one file here · up to 12 MiB";
     ready();
   };
   pick.onclick = () => file.click();
@@ -114,8 +135,10 @@ function home() {
     const reader = new FileReader(),
       token = generation,
       kind = selected.name.split(".").pop().toLowerCase();
+    if (workspace) return request({ op: "preview", kind, content: selected });
     reader.onload = () => {
-      if (token === generation) request({ op: "preview", kind, content: reader.result.split(",")[1] });
+      if (token === generation)
+        request({ op: "preview", kind, content: reader.result.split(",")[1] });
     };
     reader.onerror = () => {
       if (token === generation) status("Could not read the file. Try pasting the thread.", true);
@@ -129,7 +152,9 @@ async function request(payload) {
   busy = true;
   stage.inert = true;
   q("#clear").hidden = false;
-  status(payload.op === "analyse" ? "Checking decisions against the messages…" : "Reading the thread…");
+  status(
+    payload.op === "analyse" ? "Checking decisions against the messages…" : "Reading the thread…",
+  );
   try {
     const result = await server.exchange(payload);
     if (token !== generation) return;
@@ -144,7 +169,12 @@ async function request(payload) {
     else renderPreview();
   } catch {
     if (token === generation)
-      status("Unable to load the brief. Check the local app and try again.", true);
+      status(
+        hosted
+          ? "Could not reach the server. Please try again."
+          : "Unable to load the brief. Check the local app and try again.",
+        true,
+      );
   } finally {
     if (token === generation) {
       stage.inert = false;
@@ -163,19 +193,19 @@ function messageCard(m) {
   return `<article class="mail"><small>${messageLabel(m)}</small><b>${esc(m.sender || "Unknown sender")}</b><p>${esc(m.body)}</p></article>`;
 }
 function renderPreview() {
-  q("#mode").textContent = "Local preview";
+  q("#mode").textContent = workspace ? "Private preview" : "Local preview";
   const { thread, ready } = session;
   stage.innerHTML = `<div class="heading"><div class="eyebrow">Source review · ${thread.messages.length} messages</div><h1>${esc(thread.subject)}</h1></div>
     <div class="review-grid"><div>${warnings()}${thread.messages.map(messageCard).join("")}</div>
     <aside class="card"><h2>Check the history</h2><p>Check dates, senders and missing replies. Remove identifiers before external analysis. Expand hidden history and export again if anything is missing.</p>
-    <p>Analysis sends the displayed subject, senders, dates and message bodies to OpenAI. Usage may incur charges.</p>
-    ${ready ? `<label class="consent"><input type="checkbox" id="consent">I have permission to send this text to OpenAI for analysis.</label><button class="primary wide" id="analyse" disabled>Map this thread <span>→</span></button>` : `<p class="warning">For AI analysis, set OPENAI_API_KEY and restart. You can explore the example offline.</p><button class="primary wide" id="demo">Open example</button>`}
+    ${ready ? `<p>Analysis sends the displayed subject, senders, dates and message bodies to OpenAI. Usage may incur charges.</p><label class="consent"><input type="checkbox" id="consent">I have permission to send this text to OpenAI for analysis.</label><button class="primary wide" id="analyse" disabled>Map this thread <span>→</span></button>` : `<p class="warning">${workspace ? "AI mapping is disabled for this workspace. No text was sent to OpenAI." : "For AI analysis, set OPENAI_API_KEY and restart. You can explore the example offline."}</p><button class="primary wide" id="demo">Open example</button>`}
     <button class="ghost wide" id="again">Choose another thread</button></aside></div>`;
   if (ready) {
     q("#consent").onchange = () => {
       q("#analyse").disabled = !q("#consent").checked;
     };
-    q("#analyse").onclick = () => request({ op: "analyse", thread, consent: q("#consent").checked });
+    q("#analyse").onclick = () =>
+      request({ op: "analyse", thread, consent: q("#consent").checked });
   } else q("#demo").onclick = () => request({ op: "demo" });
   q("#again").onclick = home;
 }
@@ -225,7 +255,8 @@ function renderMap() {
       <div class="meta">${d.state === "Open" ? `<span>Urgency ${esc(d.urgency || "unknown")}</span><span>Cost ${esc(d.cost || "unknown")}</span>` : ""}${sourceButtons(d)}
       ${decisionControl(brief.decisions.indexOf(d))}</div></div></article>`;
   };
-  stage.innerHTML = `<div class="heading"><div class="eyebrow">${reviewed ? "Confirmed" : "Draft"} · ${demo ? "Hand-mapped example" : "AI-assisted brief"} · ${thread.messages.length} messages</div><h1>${esc(brief.title)}</h1></div>
+  stage.innerHTML = `<div class="heading"><div class="eyebrow">${reviewed ? "Confirmed" : "Draft"} · ${demo ? "Hand-mapped example" : "AI-assisted brief"} · ${thread.messages.length} messages</div><h1>${esc(brief.title)}</h1>
+    ${publicDemo ? '<div class="demo-guide"><p>Explore a fictional thread. Select a message to read the evidence or edit a decision to see what changes.</p><a href="/assets/main-st.pdf" target="_blank" rel="noopener">View sample PDF ↗</a></div>' : ""}</div>
     ${demo ? "" : warnings()}<div class="summary"><div><small>Suggested next step</small><h2>${esc(next)}</h2>
       <p>${esc(open[0]?.action || gate)}</p></div><div class="count"><b>${open.length}</b> Open</div><div class="count"><b>${done.length}</b> Decided</div></div>
     <div class="map-grid"><div class="card board">
@@ -293,7 +324,12 @@ function edit(kind, index) {
     const fields = e.currentTarget.elements;
     const value = (name) => fields.namedItem(name).value.trim() || null;
     const changes = decision
-      ? { state: value("state"), owner: value("owner"), urgency: value("urgency"), cost: value("cost") }
+      ? {
+          state: value("state"),
+          owner: value("owner"),
+          urgency: value("urgency"),
+          cost: value("cost"),
+        }
       : { owner: value("owner"), status: value("status"), reason: value("reason") || track.reason };
     revise(brief, kind, index, changes);
     reviewed = false;
@@ -310,7 +346,11 @@ function bindReview() {
   q("#confirm").onclick = () => {
     reviewed = true;
     renderMap();
-    status("Brief confirmed for this session. Clear removes the current brief.");
+    status(
+      publicDemo
+        ? "Brief confirmed in this tab. Reset demo restores the original example."
+        : "Brief confirmed for this session. Clear removes the current brief.",
+    );
   };
   if (!reviewed) status();
 }

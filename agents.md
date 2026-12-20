@@ -4,7 +4,7 @@ Read [README.md](README.md), [the product brief](docs/project-idea.md) and [the 
 
 ## Stack and run commands
 
-Use Python 3.12, Gradio, pypdf, Pydantic and the official OpenAI Python SDK. Use GitHub with VS Code and Codex. Render is a possible later host. Set the model through `OPENAI_MODEL`. Check the official [model catalogue](https://developers.openai.com/api/docs/models) and [deprecations](https://developers.openai.com/api/docs/deprecations) before changing it.
+Use Python 3.12, Gradio locally, Starlette on Render, pypdf, Pydantic and the official OpenAI Python SDK. Use GitHub with VS Code and Codex. See [hosting](docs/hosting.md) for the pilot configuration. Set the model through `OPENAI_MODEL`. Check the official [model catalogue](https://developers.openai.com/api/docs/models) and [deprecations](https://developers.openai.com/api/docs/deprecations) before changing it.
 
 ```sh
 git status --short --branch
@@ -30,6 +30,7 @@ Use a fresh branch name for each new workstream. Start from the agreed base. Kee
 | `app/service.py` | Application operations and safe error messages |
 | `app/web/` | Gradio page, rail diagram, review controls and local browser state |
 | `app/__main__.py` | Local entry point |
+| `app/hosted.py`, `app/preview.py` | Public example, gated workspace and bounded parser process |
 | `examples/` | Fictional inputs and annotated reference |
 | `tests/` | Offline contract, regression and privacy checks |
 | `docs/`, `visuals/`, `pitch/` | Original product and design sources |

@@ -1,8 +1,4 @@
-beautifulsoup4==4.15.0
+-r requirements-hosted.txt
 gradio==6.34.0
 httpx[socks]==0.29.0
-openai==3.74.1
-pydantic==2.14.4
-pypdf==6.21.4
-python-dateutil==2.9.0.post0
 python-dotenv==1.2.4

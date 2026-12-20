@@ -2,7 +2,7 @@
 
 **Find the decision holding up a client project.** Turn a saved email thread into a one-page rail map with source messages, unresolved decisions and a suggested first call.
 
-[Try the example](#try-the-example) · [Run locally](#run-locally) · [Delivery cards](project_structure.md) · [Engineering guide](agents.md) · [Original brief](docs/project-idea.md)
+[Try the example](#try-the-example) · [Hosted pilot](#hosted-pilot) · [Run locally](#run-locally) · [Delivery cards](project_structure.md) · [Engineering guide](agents.md) · [Original brief](docs/project-idea.md)
 
 <p align="center">
   <img src="visuals/1-how-it-works.png" width="31%" alt="Original concept from intake to briefing">
@@ -14,18 +14,26 @@
 
 ## Try the example
 
-Select **Open example** to explore the fictional Main St grade crossing upgrade without an API key. Start with the permit and the funding question. The operator has agreed to night work, but those two dependencies still hold up installation.
+The public demo opens directly on the fictional Main St grade crossing upgrade. In the local app or private workspace, select **Open example**. No API key is needed. The operator has agreed to night work, but the permit and the funding question still hold up installation.
 
 The worked example puts all three open decisions with the City. A conversation with the City PM and City finance could address them together. Open the cited messages and check what they actually say. The utility confirms a permit is needed. The supplied emails alone do not prove whether anyone has applied.
 
 [Sample two-page PDF](examples/main-st.pdf) · [Same thread as text](examples/main-st.txt) · [Manual annotations](examples/main-st.json)
+
+## Hosted pilot
+
+The public link opens a fixed, hand-mapped conversation. Click **M5** to check the permit requirement. Edit the utility decision and mark it decided to see the remaining funding issue. **Reset demo** restores the original example. Changes stay in your tab.
+
+Choose **Sign in** to open the invitation-only workspace. Submitting a file or pasted text sends it to the app server in Frankfurt for preview. Only use permitted, redacted material. AI analysis is optional and requires separate confirmation. Sign out after use. Sessions end after four hours or when the instance restarts or sleeps.
+
+[Setup, access codes and pilot limits](docs/hosting.md) · [Data handling](docs/data-handling.md)
 
 ## Run locally
 
 Use Python 3.12. Run these commands in a terminal on macOS or Linux with access to the private repository. Skip the first two commands if you are in the project directory.
 
 ```sh
-git clone --branch feature/thread-mapper-mvp https://github.com/ayhandemir7-LSSBB/email-thread-mapper.git
+git clone https://github.com/ayhandemir7-LSSBB/email-thread-mapper.git
 cd email-thread-mapper
 python3.12 -m venv .venv
 source .venv/bin/activate
@@ -53,7 +61,7 @@ Scanned PDFs need a readable text layer. Password-protected PDFs require an unlo
 
 ## Data handling
 
-Start with the included fictional example. Use a closed, redacted thread only with permission. The local app is designed for in-memory processing. Enabling model analysis sends text to an external provider and can incur charges. Check applicable terms and processing locations before using confidential data. This is a local pilot, with no hosted service or inbox permissions.
+Start with the included fictional example. The local app previews content on your machine. The hosted workspace processes it on the server. Neither app connects to an inbox. Enabling model analysis sends text to an external provider and can incur charges. Check applicable terms and processing locations before using confidential data.
 
 [Review the data flow and pilot checklist](docs/data-handling.md)
 
