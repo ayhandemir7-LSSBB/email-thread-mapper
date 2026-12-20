@@ -12,7 +12,6 @@ from collections import defaultdict, deque
 from dataclasses import dataclass
 from pathlib import Path
 from string import Template
-from urllib.parse import parse_qs
 
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
@@ -23,6 +22,7 @@ from starlette.requests import Request
 from starlette.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from starlette.routing import Route
 
+from .access import Access
 from .analysis import EXAMPLES
 from .intake import MAX_BYTES, MAX_CHARS
 from .service import exchange
@@ -109,16 +109,8 @@ def fingerprint(thread: dict) -> bytes:
 def create_app() -> Starlette:
     for name in ("openai", "httpx", "httpx2", "pypdf"):
         logging.getLogger(name).setLevel(logging.CRITICAL + 1)
-    # Random per-member codes, provisioned only in the service environment.
-    invites = {
-        key: value.strip().encode()
-        for key, value in os.environ.items()
-        if (key == "MAPPER_ACCESS_CODE" or key.startswith("MAPPER_GUEST_"))
-        and 24 <= len(value.strip()) <= 128
-        and value.isascii()
-    }
-    if "MAPPER_ACCESS_CODE" not in invites:
-        raise RuntimeError("Set a random MAPPER_ACCESS_CODE of at least 24 characters.")
+    access = Access()
+    login_slot = asyncio.Lock()
     sessions: dict[str, Session] = {}
     events: dict[str, deque[float]] = defaultdict(deque)
     preview_slot, analysis_slot = asyncio.Lock(), asyncio.Lock()
@@ -127,6 +119,8 @@ def create_app() -> Starlette:
         raise RuntimeError("The bundled example failed validation.")
     layout = Template((WEB / "hosted.html").read_text(encoding="utf-8"))
     login_form = (WEB / "login.html").read_text(encoding="utf-8")
+    login_form = login_form.replace("{{password_hidden}}", "" if access.has_password else "hidden")
+    login_form = login_form.replace("{{code_open}}", "" if access.has_password else "open")
     bundle = "\n".join(
         (WEB / filename).read_text(encoding="utf-8")
         for filename in ("hosted.js", "plan.js", "view.js")
@@ -197,16 +191,18 @@ def create_app() -> Starlette:
             consume("login", 30, 60)
         except HTTPException:
             return page("login", "Too many attempts. Try again in a minute.", 429)
-        raw = await body(request, 1024)
-        try:
-            code = parse_qs(raw.decode(), max_num_fields=3).get("code", [""])[0].strip().encode()
-        except ValueError:
-            code = b""
-        member = next(
-            (name for name, secret in invites.items() if secrets.compare_digest(code, secret)), None
-        )
+        raw = await body(request, 4096)
+        if not raw.startswith(b"code="):
+            try:
+                consume("password", 6, 60)
+            except HTTPException:
+                return page("login", "Too many attempts. Try again in a minute.", 429)
+        if login_slot.locked():
+            return page("login", "Sign-in is busy. Please try again in a moment.", 429)
+        async with login_slot:
+            member = await run_in_threadpool(access.verify, raw)
         if not member:
-            return page("login", "That code didn’t work. Check it and try again.", 401)
+            return page("login", "Check your sign-in details and try again.", 401)
         session(request)
         sessions.pop(request.cookies.get(COOKIE, ""), None)
         if len(sessions) >= 128:

@@ -874,3 +874,22 @@ body#mapper {
     height: 30px;
   }
 }
+.etm .signin label {
+  display: block;
+  margin-top: 14px;
+}
+.etm .signin .login-error:empty {
+  display: none;
+}
+.etm .signin details {
+  border-top: 1px solid var(--border);
+  padding: 14px 0 2px;
+  color: var(--blue);
+}
+.etm .signin details form {
+  margin: 10px 0 16px;
+  color: var(--navy);
+}
+.etm .signin summary {
+  cursor: pointer;
+}

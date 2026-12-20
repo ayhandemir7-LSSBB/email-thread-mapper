@@ -1,24 +1,27 @@
 <section class="signin card">
   <div class="eyebrow">Private workspace</div>
   <h1>Sign in</h1>
-  <p>Enter your access code to review a PDF, an EML file or pasted emails.</p>
-  <form method="post" action="/login">
-    <label for="code">Access code</label>
-    <input
-      id="code"
-      name="code"
-      type="password"
-      maxlength="128"
-      required
-      autocomplete="current-password"
-      spellcheck="false"
-    />
-    <p class="login-error" role="alert">{{error}}</p>
-    <button class="primary wide" type="submit">Open workspace <span>→</span></button>
+  <p>Review a PDF, an EML file or pasted emails.</p>
+  <p class="login-error" role="alert">{{error}}</p>
+  <form method="post" action="/login" {{password_hidden}}>
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" required maxlength="128"
+      autocomplete="username" spellcheck="false" autocapitalize="none" autocorrect="off" />
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" required maxlength="256"
+      autocomplete="current-password" />
+    <button class="primary wide" type="submit">Sign in <span>→</span></button>
   </form>
-  <p class="fine">
-    Only use redacted conversations you have permission to share. Preview sends the content to the
-    server in Frankfurt. AI analysis requires a separate confirmation.
-  </p>
-  <a class="explore" href="/">Explore the fictional example without a code</a>
+  <details {{code_open}}>
+    <summary>Use an access code</summary>
+    <form method="post" action="/login">
+      <label for="code">Access code</label>
+      <input id="code" name="code" type="password" maxlength="128" required
+        autocomplete="off" spellcheck="false" />
+      <button class="primary wide" type="submit">Open workspace <span>→</span></button>
+    </form>
+  </details>
+  <p class="fine">Use only redacted conversations you have permission to share. Preview sends
+    the content to the server in Frankfurt. AI analysis requires separate confirmation.</p>
+  <a class="explore" href="/">Explore the fictional example without signing in</a>
 </section>
