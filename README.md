@@ -1,47 +1,62 @@
 # Email Thread Mapper
 
-Turn one long, multi-stakeholder email thread into a one-page track map: how the topic moved and split, where it got stuck, which decisions were made, which are still open and who owns them, and the fastest way to unblock it.
+**Find the decision holding up a client project.** Turn a saved email thread into a one-page rail map with source messages, unresolved decisions and a suggested first call.
 
-**Status:** idea and pitch ready (December 2026). Build starts next.
+[Try the example](#try-the-example) · [Run locally](#run-locally) · [Delivery cards](project_structure.md) · [Engineering guide](agents.md) · [Original brief](docs/project-idea.md)
 
-<p>
-  <img src="visuals/1-how-it-works.png" width="240" alt="How it works: send the thread, the app reads all of it, you get one clear page">
-  <img src="visuals/2-thread-map.png" width="240" alt="Example thread drawn as a track map with side topics, signals and a stopped main line">
-  <img src="visuals/3-unblock-plan.png" width="240" alt="Example unblock plan: open decisions ranked by owner, urgency and rough cost">
+<p align="center">
+  <img src="visuals/1-how-it-works.png" width="31%" alt="Original concept from intake to briefing">
+  <img src="visuals/2-thread-map.png" width="31%" alt="The main line splits into utilities, track time and cost split">
+  <img src="visuals/3-unblock-plan.png" width="31%" alt="Open decisions ranked by owner, urgency and cost">
 </p>
 
-## The problem
+*Original concept visuals. The first version accepts a PDF, an EML or pasted text. Inbox access, email forwarding and attachment processing are outside this version.*
 
-Client problems often reach an engineering lead as one long email thread. The client, contractors, utilities, operators, finance and the lead's own team all reply in the same chain. Before the first meeting, someone has to rebuild the story by hand: what happened, what was decided, what is blocked, and who has to act.
+## Try the example
 
-## The idea
+Select **Open example** to explore the fictional Main St grade crossing upgrade without an API key. Start with the permit and the funding question. The operator has agreed to night work, but those two dependencies still hold up installation.
 
-1. **Input:** forward the last email of the thread (it carries the quoted history), or connect the inbox so the app sees the whole thread and its attachments.
-2. **Processing:** the app rebuilds the timeline, finds where the topic split into side topics, spots blockers, and lists decisions with their owners.
-3. **Output:** one page with
-   - a **thread map**, drawn like a rail track diagram: each side topic is a track, each status a signal (green decided, amber waiting, red blocked);
-   - **blockers:** where it got stuck, and why;
-   - **decisions:** made and still open, each with an owner;
-   - an **unblock plan:** open decisions ranked by priority, urgency and rough cost, with the fastest path.
+The worked example puts all three open decisions with the City. A conversation with the City PM and City finance could address them together. Open the cited messages and check what they actually say. The utility confirms a permit is needed. The supplied emails alone do not prove whether anyone has applied.
 
-First target user: an engineering director in rail (Canada) who often meets a client problem first as one long email thread.
+## Run locally
 
-## What's in this repo
+Use Python 3.12. Run these commands from the repository root in a terminal on macOS or Linux.
 
-| Path | What it is |
-|---|---|
-| `docs/project-idea.md` | Full write-up: problem, user, solution, worked example, MVP proposal, data and compliance checks, open questions, and everything done so far (pitch messages, visuals, video, deck) |
-| `visuals/` | Three phone-sized pictures (1080x1920): how it works, thread map example, unblock plan example |
-| `pitch/thread-map-pitch.mp4` | 24 s vertical pitch video with music |
-| `pitch/thread-map-pitch-poster.jpg` | Poster frame of the video |
-| `pitch/thread-map-pitch.pptx` | 5-slide pitch deck with speaker notes |
-| `pitch/video-storyboard.md` | Storyboard and sound plan of the video |
-| `pitch/share-copy.txt` | Caption to send with the video |
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m app
+```
 
-The example thread in every visual (a grade crossing upgrade with a City PM, contractor, utility, operator and city finance) is made up.
+Open the local address printed in the terminal. The example and message preview work without a key. For optional model analysis, copy `.env.example` to `.env`, set `OPENAI_API_KEY` and restart. Keep that file private.
 
-## Next steps
+## Bring a saved thread
 
-1. Get one old, closed thread from the first user, names removed, and map it by hand to test the output format.
-2. Decide the MVP Musts (proposal in `docs/project-idea.md`, section 6).
-3. Write the planning docs (project structure, agents.md) and start building on a branch.
+| Input | What to provide | What to check |
+| --- | --- | --- |
+| PDF | Save or print the conversation as a PDF with selectable text | Expand earlier replies before saving. Check missing or reordered pages. |
+| EML | Save the latest email with quoted history included | Hidden replies, attachments and other branches may be missing. |
+| Paste | Copy the thread with sender and date lines | Leave the quoted headers in place so messages can be separated. |
+
+1. Review the parsed timeline and warnings. If extraction is incomplete, expand the original thread and export again or paste the missing history.
+2. For optional analysis, approve sending the recovered text to OpenAI. Inspect cited messages alongside the suggested decisions.
+3. Correct owners, statuses, urgency and rough costs. Confirm the brief when it reflects your understanding. Clear the session when finished.
+
+Scanned PDFs need a readable text layer. Password-protected PDFs require an unlocked copy. The app cannot recover messages omitted from the original export. All assessments require review.
+
+## Data handling
+
+Start with the included fictional example. Use a closed, redacted thread only with permission. The local app is designed for in-memory processing. Enabling model analysis sends text to an external provider and can incur charges. Check applicable terms and processing locations before using confidential data. This is a local pilot, with no hosted service or inbox permissions.
+
+## Development
+
+Use a feature branch and follow [the acceptance criteria](project_structure.md). Install `requirements-dev.txt` and run `python -m pytest -q`. Offline tests verify the sample and code behaviour. They do not measure performance on real client threads.
+
+The model is configurable. See OpenAI's [model documentation](https://developers.openai.com/api/docs/models/gpt-6-luna), [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) and [retirement schedule](https://developers.openai.com/api/docs/deprecations).
+
+## Project materials
+
+[Pitch deck](pitch/thread-map-pitch.pptx) · [Video](pitch/thread-map-pitch.mp4) · [Storyboard](pitch/video-storyboard.md) · [Share copy](pitch/share-copy.txt)
+
+Created by Ayhan Demir. The grade crossing scenario and its participants are fictional.
