@@ -1,52 +1,62 @@
 # Project board
 
-[Home](../README.md) · [Engineering guide](../AGENTS.md) · [Quality results](../docs/quality.md) · [Delivery cards](../project_structure.md)
+[Home](../README.md) · [Decision log](decisions/README.md) · [Feature requests](feature-requests/README.md) · [Delivery cards](../project_structure.md) · [Engineering guide](../AGENTS.md)
 
-**21 December 2026 · Invited pilot.** The [live AI check](../docs/quality.md#live-ai-check) returned a cited brief after credits were restored. [All 135 automated tests passed](../docs/quality.md#automated-checks). See the [numbered PDF result](../docs/quality.md#numbered-pdf-check) and [Cedar Depot walkthrough](../demo/README.md).
+**21 December 2026 · Invited pilot**
+
+The latest application release is [PR #13](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/13). It includes the priority matrix. The next requested capability is a map that shows which individual decisions unlock other decisions. It is still in the backlog.
+
+## First feature request
+
+### [FR-001 · Which decisions unlock the thread?](feature-requests/FR-001-decision-dependencies.md)
+
+**Backlog** · [Issue #14](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/issues/14) · [Example map and acceptance checks](feature-requests/FR-001-decision-dependencies.md#fictional-acceptance-case) · [Request history](decisions/README.md#d15-decision-dependencies)
+
+The owner saw one side branch after AI analysis. A reviewer needs to see each topic's email history, forks and unresolved ends on one map. They should be able to trace a blocked outcome back to the decisions they can make now, see who owns each step and identify independent work.
+
+**Start here when the owner resumes this feature.** Reproduce the report with fictional messages. Compare the preview, extracted topics, ranking and rendered map. Check AI and quick maps separately. Record the first point where a branch or dependency disappears.
+
+**Evidence to close** · Verify the direction of each dependency, parallel starting points, the effect of reopening a decision, source citations and the phone overview. Include a single-topic control. Keep the issue open until the feature has been verified.
 
 ## Before picking up work
 
-Read the decision log below. Check the latest commits, open pull requests and [Render service](https://dashboard.render.com/web/srv-dck3ns8m7kps73bvp1og) for newer facts. Pick a card, identify the affected scope and record evidence in the change. Use pull requests to keep this board current. The board records prior decisions. It cannot grant permission for new spending, disclosure or merges.
+Read the relevant decisions, then check the current branch, [open pull requests](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pulls), [issues](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/issues) and [Render service](https://dashboard.render.com/web/srv-dck3ns8m7kps73bvp1og) for newer facts. Prior approvals cover only the work recorded. The [agent handoff](feature-requests/README.md#resume-with-any-coding-agent) works across coding tools.
 
 | State | Card and owner role | Next action | Evidence to close |
 | --- | --- | --- | --- |
-| Ready | Q1 · Engineering | Investigate extra splits in Harbour and Cedar without headings. Review M22 and M23. | Compare both v1 score reports. Explain each gain or loss. Keep unknown owners unknown. |
-| Ready | Q2 · Independent reviewer | Draft unseen fictional conversations with forwarded and nested replies. Freeze the answer key before running the mapper. | New versioned cases, first-pass scores and a record of what was held out |
-| Ready | UX1 · Pilot lead | Try a physical iPhone in Safari with larger text, portrait and landscape, rotation and VoiceOver. | Device, OS, checks and issues, using fictional content |
-| Ready | P1 · Product owner | Observe an invited reviewer on one sample. Ask for the blocking decision and the email proving it. | Anonymised timing and corrections in the [pilot scorecard](../gtm/README.md) |
-| Verified | A1 · Workspace owner | Review shared access and usage limits before expanding the pilot. | [Main St](../docs/quality.md#live-ai-check) returned all eight messages and 12 verified excerpts. |
-| Ready | Q4 · Pilot reviewer | Rate unseen open actions before viewing the AI matrix. | Compare first action, urgency band, deadline interpretation and cost evidence with the [priority checks](../docs/quality.md#priority-checks). |
-| Ready | Q3 · Engineering | Investigate why Main St omitted a permit action and returned Waiting for the main track. Check incomplete closing lists on further exports. | Measure actions, owners and dependencies separately. Retain the first-pass results. |
-| Needs review | D1 · Privacy and deployment leads | Evaluate actual data use, roles, contracts, retention and locations before a client pilot. | [GDPR checklist](../gdpr/README.md) and [AI review](../eu-ai-act/README.md) with scope, date and accountable reviewer |
+| Ready | Q1 · Engineering | Investigate extra splits in Harbour and Cedar without headings. Review M22 and M23 alongside the FR-001 report of too few branches. | Compare both v1 reports and explain each gain or loss. Keep unknown owners unknown. |
+| Ready | Q2 · Independent reviewer | Draft unseen fictional conversations with forwarded and nested replies. Freeze the answer key before analysis. | Versioned cases, first-pass scores and a record of what was held out |
+| Ready | Q3 · Engineering | Investigate the omitted Main St permit, its Waiting status and the two owner differences in the 29-message test. Include incomplete recaps. | Report actions, owners, handovers and dependencies separately. Preserve the first results. |
+| Ready | Q4 · Pilot reviewer | Rate unseen actions before viewing the AI matrix. | Compare first action, urgency band, deadline interpretation and cost evidence against the [rubric](../docs/evaluation.md#priority-matrix). |
+| Ready | UX1 · Pilot lead | Try a physical iPhone in Safari with larger text, rotation, portrait and landscape, and VoiceOver. | Device, OS and findings using fictional content |
+| Ready | P1 · Product owner | Observe an invited reviewer on one sample. Ask which decision is blocking work and which email proves it. | Anonymised timing and corrections in the [pilot scorecard](../gtm/README.md#pilot-scorecard) |
+| Needs review | D1 · Privacy and deployment leads | Evaluate actual data use, roles, contracts, retention and locations before a client pilot. | Dated [GDPR checklist](../gdpr/README.md) and [AI review](../eu-ai-act/README.md) with an accountable reviewer |
 | Later | F1 · Product owner | Evaluate OCR, MSG, exports and inbox requests against user evidence. | A separate scoped decision before adding integrations or persistence |
 
 ## Decision and approval log
 
-Dates use Berlin time. Owner means the project owner. Entries marked implemented describe engineering choices within the requested work. They do not imply a separate legal or budget approval.
+The [complete record from D01 to D16](decisions/README.md) separates owner choices, implementation details, scoped approvals and test evidence. Dates use Berlin time.
 
-| ID and date | Decision | Authority and evidence |
-| --- | --- | --- |
-| D01 · 20 Dec | Merge the local MVP with PDF, EML and pasted text. Retain the source timeline and original pitch. | Owner requested the merge. [PR 1](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/1) |
-| D02 · 20 Dec | Deploy main on Render Free in **AI consulting and Integration**. Keep the public demo fictional and protect private intake. | Owner selected workspace and approved deployment. [PR 2](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/2) and [PR 3](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/3) |
-| D03 · 21 Dec | Move the existing service into **My project → Production**. Keep its URL and automatic application deploys. Blueprint sync stays manual. | Owner approved the [specific move plan](https://dashboard.render.com/blueprint/exs-dck7mfgm7kps73cbsh6g/sync/exe-dck7migm7kps73cbsplg). [PR 4](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/4) |
-| D04 · 21 Dec | Accept any username or none. Check the workspace password alone. Individual invitation codes remain available. | Owner requested. [PR 5](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/5) |
-| D05 · 21 Dec | Show forks on phones, animate processing milestones, add three downloadable long threads and compare against expected outcomes. | Owner requested delivery and merge. [PR 6](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/6) · [Live release evidence](../docs/quality.md#release-check) |
-| D06 · 21 Dec | Implement quick maps in the browser after the server preview. Optional AI stays behind a separate permission step. No n8n workflow is needed for this path. | Implemented in PR 6. n8n was optional. API setup instructions were requested, with no paid benchmark authorised. |
-| D07 · 21 Dec | Organise documentation, add screenshots, quality history and this board. Track ROI as an assumption until measured. | Owner requested repository improvements. This board is maintained in Git. |
-| D08 · 21 Dec | Add both [Cedar Depot videos](../demo/README.md), matching captions, scripts and the separate Sarah narration. Keep the original pitch. | Owner approved a media and documentation merge after checks. The owner will send the invitation. No external message or repository access grant is included. |
-| D09 · 21 Dec | Verify the existing Render deployment after the owner configured OpenAI. | Owner authorised one fictional Main St analysis. [Results](../docs/quality.md#live-ai-check) distinguish configuration, preview and provider response. This did not authorise a paid benchmark. |
-| D10 · 21 Dec | Add a server-side category for failed analysis. Keep the existing browser response and avoid recording content or exception details. | Owner approved a tested diagnostic merge, deployment and one further fictional test for A1. No model, key or billing changes. [Coverage](../docs/quality.md#diagnostic-coverage) |
-| D11 · 21 Dec | Record the [PR 9](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/9) test results and the confirmed credit issue. A1 stays open until a successful live check. | Owner approved a documentation commit and merge after checks. No new provider request or billing change. |
-| D12 · 21 Dec | Close A1 after the [successful follow-up](../docs/quality.md#live-ai-check). Improve numbered PDF intake and quick maps, then check the [29-message export](../docs/quality.md#numbered-pdf-check). | Owner approved fixes, regression tests, documentation, merge and deploy after checks, plus one AI analysis of the fictional export after preview verification. The supplied PDF stays outside Git. |
-| D13 · 21 Dec | M2 · Require a timeline assignment for each email and resolve citations from numbered passages for long AI analyses. Preserve source checks after the [first long analysis failed validation](../docs/quality.md#long-thread-ai-checks). | Owner approved a separate fix, merge after checks and one more paid test on the same fictional PDF. Record only aggregate results in the pull request. No additional runs, model or billing changes. |
-| D14 · 21 Dec | M3 and M4 · Add a [priority matrix](../docs/evaluation.md#priority-matrix) with 30% impact, 25% deadline, 25% dependencies and 20% delay risk. Keep effort separate from cost. | Owner requested implementation, testing, commit and deployment. Use the existing analysis request. Neutral missing values, provisional labels and band thresholds are implementation choices. [Verification](../docs/quality.md#priority-checks) |
+| Find a decision | Open the record |
+| --- | --- |
+| Product scope, deployment and login | [D01 MVP](decisions/README.md#d01-scope-and-first-user) · [D02 Hosting](decisions/README.md#d02-public-demo-and-private-workspace) · [D03 Render project](decisions/README.md#d03-render-project-placement) · [D04 Sign-in](decisions/README.md#d04-sign-in) |
+| Phone experience, quick maps and optional AI | [D05 Mobile and benchmarks](decisions/README.md#d05-mobile-map-and-quality-baseline) · [D06 AI consent and n8n](decisions/README.md#d06-quick-maps-and-optional-ai) |
+| Repository, governance and sharing | [D07 Pilot handbook](decisions/README.md#d07-repository-and-pilot-governance) · [D08 Walkthrough](decisions/README.md#d08-walkthrough-and-sharing) |
+| Provider access and recovery | [D09 Initial check](decisions/README.md#d09-initial-provider-check) · [D10 Diagnostics](decisions/README.md#d10-private-diagnostics) · [D11 Credit issue](decisions/README.md#d11-credit-issue-and-reporting) |
+| PDF handling, citations and ranking | [D12 Numbered PDFs](decisions/README.md#d12-numbered-pdf-intake-and-quick-maps) · [D13 Long threads](decisions/README.md#d13-long-thread-evidence) · [D14 Priority matrix](decisions/README.md#d14-priority-matrix) |
+| Future work | [D15 Decision dependencies](decisions/README.md#d15-decision-dependencies) · [D16 Board structure](decisions/README.md#d16-organise-future-work) · [Open questions](decisions/README.md#open-questions) |
+
+## Verified milestones
+
+| Work | What the evidence supports |
+| --- | --- |
+| A1 · Provider access restored | The eight-message [Main St check](../docs/quality.md#live-ai-check) returned 12 matching excerpts after credits were added. Review shared access and usage limits before expanding the pilot. |
+| Mobile and quick maps | [Three 24-message cases](../docs/quality.md#decision-quality) scored 100% decision F1 with headings and 80% without. Device testing is still on UX1. |
+| Numbered PDFs and long AI analysis | [29 of 29 messages recovered](../docs/quality.md#numbered-pdf-check). The [AI check](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/12) found all 11 closing items and matched nine owner labels. |
+| Priority matrix | [Harbour Hall](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/13) ranked three actions in the same order in both modes. The scores differed. [135 offline tests](../docs/quality.md#automated-checks) passed for that release. |
 
 ## Updating the board
 
-Use the next free ID. Keep old decisions visible. Link the entry that a later decision replaces. Do not copy private messages or credentials. Record the scope of the actual approval and its evidence. For an unresolved question, use **Owner decision** or **Needs review**.
-
-| Date | Card | State | Scope and exclusions | Decision maker | Evidence or open question | Next check |
-| --- | --- | --- | --- | --- | --- | --- |
-| YYYY-MM-DD | ID | Proposed | What would change | Role | PR or review link | Event or date |
-
-At handoff, record tests run, untested paths, changed files, deployment status and the next open question. Never include a real email, token or password. Snapshot dates refer to the latest review.
+1. Add the next available D number to the [decision log](decisions/README.md) with date, scope, decision maker, evidence and any exclusions. Link superseded decisions and preserve the original entries.
+2. Place new feature briefs in [feature requests](feature-requests/README.md). Link each issue, brief and acceptance case. Recording an idea leaves it in the backlog.
+3. At handoff, update the affected card with tests, untested paths, changed files, deployment status and the next open question. Keep private uploads, credentials and correspondence outside Git.

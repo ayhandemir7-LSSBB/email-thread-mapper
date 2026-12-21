@@ -1,6 +1,6 @@
 # Engineering guide
 
-Start with the [project board](board/README.md). Check the open card, relevant approvals, current branch and any newer work in GitHub. Prior approvals cover only the recorded action. Keep client material and credentials out of decisions and screenshots.
+Start with the [project board](board/README.md), [decision log](board/decisions/README.md) and [feature requests](board/feature-requests/README.md). Check the open card, relevant approvals, current branch and any newer work in GitHub. Prior approvals cover only the recorded action. Keep client material and credentials out of decisions and screenshots.
 
 Read [README.md](README.md), [the product brief](docs/project-idea.md) and [the cards](project_structure.md) before changing behaviour. Keep the original illustrations and pitch as reference material. The first release adds saved PDF input to the brief.
 
@@ -44,7 +44,8 @@ Use a fresh branch name for each new workstream. Start from the agreed base. Kee
 | `examples/` | Fictional inputs and annotated reference |
 | `benchmarks/v1/` | Three public fictional inputs, reference annotations and score history. Keep runtime inputs in place. |
 | `scripts/evaluate.py`, `scripts/check_mobile.py` | Development scoring and local HTTPS browser walkthrough |
-| `board/`, `mvp/`, `gtm/`, `roi/` | Decision log, product boundary, pilot plan and cost assumptions |
+| `board/` | Current work, decisions and approval history in `decisions/`, and future feature briefs in `feature-requests/` |
+| `mvp/`, `gtm/`, `roi/` | Product boundary, pilot plan and cost assumptions |
 | `gdpr/`, `eu-ai-act/` | Review questions, engineering controls and open decisions |
 | `tests/` | Offline contract, regression and privacy checks |
 | `docs/`, `visuals/`, `pitch/` | Original product and design sources |
