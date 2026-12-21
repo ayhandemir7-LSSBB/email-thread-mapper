@@ -45,8 +45,8 @@ Use **Download raw file** if GitHub shows a file page. For someone outside this 
 Open the [workspace](https://email-thread-mapper.onrender.com/workspace). Enter the password with any username or leave the name blank. Invited reviewers can choose **Use an access code**. No installation or personal API key is needed.
 
 1. Choose a PDF with selectable text, an EML with quoted history, or paste the expanded conversation with sender and date lines. **Review messages** sends the input to the server in Frankfurt. Use only permitted, redacted material.
-2. Check the timeline for missing replies, duplicates and date warnings. **Build quick map** uses text patterns in this browser. Check suggestions against the sources.
-3. If the owner has enabled AI, **Use AI analysis instead** offers a separate confirmation before sending the reviewed text to OpenAI. API usage can cost money. [Owner setup and guest invitations](docs/hosting.md#enable-optional-ai).
+2. Check the timeline for missing replies, duplicates and date warnings. Choose **Build quick map** to group messages in your browser. Check suggestions against the sources.
+3. Optional AI analysis is [blocked by exhausted API credits](docs/quality.md#live-ai-check). Once the owner restores access, **Use AI analysis instead** asks for confirmation before sending the reviewed text to OpenAI. API usage can cost money. [Owner setup and guest invitations](docs/hosting.md#enable-optional-ai).
 4. Confirm any corrections, clear the view and sign out. Maps and favourites have no saved history.
 
 The pilot handles up to 12 MiB per file, 80 PDF pages, 180,000 characters and 300 messages. English headers work best. Scanned pages require a text layer. Missing replies, other inbox threads and attachments cannot be recovered. [Data flow](docs/data-handling.md) · [MVP scope](mvp/README.md)
@@ -55,12 +55,12 @@ The pilot handles up to 12 MiB per file, 80 PDF pages, 180,000 characters and 30
 
 | Check | Result on 21 December 2026 |
 | --- | --- |
-| Automated checks | 71 Python and 4 Node tests passed. Ruff passed. |
+| Automated checks | [94 of 94 tests passed](docs/quality.md#automated-checks) across Python (90) and Node (4). Ruff lint and formatting passed. |
 | Mobile and desktop | Chromium and WebKit passed five viewport sizes each, from 320 × 568 to 1440 × 900. Physical iPhone check pending. |
 | Import | 72 unique messages matched in PDF, EML and text. All 216 comparisons passed. |
 | Quick map with topic headings | 13 of 13 decision matches, 100% F1. First version scored 88.89%. |
 | Same emails without headings | 10 matches from 12 predictions against 13 expected, 80% F1. Four extra branches. |
-| Hosted OpenAI check | The workspace detected the key. The first live request failed. Use **Build quick map** while the cause is under review. |
+| Hosted OpenAI check | The eight-message preview passed. OpenAI reported exhausted API credits on the follow-up request. Public examples and **Build quick map** remain available. |
 
 These scores measure the browser rules on fictional development cases. Accuracy on unseen customer threads and with OpenAI remains unmeasured. [Live AI check](docs/quality.md#live-ai-check) · [Reference answers](benchmarks/v1/expected.json) · [Scoring method](docs/evaluation.md) · [Missed decisions](benchmarks/v1/unlabelled.json)
 
