@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Engineering guide](../AGENTS.md) · [Quality results](../docs/quality.md) · [Delivery cards](../project_structure.md)
 
-**21 December 2026 · Invited pilot.** The public examples and signed-in quick map are live on Render Free. The next product question is how often the map misses a decision when the email has no topic label.
+**21 December 2026 · Invited pilot.** The public examples and signed-in quick map are live on Render Free. Use [the Cedar Depot walkthrough](../demo/README.md) for introductions. The [first hosted AI check](../docs/quality.md#live-ai-check) failed after preview.
 
 ## Before picking up work
 
@@ -14,7 +14,7 @@ Read the decision log below. Check the latest commits, open pull requests and [R
 | Ready | Q2 · Independent reviewer | Draft unseen fictional conversations with forwarded and nested replies. Freeze the answer key before running the mapper. | New versioned cases, first-pass scores and a record of what was held out |
 | Ready | UX1 · Pilot lead | Try a physical iPhone in Safari with larger text, portrait and landscape, rotation and VoiceOver. | Device, OS, checks and issues, using fictional content |
 | Ready | P1 · Product owner | Observe an invited reviewer on one sample. Ask for the blocking decision and the email proving it. | Anonymised timing and corrections in the [pilot scorecard](../gtm/README.md) |
-| Owner decision | A1 · Workspace owner | Decide whether to enable billable AI. Strengthen shared access first. | Budget, dedicated key configured privately and a permitted sample call verified. Record no secrets. |
+| Investigating | A1 · Workspace owner | Determine why the service detected the key but returned no brief. Review shared access and usage limits before expanding the pilot. | One successful authorised fictional analysis with verified citations. Keep credentials and raw errors out of Git. |
 | Needs review | D1 · Privacy and deployment leads | Evaluate actual data use, roles, contracts, retention and locations before a client pilot. | [GDPR checklist](../gdpr/README.md) and [AI review](../eu-ai-act/README.md) with scope, date and accountable reviewer |
 | Later | F1 · Product owner | Evaluate OCR, MSG, exports and inbox requests against user evidence. | A separate scoped decision before adding integrations or persistence |
 
@@ -31,6 +31,8 @@ Dates use Berlin time. Owner means the project owner. Entries marked implemented
 | D05 · 21 Dec | Show forks on phones, animate processing milestones, add three downloadable long threads and compare against expected outcomes. | Owner requested delivery and merge. [PR 6](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/6) · [Live release evidence](../docs/quality.md#release-check) |
 | D06 · 21 Dec | Implement quick maps in the browser after the server preview. Optional AI stays behind a separate permission step. No n8n workflow is needed for this path. | Implemented in PR 6. n8n was optional. API setup instructions were requested, with no paid benchmark authorised. |
 | D07 · 21 Dec | Organise documentation, add screenshots, quality history and this board. Track ROI as an assumption until measured. | Owner requested repository improvements. This board is maintained in Git. |
+| D08 · 21 Dec | Add both [Cedar Depot videos](../demo/README.md), matching captions, scripts and the separate Sarah narration. Keep the original pitch. | Owner approved a media and documentation merge after checks. The owner will send the invitation. No external message or repository access grant is included. |
+| D09 · 21 Dec | Verify the existing Render deployment after the owner configured OpenAI. | Owner authorised one fictional Main St analysis. [Results](../docs/quality.md#live-ai-check) distinguish configuration, preview and provider response. This did not authorise a paid benchmark. |
 
 ## Updating the board
 

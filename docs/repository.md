@@ -7,6 +7,7 @@
 | Area | Start with | What belongs there |
 | --- | --- | --- |
 | Planning | [Board](../board/README.md) · [MVP](../mvp/README.md) · [Delivery cards](../project_structure.md) | Decision log, open work, acceptance criteria |
+| Walkthrough | [Demo kit](../demo/README.md) · [Sarah video](../demo/Email-Thread-Mapper-Sarah.mp4) | Current cut and timed script, voice track in `demo/narration/` and earlier cut in `demo/original/` |
 | Business | [Go to market](../gtm/README.md) · [ROI](../roi/README.md) | Pilot questions, adoption measures, assumptions and break-even |
 | Governance | [GDPR](../gdpr/README.md) · [EU AI Act](../eu-ai-act/README.md) · [Data flow](data-handling.md) | Reviews, roles, risks and technical boundaries |
 | Measurement | [Quality](quality.md) · [Benchmarks](../benchmarks/v1/README.md) · [Evaluation](evaluation.md) | Reference outcomes, historical scores and repeatable checks |

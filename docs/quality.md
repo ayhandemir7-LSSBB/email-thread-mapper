@@ -36,7 +36,7 @@ The full set matched 12/12 branch states, owners and dependency flags. The harde
 | Import | 216 / 216 message matches | 3 cases × 24 emails × 3 formats, with 72 distinct emails |
 | Browser | Chromium and WebKit passed | Five sizes per engine, five loading milestones, tap and hold, confirmation dialog, corrections, search, favourites, reset, login, private PDF, EML and paste, sign-out |
 | Live Render | Passed | Public demo, access restrictions, exact JS and CSS bundle comparison, three public 24-message timelines and EML files, blank username, four signed-in sample previews and sign-out |
-| Pending | Physical iPhone and live AI | Browser emulation cannot verify hardware behaviour. No paid provider request or real email was used. |
+| Pending at PR 6 | Physical iPhone and live AI | No real email or paid provider request was used in that release check. See the later [AI check](#live-ai-check). |
 
 ### Screenshots and viewport coverage
 
@@ -57,6 +57,23 @@ The walkthrough checks for horizontal overflow, visible connectors, side-by-side
 | 390 × 844 | Main St | 3 | Fits |
 | 430 × 932 | Harbour Road | 3 | Fits |
 | 1440 × 900 | Harbour Road | 3 | Fits |
+
+## Live AI check
+
+On 21 December 2026 the Frankfurt service was running [d022e26](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/commit/d022e26d0eb78d9b5aaccd20dc1cb67d1c83ab18). Render reported the [settings deployment](https://dashboard.render.com/web/srv-dck3ns8m7kps73bvp1og/deploys/dep-dckdn7l6e07s73fnc1vg) live.
+
+| Test | Result |
+| --- | --- |
+| Public demo | Health check passed. All three 24-message timelines and downloadable EML files matched the repository fixtures. |
+| Access control | A blank username worked with the workspace password. Signed-out analysis and post-logout preview were denied. |
+| Preview | The sample, PDF, EML and pasted text each returned all eight Main St messages. AI was available for the three private inputs and disabled for the sample shortcut. |
+| Optional AI | One owner-approved request used [eight fictional messages](../examples/main-st.txt). The app returned HTTP 400 without a brief. Its generic error did not identify an upstream status or cause. No model quality score was computed. |
+
+The service detects a configured key before it knows whether the provider will accept a request. The provider code uses the default model unless the deployment overrides it. The offline SDK check accepted a simulated structured response. Only a successful live response can confirm end-to-end access. Use [the hosting guide](hosting.md#verify-the-live-service) for follow-up.
+
+## Walkthrough checks
+
+Both [Cedar Depot videos](../demo/README.md) decoded through the last frame. Each 1080p copy has 3,574 frames at 24 fps, a 2:29 runtime, English audio, seven chapter markers and 31 timed captions. Each caption was checked against its script and sampled in the picture. Both closing QR codes decoded to the [public Cedar Depot case](https://email-thread-mapper.onrender.com/?example=cedar).
 
 ## Reproduce
 
