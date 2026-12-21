@@ -10,6 +10,7 @@ Read the decision log below. Check the latest commits, open pull requests and [R
 
 | State | Card and owner role | Next action | Evidence to close |
 | --- | --- | --- | --- |
+| Backlog · First feature request | [FR-001 · Decision dependencies](FR-001-decision-dependencies.md) | Show the email timeline, forks, prerequisites, owners and what can proceed in parallel on one map. Investigate the reported single AI branch. | [Issue #14](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/issues/14) · Verify the first actionable decisions, cross-branch links and changes after reopening. |
 | Ready | Q1 · Engineering | Investigate extra splits in Harbour and Cedar without headings. Review M22 and M23. | Compare both v1 score reports. Explain each gain or loss. Keep unknown owners unknown. |
 | Ready | Q2 · Independent reviewer | Draft unseen fictional conversations with forwarded and nested replies. Freeze the answer key before running the mapper. | New versioned cases, first-pass scores and a record of what was held out |
 | Ready | UX1 · Pilot lead | Try a physical iPhone in Safari with larger text, portrait and landscape, rotation and VoiceOver. | Device, OS, checks and issues, using fictional content |
@@ -40,6 +41,7 @@ Dates use Berlin time. Owner means the project owner. Entries marked implemented
 | D12 · 21 Dec | Close A1 after the [successful follow-up](../docs/quality.md#live-ai-check). Improve numbered PDF intake and quick maps, then check the [29-message export](../docs/quality.md#numbered-pdf-check). | Owner approved fixes, regression tests, documentation, merge and deploy after checks, plus one AI analysis of the fictional export after preview verification. The supplied PDF stays outside Git. |
 | D13 · 21 Dec | M2 · Require a timeline assignment for each email and resolve citations from numbered passages for long AI analyses. Preserve source checks after the [first long analysis failed validation](../docs/quality.md#long-thread-ai-checks). | Owner approved a separate fix, merge after checks and one more paid test on the same fictional PDF. Record only aggregate results in the pull request. No additional runs, model or billing changes. |
 | D14 · 21 Dec | M3 and M4 · Add a [priority matrix](../docs/evaluation.md#priority-matrix) with 30% impact, 25% deadline, 25% dependencies and 20% delay risk. Keep effort separate from cost. | Owner requested implementation, testing, commit and deployment. Use the existing analysis request. Neutral missing values, provisional labels and band thresholds are implementation choices. [Verification](../docs/quality.md#priority-checks) |
+| D15 · 21 Dec | [FR-001](FR-001-decision-dependencies.md) · Record the owner's first feature request for a future session. A reviewer needs to see which decisions release other branches. | Request recorded in [issue #14](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/issues/14). Implementation deferred. The reported one-branch result still needs reproduction. |
 
 ## Updating the board
 

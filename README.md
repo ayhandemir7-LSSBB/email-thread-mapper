@@ -90,6 +90,8 @@ The F1 scores measure browser rules on fictional development cases. Real-world a
 
 ## Project handbook
 
+**First feature request · Backlog** · [FR-001 · Which decisions unlock the thread?](board/FR-001-decision-dependencies.md) · [GitHub issue #14](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/issues/14)
+
 | Start here | Use it for |
 | --- | --- |
 | [Board and decision log](board/README.md) | Next work, approvals, open decisions and release history |
