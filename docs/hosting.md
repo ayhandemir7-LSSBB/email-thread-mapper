@@ -52,6 +52,22 @@ The default is [gpt-6-luna](https://developers.openai.com/api/docs/models/gpt-6-
 
 [Render environment instructions](https://render.com/docs/configure-environment-variables) · [OpenAI setup](https://developers.openai.com/api/docs/quickstart/) · [Data controls](https://developers.openai.com/api/docs/guides/your-data)
 
+## Diagnose an AI failure
+
+After an approved analysis fails, open the service's **Logs** on Render. Search for `AI analysis failed` at the time of the request. The app writes one [fixed category](../app/diagnostics.py) when extraction raises an exception. The browser keeps its existing safe message. Its HTTP 400 alone cannot identify the provider response. Sign-in, consent, preview and local usage checks happen before extraction.
+
+| Category | What to check first |
+| --- | --- |
+| `key_rejected`, `authentication` | Check the key and project privately. Only the first category specifically identifies a rejected key. |
+| `permission_denied`, `model_unavailable`, `model_rejected` | Check the project's allowed models, endpoint permissions and configured model. A missing model can also indicate restricted access. |
+| `credits_exhausted`, `quota`, billing, usage or spend limits | Check the paying project, organisation and key limits before retrying. A general quota error alone does not establish that credits ran out. |
+| `rate_limit`, `limit_unspecified` | Wait for a confirmed rate limit to clear. For an unspecified limit, check both usage and billing before retrying. |
+| `schema_rejected`, `request_rejected`, `unsupported_parameter` | Compare the SDK request with the model's supported inputs and structured output schema. |
+| `timeout`, `connection`, `provider_server` | Check connectivity and provider status. Allow time for recovery before a new authorised attempt. |
+| `response_validation`, `response_format` | Reproduce with fictional data. Keep evidence checks in place. |
+
+Use the [OpenAI error guide](https://developers.openai.com/api/docs/guides/error-codes/) for follow-up. Keep credentials, raw errors, request IDs, headers and email details out of support notes. Leave SDK debug logging disabled. Use **Build quick map** while investigating.
+
 ## Pilot boundaries
 
 Sessions last up to four hours and end on restart or sleep. The service holds up to 128 sessions, the most recent preview digest per session and usage counters in memory. Users may need to preview again after working in another tab. The app does not save a history of emails or maps.

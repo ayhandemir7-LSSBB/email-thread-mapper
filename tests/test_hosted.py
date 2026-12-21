@@ -161,6 +161,26 @@ def test_only_confirmed_current_preview_can_be_mapped(client, config, monkeypatc
     assert client.post("/api/analyse", json=payload).status_code == 409
 
 
+def test_diagnostics_stay_server_side_and_require_a_valid_preview(
+    client, config, monkeypatch, caplog
+):
+    monkeypatch.setenv("OPENAI_API_KEY", "synthetic-only")
+    external = Mock(side_effect=RuntimeError("Private-Example-Token"))
+    monkeypatch.setattr(service, "extract", external)
+    unlock(client, config)
+    thread = client.post("/api/preview/text", content=TEXT).json()["thread"]
+    payload = {"thread": thread, "consent": True}
+    assert client.post("/api/analyse", json={**payload, "consent": False}).status_code == 400
+    assert client.post("/api/analyse", json={**payload, "thread": {}}).status_code == 409
+    assert not caplog.messages
+    result = client.post("/api/analyse", json=payload)
+    assert result.status_code == 400 and set(result.json()) == {"error"}
+    assert "unexpected" not in result.text
+    assert "Private-Example-Token" not in result.text + caplog.text
+    assert caplog.messages == ["AI analysis failed [unexpected]"]
+    external.assert_called_once()
+
+
 def test_separate_guest_and_expired_session(config, monkeypatch):
     code = secrets.token_urlsafe(32)
     monkeypatch.setenv("MAPPER_GUEST_TEST", code)

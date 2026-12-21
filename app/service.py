@@ -1,10 +1,14 @@
 """Stateless operations used by the local Gradio component."""
 
 import base64
+import logging
 import os
 
 from .analysis import example, extract
+from .diagnostics import failure_category
 from .intake import MAX_BYTES, IntakeError, Thread, read_thread
+
+logger = logging.getLogger(__name__)
 
 
 def exchange(request: dict) -> dict:
@@ -33,7 +37,11 @@ def exchange(request: dict) -> dict:
             if not os.getenv("OPENAI_API_KEY", "").strip():
                 raise IntakeError("Set OPENAI_API_KEY and restart, or open the example.")
             thread = Thread.model_validate(request["thread"])
-            brief = extract(thread, consent=True)
+            try:
+                brief = extract(thread, consent=True)
+            except Exception as exc:
+                logger.warning("AI analysis failed [%s]", failure_category(exc))
+                raise
             return {"brief": brief.model_dump()}
         raise IntakeError("Unknown action. Start again.")
     except IntakeError as exc:

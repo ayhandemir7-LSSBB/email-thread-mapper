@@ -71,6 +71,10 @@ On 21 December 2026 the Frankfurt service was running [d022e26](https://github.c
 
 The service detects a configured key before it knows whether the provider will accept a request. The provider code uses the default model unless the deployment overrides it. The offline SDK check accepted a simulated structured response. Only a successful live response can confirm end-to-end access. Use [the hosting guide](hosting.md#verify-the-live-service) for follow-up.
 
+### Diagnostic coverage
+
+The [offline checks](../tests/test_diagnostics.py) exercise the pinned SDK against a simulated failure and distinguish authentication, model access, request format, quota, spending and rate limits. The [hosted checks](../tests/test_hosted.py) verify that consent and preview mismatches never generate a provider warning. An extraction failure records a [fixed category](hosting.md#diagnose-an-ai-failure) on the server. No prior failure can be reclassified from the browser's HTTP 400 alone.
+
 ## Walkthrough checks
 
 Both [Cedar Depot videos](../demo/README.md) decoded through the last frame. Each 1080p copy has 3,574 frames at 24 fps, a 2:29 runtime, English audio, seven chapter markers and 31 timed captions. Each caption was checked against its script and sampled in the picture. Both closing QR codes decoded to the [public Cedar Depot case](https://email-thread-mapper.onrender.com/?example=cedar).
