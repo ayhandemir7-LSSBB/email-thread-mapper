@@ -6,6 +6,7 @@ The Render web service runs the public demo and private workspace in one Python 
 
 | Setting | Value |
 | --- | --- |
+| Project | My project → Production → email-thread-mapper |
 | Source | Private GitHub repository, `main` branch |
 | Runtime | Python 3.12 from `.python-version` |
 | Compute | Free web service, Frankfurt, one worker |
@@ -16,6 +17,14 @@ The Render web service runs the public demo and private workspace in one Python 
 | Private route | `/workspace` requires the owner login or an access code before preview or analysis |
 
 Use the service's HTTPS URL. The app checks POST origins against `RENDER_EXTERNAL_URL`. Review the allowed origin and the location notice if adding a domain or changing region. The free instance can sleep after inactivity. Reopening it may take a minute. No database or disk is required.
+
+## Releases and project placement
+
+The [existing web service](https://dashboard.render.com/web/srv-dck3ns8m7kps73bvp1og) appears both in **Services** and under **My project → Production**. Standalone services appear only in the service list. If the assignment changes, use **Move** on the existing service and select the correct project and environment. Creating another service would give it a separate URL.
+
+Render deploys application changes directly from `main`. The [Blueprint](../deploy/render.yaml) records the project's infrastructure settings. Its automatic sync is off. For infrastructure changes, review the plan in Render before applying it. Check that the plan targets the existing web service, preserves free compute and leaves the other services alone. Keep secrets in the service environment.
+
+The pilot needs no n8n workflow. Render handles releases, and preview and consent stay in the app. If a future workflow needs to send a reviewed decision elsewhere, confirm the destination, authorised fields and retention first. Keep raw threads and attachments out of workflow histories.
 
 ## Manage access
 
@@ -35,4 +44,4 @@ The app accepts up to 30 login submissions per minute in total, including at mos
 
 ## Verify the live service
 
-Run `python scripts/check_deployment.py --sign-in` from the repository root. The script checks the public map, signed-out upload rejection, signed-in eight-message preview and sign-out. It uses the bundled fictional PDF and the original HTTPS service address. Verify the address before entering credentials. Omit `--sign-in` for public checks only. Test live analysis only with approved data and billing. Review [data handling](data-handling.md) before inviting users.
+Run `python scripts/check_deployment.py --sign-in` from the repository root. The script checks the public map, signed-out access controls and sign-out. It compares all eight fictional messages across the sample shortcut, PDF, EML and text previews. This consumes four preview requests and makes no model calls. Verify the original HTTPS service address before entering credentials. Omit `--sign-in` for public checks only. Test live analysis only with approved data and billing. Review [data handling](data-handling.md) before inviting users.

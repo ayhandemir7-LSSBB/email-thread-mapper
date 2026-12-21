@@ -24,7 +24,7 @@ The worked example puts all three open decisions with the City. A conversation w
 
 The public link opens a fixed, hand-mapped conversation. Click **M5** to check the permit requirement. Edit the utility decision and mark it decided to see the remaining funding issue. **Reset demo** restores the original example. Changes stay in your tab.
 
-Choose **Sign in** and enter your workspace username and password. Invited reviewers can select **Use an access code**. To test the full preview, download the [sample PDF](https://email-thread-mapper.onrender.com/assets/main-st.pdf), choose it in the workspace and select **Review messages**. You should see eight messages in chronological order.
+Choose **Sign in** and enter your workspace username and password. Invited reviewers can select **Use an access code**. To test the parser without sharing your own email, select **Try the sample PDF**. Check the eight messages in date order, then choose **View the sample map** to compare them with the hand-mapped example. This path makes no model requests. To test a file upload yourself, download the [sample PDF](https://email-thread-mapper.onrender.com/assets/main-st.pdf), select it in the workspace and choose **Review messages**.
 
 Submitting a file or pasted text sends it to the app server in Frankfurt for preview. Only use permitted, redacted material. AI analysis requires a configured OpenAI API key and separate confirmation. Without a key, you can preview the messages and explore the hand-mapped example. Sign out after use. Sessions end after four hours or when the instance restarts or sleeps.
 
@@ -71,7 +71,7 @@ Start with the included fictional example. The local app previews content on you
 
 Use a feature branch and follow [the engineering guide](agents.md) and [the acceptance criteria](project_structure.md). Install `requirements-dev.txt` and run `python -m pytest -q`. Run `node --test tests/plan.test.cjs` to check the review and ranking logic. See [evaluation](docs/evaluation.md) for the manual rubric. Offline tests verify the sample and code behaviour. They do not measure performance on real client threads.
 
-After a release, run `python scripts/check_deployment.py` to verify the public demo and access controls. Add `--sign-in` to check the private preview and sign-out with the fictional PDF. This check makes no model requests.
+After a release, run `python scripts/check_deployment.py` to verify the public demo and access controls. Add `--sign-in` to check the sample shortcut, PDF, EML and pasted text previews, and sign-out. This check uses fictional data and makes no model requests.
 
 The model is configurable. See OpenAI's [model documentation](https://developers.openai.com/api/docs/models/gpt-6-luna), [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) and [retirement schedule](https://developers.openai.com/api/docs/deprecations).
 

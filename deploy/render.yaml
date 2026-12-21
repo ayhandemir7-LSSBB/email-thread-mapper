@@ -1,0 +1,20 @@
+# Existing service only. Review the plan before adopting it into the project.
+# Manage login and optional provider credentials in Render's Environment tab.
+projects:
+  - name: My project
+    environments:
+      - name: Production
+        services:
+          - type: web
+            name: email-thread-mapper
+            runtime: python
+            plan: free
+            region: frankfurt
+            repo: https://github.com/ayhandemir7-LSSBB/email-thread-mapper
+            branch: main
+            autoDeployTrigger: commit
+            buildCommand: pip install -r requirements-hosted.txt
+            startCommand: >-
+              python -m uvicorn app.hosted:create_app --factory --host 0.0.0.0
+              --port "$PORT" --workers 1 --no-access-log --no-server-header
+            healthCheckPath: /healthz

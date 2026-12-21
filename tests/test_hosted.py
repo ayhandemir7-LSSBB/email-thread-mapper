@@ -8,6 +8,7 @@ from starlette.testclient import TestClient
 
 from app import hosted, service
 from app.analysis import EXAMPLES, example
+from scripts.check_deployment import check_previews
 
 SITE = "https://mapper.test"
 PDF = (EXAMPLES / "main-st.pdf").read_bytes()
@@ -85,11 +86,57 @@ def test_private_preview_without_provider(client, config, kind, monkeypatch, cap
     assert response.status_code == 200 and "no-store" in response.headers["cache-control"]
     result = response.json()
     assert len(result["thread"]["messages"]) == 8
+    assert not result.get("sample")
     assert result["ready"] is False
     assert "Crossing gates fail" not in caplog.text
     payload = {"thread": result["thread"], "consent": True}
     assert client.post("/api/analyse", json=payload).status_code == 503
     external.assert_not_called()
+
+
+def test_sample_preview_is_private_and_never_uses_ai(client, config, monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "synthetic-only")
+    external = Mock()
+    monkeypatch.setattr(service, "extract", external)
+    assert client.post("/api/preview/sample").status_code == 401
+    unlock(client, config)
+    assert client.post("/api/preview/sample", content=PDF).status_code == 413
+    # Even if the previous upload was the same PDF, switching to the sample
+    # must invalidate the previous authorisation to request analysis.
+    previous = client.post("/api/preview/pdf", content=PDF).json()
+    assert previous["ready"] and not previous.get("sample")
+    sample = client.post("/api/preview/sample").json()
+    assert sample == {"thread": previous["thread"], "sample": True, "ready": False}
+    payload = {"thread": sample["thread"], "consent": True}
+    assert client.post("/api/analyse", json=payload).status_code == 409
+    external.assert_not_called()
+
+
+def test_sample_requires_a_matching_timeline(client, config, monkeypatch):
+    async def wrong_pdf(kind, data):
+        assert kind == "pdf" and data == PDF
+        return {"thread": {"messages": []}}
+
+    monkeypatch.setattr(hosted, "parse_private", wrong_pdf)
+    unlock(client, config)
+    response = client.post("/api/preview/sample")
+    assert response.status_code == 503
+    assert "thread" not in response.json()
+
+
+def test_release_check_covers_all_formats(client, config):
+    seen = set()
+
+    def request(path, expected, data):
+        assert path.startswith("/api/preview/")
+        seen.add(path.rsplit("/", 1)[1])
+        response = client.post(path, content=data)
+        assert response.status_code == expected
+        return response.content
+
+    unlock(client, config)
+    check_previews(request, client.get("/api/demo").json()["thread"])
+    assert seen == {"sample", "pdf", "eml", "text"}
 
 
 def test_only_confirmed_current_preview_can_be_mapped(client, config, monkeypatch):

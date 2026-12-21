@@ -224,16 +224,26 @@ def create_app() -> Starlette:
     async def preview(request: Request) -> Response:
         active = require_session(request)
         kind = request.path_params["kind"]
-        if kind not in MAX_INPUT:
+        if kind != "sample" and kind not in MAX_INPUT:
             raise HTTPException(400, "Choose PDF, EML or pasted text.")
         if preview_slot.locked():
             raise HTTPException(429, "Another preview is running. Please try again shortly.")
         consume("preview:" + active.member, 20, 600)
         async with preview_slot:
-            data = await body(request, MAX_INPUT[kind])
-            result = await parse_private(kind, data)
+            if kind == "sample":
+                # Only the bundled PDF is eligible for the hand-mapped brief.
+                await body(request, 0)
+                result = await parse_private("pdf", assets["main-st.pdf"][0])
+            else:
+                data = await body(request, MAX_INPUT[kind])
+                result = await parse_private(kind, data)
         if "thread" not in result:
             return JSONResponse(result, 400)
+        if kind == "sample":
+            active.preview = None
+            if result["thread"] != example["thread"]:
+                raise HTTPException(503, "The sample does not match its map. Try again later.")
+            return JSONResponse({**result, "sample": True, "ready": False})
         active.preview = fingerprint(result["thread"])
         result["ready"] = bool(os.environ.get("OPENAI_API_KEY", "").strip())
         return JSONResponse(result)
