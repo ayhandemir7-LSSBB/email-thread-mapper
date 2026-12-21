@@ -64,7 +64,10 @@ After an approved analysis fails, open the service's **Logs** on Render. Search 
 | `rate_limit`, `limit_unspecified` | Wait for a confirmed rate limit to clear. For an unspecified limit, check both usage and billing before retrying. |
 | `schema_rejected`, `request_rejected`, `unsupported_parameter` | Compare the SDK request with the model's supported inputs and structured output schema. |
 | `timeout`, `connection`, `provider_server` | Check connectivity and provider status. Allow time for recovery before a new authorised attempt. |
-| `response_validation`, `response_format` | Reproduce with fictional data. Keep evidence checks in place. |
+| `missing_output` | The provider returned no complete parsed answer. Check completion with a permitted fictional example. |
+| `source_mismatch` | A source is missing or fails the quote check. Review the [citation tests](../tests/test_passages.py) and keep the check in place. |
+| `timeline_coverage`, `unknown_topic` | Check for a missing or invalid timeline entry, an empty track or an assignment outside the returned branch list. |
+| `response_validation`, `response_format` | Check other brief constraints or the structured response format using fictional data. A malformed response can fail parsing before individual citations are checked. |
 
 Use the [OpenAI error guide](https://developers.openai.com/api/docs/guides/error-codes/) for follow-up. Keep credentials, raw errors, request IDs, headers and email details out of support notes. Leave SDK debug logging disabled. Use **Build quick map** while investigating.
 
@@ -72,7 +75,7 @@ Use the [OpenAI error guide](https://developers.openai.com/api/docs/guides/error
 
 Sessions last up to four hours and end on restart or sleep. The service holds up to 128 sessions, the most recent preview digest per session and usage counters in memory. Users may need to preview again after working in another tab. The app does not save a history of emails or maps.
 
-The app accepts up to 30 login submissions per minute in total, including at most six password attempts. All password users share the same usage limits, regardless of the username entered. Each member can request 20 previews per ten minutes. The service handles one private preview and one analysis at a time. Analysis requires a matching preview and explicit consent. The service accepts up to five analysis requests per member and 20 overall per hour while the process runs. These limits reset on restart and do not guarantee a monetary ceiling. The provider may retry a request.
+The app accepts up to 30 login submissions per minute in total, including at most six password attempts. All password users share the same usage limits, regardless of the username entered. Each member can request 20 previews per ten minutes. The service handles one private preview and one analysis at a time. Analysis requires a matching preview and explicit consent. The service accepts up to five analysis requests per member and 20 overall per hour while the process runs. These limits reset on restart and do not guarantee a monetary ceiling. For 12 or more messages the app disables automatic SDK retries. For shorter threads the SDK may retry once. A manual retry can incur a new charge.
 
 ## Verify the live service
 

@@ -6,7 +6,7 @@
 
 ## Automated checks
 
-**102 of 102 tests passed.** The 97 Python and five Node tests include eight additions since the [94-test release](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/9). They cover printed message boundaries, wrapped addresses, privacy, topic grouping, closing lists, owners, handovers and superseded summaries. Ruff lint and formatting passed. Both v1 reports matched the tracked files exactly.
+**113 of 113 tests passed.** The 108 Python and five Node tests cover printed message boundaries, wrapped addresses, privacy, topic grouping, closing lists, owners, handovers and superseded summaries. The [11 additions](../tests/test_passages.py) since [PR 11](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/11) check long AI requests with synthetic messages and a simulated provider. Ruff lint and formatting passed. Both v1 reports matched the tracked files exactly.
 
 The test suite runs offline. The separate [live AI check](#live-ai-check) tests the hosted provider path.
 
@@ -88,6 +88,20 @@ The walkthrough checks for horizontal overflow, visible connectors, side-by-side
 **Access restored on 21 December 2026.** After the owner added credits, the [hosted workspace](https://email-thread-mapper.onrender.com/workspace) on [365412a](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/commit/365412a88bb3b2e151083bb5d8eab73822965667) returned a Main St brief in 18.5 seconds. All eight messages were represented and all 12 excerpts matched their cited bodies after whitespace normalisation. The configured default was `gpt-6-luna`. The app did not return a model receipt or cost.
 
 Comparing cited actions and states with the [reference](../examples/main-st.json) gives three of four matches. The permit requirement appeared in a topic but was missing as an action. The model returned Waiting for the main track, while the reference says Blocked. Two inferred owners were left unspecified. This single example measures coverage separately from owner agreement and the v1 benchmark.
+
+### Long thread AI checks
+
+The [first hosted check on PR 11](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/11) recovered 29 messages from the numbered PDF. The AI request ended in `response_validation` after 41.3 seconds. No brief was shown. That category could not identify which rule failed.
+
+For 12 or more messages the [new analysis path](../app/passages.py) asks the model to select numbered passages and assign every message to a topic. This cut-off keeps the eight-message reference on the existing short path. It is an engineering choice that has yet to be benchmarked. Large inputs combine adjacent passages within each message to limit the index to 850 entries. Both paths check the final quotes and the complete timeline.
+
+| Check | Result | What it establishes |
+| --- | --- | --- |
+| Simulated response using the reviewed PDF | 29 messages, 255 passages, 11 closing items and their owners preserved | The app can rebuild exact citations from a supplied answer. The simulation makes no prediction about model recall. |
+| Offline failure cases | Invented keys, missing messages, empty evidence, invalid topic numbers and altered quotes rejected | Invalid maps cannot pass these checks. |
+| Large synthetic input | 300 messages kept their original words within the passage limit | Index coverage only. No live request at that size. |
+
+See the [M2 pull request](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pulls?q=is%3Apr+head%3Afeature%2FM2-source-passages) for the separate hosted follow-up. Check source agreement and coverage of the closing list independently. A real excerpt can still support an incorrect interpretation.
 
 ### Earlier credit issue
 

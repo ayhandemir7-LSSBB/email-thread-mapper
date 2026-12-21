@@ -12,6 +12,8 @@
 | Review edits | Owners, status and estimates update in the current page. | Until cleared or the page closes |
 | Clear | The page removes its working data and ignores stale responses. This cannot recall an already submitted request. | The server-side digest is replaced on a new preview and expires with the session. Sign out to revoke the session. |
 
+For threads with at least 12 messages, the server sends the same reviewed bodies in ordered, numbered passages. The response schema contains generated IDs. The server uses a temporary index to look up selected quotes, then checks them against the messages. This step does not redact the source text.
+
 The password form submits only the password. The optional username stays in the browser. The service verifies the password against an Argon2id hash or accepts a separate invitation code. The app issues a secure HTTP-only cookie. Session records and usage counters live in the single running process. No client content is written to app logs or a thread database by design. Hosting infrastructure can process connection metadata. The preview child has a separate environment and resource limits. It still runs under the same OS identity. See [hosting](hosting.md) for boundaries and limits.
 
 [GDPR inventory](../gdpr/README.md) · [AI review](../eu-ai-act/README.md) · [Invite reviewers](hosting.md#manage-access)

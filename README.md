@@ -51,13 +51,15 @@ Open the [workspace](https://email-thread-mapper.onrender.com/workspace). Enter 
 
 For a numbered PDF, the preview shows the printed reference alongside the chronological message ID. Quick maps can use explicit branch labels and a closing list of decisions and open items. In **Decisions**, scroll past the completed items to see any listed handovers. [See the 29-email check](docs/quality.md#numbered-pdf-check).
 
+For AI maps of 12 or more emails, the app numbers passages and asks the model to select the evidence for each topic and action. The server retrieves the original words. Open a citation to check whether the passage actually supports the conclusion. [Long thread checks](docs/quality.md#long-thread-ai-checks)
+
 The pilot handles up to 12 MiB per file, 80 PDF pages, 180,000 characters and 300 messages. English headers work best. Scanned pages require a text layer. Missing replies, other inbox threads and attachments cannot be recovered. [Data flow](docs/data-handling.md) · [MVP scope](mvp/README.md)
 
 ## Quality at a glance
 
 | Check | Result on 21 December 2026 |
 | --- | --- |
-| Automated checks | [102 of 102 tests passed](docs/quality.md#automated-checks) across Python (97) and Node (5). Ruff lint and formatting passed. |
+| Automated checks | [113 of 113 tests passed](docs/quality.md#automated-checks) across Python (108) and Node (5). Ruff lint and formatting passed. |
 | Mobile and desktop | Chromium and WebKit passed five viewport sizes each, from 320 × 568 to 1440 × 900. Physical iPhone check pending. |
 | Import | 72 unique messages matched in PDF, EML and text. All 216 comparisons passed. |
 | Quick map with topic headings | 13 of 13 decision matches, 100% F1. First version scored 88.89%. |
