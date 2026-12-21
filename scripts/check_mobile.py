@@ -23,7 +23,7 @@ def exercise(site: str, password: str, target: Path | None, browser: str) -> Non
     def capture(page, name):
         if target:
             target.mkdir(parents=True, exist_ok=True)
-            page.screenshot(path=target / (name + ".png"))
+            page.screenshot(path=target / (name + ".png"), animations="disabled")
 
     errors = []
     with sync_playwright() as pw:
@@ -82,6 +82,11 @@ def exercise(site: str, password: str, target: Path | None, browser: str) -> Non
             p.tap('[aria-label="Back"]')
             p.tap('[aria-label="Close"]')
             p.tap('[data-view="actions"]')
+            assert p.locator(".matrix [data-cell='High-High']").inner_text() == "2"
+            p.tap(".matrix [data-cell='High-High']")
+            assert p.locator(".decision:visible").count() == 2
+            p.tap(".matrix-filter button")
+            assert p.locator(".decision:visible").count() == 4
             p.tap("#open-only")
             assert not p.locator("#done").is_visible()
             p.tap('section.decisions [data-decision="0"]')
@@ -167,6 +172,42 @@ def exercise(site: str, password: str, target: Path | None, browser: str) -> Non
             p.wait_for_selector(".tree")
             assert p.locator(".branch-node").count() == n
             p.tap("#clear")
+        # A separate fictional case exercises the whole matrix with no model request.
+        p.tap("[data-tab=text]")
+        p.fill("#paste", Path("examples/priority-demo.txt").read_text(encoding="utf-8"))
+        p.tap("#preview")
+        p.wait_for_selector("#quick")
+        assert p.locator(".mail").count() == 12
+        p.tap("#quick")
+        p.tap("[data-view=actions]")
+        assert p.locator("[data-rating] .rank-tag").all_text_contents() == [
+            "Critical 90/100",
+            "Medium 50/100",
+            "Low 18/100",
+        ]
+        first = p.locator("[data-rating]").first
+        assert "Quoted EUR 480" in first.inner_text()
+        capture(p, "priority-matrix")
+        p.tap('[data-cell="Low-Low"]')
+        assert p.locator(".decision:visible").count() == 1
+        p.tap(".decision:visible .edit")
+        for key in ["impact", "deadline", "dependency", "risk"]:
+            p.select_option(f"select[name={key}]", "4")
+        assert "Critical · 100/100" in p.locator("#score-preview").inner_text()
+        p.select_option("select[name=effort]", "Small")
+        p.select_option("select[name=cost]", "$$")
+        p.tap("#correction [type=submit]")
+        assert "badge colour" in first.inner_text()
+        assert "100/100" in first.inner_text() and "Effort Small" in first.inner_text()
+        assert "Estimate $$" in first.inner_text()
+        first.locator(".score-breakdown summary").tap()
+        assert "Business impact" in first.inner_text()
+        first.locator(".cite").first.tap()
+        assert "Optional cosmetic" in p.locator("blockquote").inner_text()
+        p.tap('[aria-label="Close"]')
+        p.tap("[data-view=flow]")
+        assert "Noor" in p.locator(".next-card").inner_text()
+        p.tap("#clear")
         p.tap('form[action="/logout"] button')
         p.wait_for_selector(".tree")
         app.close()

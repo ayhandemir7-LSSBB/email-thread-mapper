@@ -80,7 +80,7 @@ function loader(payload, token) {
         ["Drawing topic branches", "split"],
         ["Marking blockers and decisions", "blocked"],
         ["Linking owners to evidence", "owner"],
-        ["Ranking the next steps", "queue"],
+        ["Scoring impact and urgency", "queue"],
       ]
     : [
         [first, "mail"],
@@ -237,10 +237,10 @@ async function prepareMap(data, activity) {
     tracks,
   );
   const brief = quick ? assembleDraft(thread, findings, decisions) : data.brief;
-  const ranked = plan(brief);
+  const ranked = plan(brief, thread);
   await activity.phase(
     4,
-    ranked.open.length + " open · " + ranked.done.length + " decided",
+    ranked.open.length + " priorities · " + ranked.done.length + " decided",
     tracks,
   );
   return { ...data, brief, quick, handovers, fromLog };
@@ -495,7 +495,8 @@ function showBranch(index, origin) {
   const { brief } = session;
   const { tracks } = plan(brief),
     t = tracks[index];
-  const linked = brief.decisions.filter((d) => d.track_id === t.id);
+  const { open, done } = plan(brief, session.thread);
+  const linked = [...open, ...done].filter((d) => d.track_id === t.id);
   const items = t.message_ids.map((id) => session.thread.messages[Number(id.slice(1)) - 1]);
   openSheet(
     t.title,
@@ -586,32 +587,114 @@ function bindHearts(parent) {
       }),
   );
 }
-function decisionRow(d, i, compact = false) {
-  const { brief } = session;
-  const track = [brief.main, ...brief.branches].find((t) => t.id === d.track_id);
-  return (
-    '<article class="decision"><span class="number">' +
-    (d.state === "Open" ? i + 1 : "✓") +
-    "</span><div><small>" +
-    esc(compact ? d.state : track.title) +
-    " · " +
-    esc(d.basis) +
-    "</small><b>" +
-    esc(d.action) +
-    "</b><p>" +
-    esc(d.owner || "Owner unknown") +
-    '</p><div class="meta">' +
-    (d.state === "Open"
-      ? "<span>Urgency " +
-        esc(d.urgency || "unknown") +
-        "</span><span>Cost " +
-        esc(d.cost || "unknown") +
-        "</span>"
-      : "") +
-    sourceButtons(d) +
-    decisionControl(brief.decisions.indexOf(d)) +
-    "</div></div></article>"
+function scoreTag(r) {
+  return `<span class="rank-tag tone-${r.urgency.toLowerCase()}">${r.urgency} <strong>${r.score}/100</strong></span>`;
+}
+
+function scoreDetail(d, r) {
+  const source = d.priorityEdited
+    ? "Reviewer"
+    : session.demo
+      ? "Example"
+      : d.priority
+        ? "AI estimate"
+        : "Text rules";
+  const label =
+    d.urgency && d.urgency !== r.computed ? "Urgency override · calculated " + r.computed : source;
+  const price = d.cost
+    ? "Estimate " + d.cost
+    : r.quoted_cost
+      ? "Quoted " + r.quoted_cost
+      : "Cost unknown";
+  return `<div class="priority-info">
+    <div class="rating-line">${scoreTag(r)}<small>${esc(label)} · ${esc(r.confidence)} confidence${r.known < 4 ? " · Provisional" : ""}</small></div>
+    <p class="why">${esc(r.reason)}</p>
+    <div class="estimates"><span>${esc(price)}</span><span>Effort ${esc(r.effort || "unknown")}</span></div>
+    <details class="score-breakdown"><summary>Score breakdown · ${r.known}/4 factors rated</summary>
+      ${factors.map(([key, title, weight]) => `<div><span>${title} · ${weight}%</span><strong>${r[key] == null ? "Unknown" : r[key] + "/4"}</strong></div>`).join("")}
+      ${r.known < 4 ? "<p>Unknown factors contribute a neutral 2/4. Check this provisional score.</p>" : ""}
+      ${d.cost && r.quoted_cost ? "<p>Original quoted price · " + esc(r.quoted_cost) + "</p>" : ""}
+    </details></div>`;
+}
+
+function priorityMatrix(open, ratings) {
+  if (!open.length) return "";
+  const items = [...ratings.values()];
+  const columns = ["High", "Medium", "Low"];
+  if (items.some((r) => r.impactBand === "Unclear")) columns.push("Unclear");
+  return `<div class="matrix">
+    <div class="matrix-title"><h3>Priority matrix</h3><span>${open.length} open</span></div>
+    <p>Business impact across the top. Tap a count to filter.</p>
+    <table aria-label="Open decisions by urgency and business impact">
+      <thead><tr><th scope="col">Urgency</th>${columns.map((h) => '<th scope="col">' + h + "</th>").join("")}</tr></thead>
+      <tbody>${bands
+        .map(
+          (u) => `<tr class="tone-${u.toLowerCase()}">
+        <th scope="row"><i></i>${u}</th>${columns
+          .map((impact) => {
+            const count = items.filter((r) => r.urgency === u && r.impactBand === impact).length;
+            return (
+              "<td>" +
+              (count
+                ? `<button data-cell="${u}-${impact}" aria-pressed="false" aria-label="${count} open, ${u} urgency, ${impact} impact">${count}</button>`
+                : '<span aria-label="0">·</span>') +
+              "</td>"
+            );
+          })
+          .join("")}</tr>`,
+        )
+        .join("")}</tbody>
+    </table>
+    <div class="matrix-filter" hidden><span role="status"></span><button class="inline-link" type="button">Show all</button></div>
+    <details class="score-key"><summary>How scores work</summary>
+    <p>Business impact 30% · Deadline proximity 25% · Blocking dependencies 25% · Risk of delay 20%.</p>
+    <p>Each factor runs from 0 to 4. Missing evidence counts as 2 and makes the result provisional. Timing refers to the latest dated email. Check whether it still applies.</p>
+    <p>Critical 85–100 · High 65–84 · Medium 40–64 · Low 0–39. Manual urgency takes precedence. Ties favour blockers, then lower cost bands. Effort is separate from cost.</p>
+    </details>
+  </div>`;
+}
+
+function bindMatrix() {
+  const matrix = q(".matrix");
+  if (!matrix) return;
+  const buttons = matrix.querySelectorAll("[data-cell]");
+  const filter = matrix.querySelector(".matrix-filter");
+  const apply = (key) => {
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cell === key)));
+    stage
+      .querySelectorAll("[data-rating]")
+      .forEach((row) => (row.hidden = !!key && row.dataset.rating !== key));
+    filter.hidden = !key;
+    filter.querySelector("span").textContent = key
+      ? key.replace("-", " urgency · ") + " impact"
+      : "";
+    q("#done").hidden = !!key || openOnly;
+  };
+  buttons.forEach(
+    (b) =>
+      (b.onclick = () => apply(b.getAttribute("aria-pressed") === "true" ? "" : b.dataset.cell)),
   );
+  filter.querySelector("button").onclick = () => {
+    const active = matrix.querySelector('[aria-pressed="true"]');
+    apply("");
+    active?.focus();
+  };
+  return () => apply("");
+}
+
+function decisionRow(d, i, compact = false) {
+  const { brief, thread } = session;
+  const track = [brief.main, ...brief.branches].find((t) => t.id === d.track_id);
+  const rating = d.state === "Open" ? priorityFor(d, track, thread) : null;
+  const grouping =
+    rating && !compact ? ` data-rating="${rating.urgency}-${rating.impactBand}"` : "";
+  return `<article class="decision"${grouping}>
+    <span class="number">${rating ? i + 1 : "✓"}</span><div>
+    <small>${esc(compact ? d.state : track.title)} · ${esc(d.basis)}</small>
+    <b>${esc(d.action)}</b><p>${esc(d.owner || "Owner unknown")}</p>
+    ${rating ? scoreDetail(d, rating) : ""}
+    <div class="meta">${sourceButtons(d)}${decisionControl(brief.decisions.indexOf(d))}</div>
+    </div></article>`;
 }
 function switchButton(id, label, on) {
   return (
@@ -796,7 +879,8 @@ function bindConfirmation() {
 }
 function renderMap() {
   const { thread, brief, demo, quick, fictional, handovers = [] } = session;
-  const { blockers, open, next, done } = plan(brief);
+  const ranked = plan(brief, thread);
+  const { blockers, open, next, done, ratings } = ranked;
   scrollCleanup?.();
   const type = demo
     ? "Hand-mapped example"
@@ -818,7 +902,7 @@ function renderMap() {
     '<section class="next-card summary"><div><small>Suggested next step</small><h2>' +
     esc(next) +
     "</h2><p>" +
-    esc(open.find((d) => !d.owner)?.action || open[0]?.action || fallback) +
+    esc(open[0]?.action || fallback) +
     '</p></div><button id="review-actions"><span class="count"><b>' +
     open.length +
     '</b> open</span><span class="count"><b>' +
@@ -847,7 +931,7 @@ function renderMap() {
       .join("") +
     "</nav>" +
     '<div class="map-body" data-panel="flow">' +
-    treeMarkup(brief, plan(brief)) +
+    treeMarkup(brief, ranked) +
     "<aside>" +
     summary +
     (quick
@@ -872,6 +956,11 @@ function renderMap() {
           esc(d.action) +
           "</b><small>" +
           esc(d.owner || "Owner unknown") +
+          " · " +
+          ratings.get(d).urgency +
+          " " +
+          ratings.get(d).score +
+          "/100" +
           "</small></span></button>",
       )
       .join("") || '<p class="fine">No open decisions identified.</p>') +
@@ -886,7 +975,7 @@ function renderMap() {
     '<section data-panel="actions" class="card decisions" hidden><div class="line"><h2>Decisions</h2>' +
     switchButton("open-only", "Open only", openOnly) +
     "</div>" +
-    '<p class="fine">Dependencies first, then urgency and cost. Check all estimates.</p>' +
+    priorityMatrix(open, ratings) +
     (open.map((d, i) => decisionRow(d, i)).join("") || "<p>No open decisions identified.</p>") +
     '<div id="done" ' +
     (openOnly ? "hidden" : "") +
@@ -926,10 +1015,12 @@ function renderMap() {
   stage
     .querySelectorAll("[data-source]")
     .forEach((b) => (b.onclick = () => showSource(b.dataset.source, b.title, b)));
+  const clearMatrix = bindMatrix();
   stage.querySelectorAll("[data-jump]").forEach(
     (b) =>
       (b.onclick = () => {
         setView("actions");
+        clearMatrix?.();
         const target = stage.querySelectorAll(".decision")[Number(b.dataset.jump)];
         target?.scrollIntoView?.({ block: "nearest" });
         target?.querySelector(".edit")?.focus({ preventScroll: true });
@@ -953,10 +1044,12 @@ function renderMap() {
   for (const b of stage.querySelectorAll("#cases,#other-examples")) b.onclick = () => showCases(b);
   q("#review-actions").onclick = q("#all-actions").onclick = () => {
     setView("actions");
+    clearMatrix?.();
     q(".seg").scrollIntoView?.({ block: "nearest" });
   };
   bindToggle(q("#open-only"), (v) => {
     openOnly = v;
+    clearMatrix?.();
     q("#done").hidden = v;
   });
   bindEditors(stage);

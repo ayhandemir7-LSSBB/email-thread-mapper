@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Engineering guide](../AGENTS.md) · [Quality results](../docs/quality.md) · [Delivery cards](../project_structure.md)
 
-**21 December 2026 · Invited pilot.** The [live AI check](../docs/quality.md#live-ai-check) returned a cited brief after credits were restored. [All 113 automated tests passed](../docs/quality.md#automated-checks). See the [numbered PDF result](../docs/quality.md#numbered-pdf-check) and [Cedar Depot walkthrough](../demo/README.md).
+**21 December 2026 · Invited pilot.** The [live AI check](../docs/quality.md#live-ai-check) returned a cited brief after credits were restored. [All 135 automated tests passed](../docs/quality.md#automated-checks). See the [numbered PDF result](../docs/quality.md#numbered-pdf-check) and [Cedar Depot walkthrough](../demo/README.md).
 
 ## Before picking up work
 
@@ -15,6 +15,7 @@ Read the decision log below. Check the latest commits, open pull requests and [R
 | Ready | UX1 · Pilot lead | Try a physical iPhone in Safari with larger text, portrait and landscape, rotation and VoiceOver. | Device, OS, checks and issues, using fictional content |
 | Ready | P1 · Product owner | Observe an invited reviewer on one sample. Ask for the blocking decision and the email proving it. | Anonymised timing and corrections in the [pilot scorecard](../gtm/README.md) |
 | Verified | A1 · Workspace owner | Review shared access and usage limits before expanding the pilot. | [Main St](../docs/quality.md#live-ai-check) returned all eight messages and 12 verified excerpts. |
+| Ready | Q4 · Pilot reviewer | Rate unseen open actions before viewing the AI matrix. | Compare first action, urgency band, deadline interpretation and cost evidence with the [priority checks](../docs/quality.md#priority-checks). |
 | Ready | Q3 · Engineering | Investigate why Main St omitted a permit action and returned Waiting for the main track. Check incomplete closing lists on further exports. | Measure actions, owners and dependencies separately. Retain the first-pass results. |
 | Needs review | D1 · Privacy and deployment leads | Evaluate actual data use, roles, contracts, retention and locations before a client pilot. | [GDPR checklist](../gdpr/README.md) and [AI review](../eu-ai-act/README.md) with scope, date and accountable reviewer |
 | Later | F1 · Product owner | Evaluate OCR, MSG, exports and inbox requests against user evidence. | A separate scoped decision before adding integrations or persistence |
@@ -38,6 +39,7 @@ Dates use Berlin time. Owner means the project owner. Entries marked implemented
 | D11 · 21 Dec | Record the [PR 9](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/9) test results and the confirmed credit issue. A1 stays open until a successful live check. | Owner approved a documentation commit and merge after checks. No new provider request or billing change. |
 | D12 · 21 Dec | Close A1 after the [successful follow-up](../docs/quality.md#live-ai-check). Improve numbered PDF intake and quick maps, then check the [29-message export](../docs/quality.md#numbered-pdf-check). | Owner approved fixes, regression tests, documentation, merge and deploy after checks, plus one AI analysis of the fictional export after preview verification. The supplied PDF stays outside Git. |
 | D13 · 21 Dec | M2 · Require a timeline assignment for each email and resolve citations from numbered passages for long AI analyses. Preserve source checks after the [first long analysis failed validation](../docs/quality.md#long-thread-ai-checks). | Owner approved a separate fix, merge after checks and one more paid test on the same fictional PDF. Record only aggregate results in the pull request. No additional runs, model or billing changes. |
+| D14 · 21 Dec | M3 and M4 · Add a [priority matrix](../docs/evaluation.md#priority-matrix) with 30% impact, 25% deadline, 25% dependencies and 20% delay risk. Keep effort separate from cost. | Owner requested implementation, testing, commit and deployment. Use the existing analysis request. Neutral missing values, provisional labels and band thresholds are implementation choices. [Verification](../docs/quality.md#priority-checks) |
 
 ## Updating the board
 

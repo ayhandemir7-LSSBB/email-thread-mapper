@@ -6,9 +6,23 @@
 
 ## Automated checks
 
-**113 of 113 tests passed.** The 108 Python and five Node tests cover printed message boundaries, wrapped addresses, privacy, topic grouping, closing lists, owners, handovers and superseded summaries. The [11 additions](../tests/test_passages.py) since [PR 11](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/11) check long AI requests with synthetic messages and a simulated provider. Ruff lint and formatting passed. Both v1 reports matched the tracked files exactly.
+**135 of 135 tests passed.** The 124 Python and 11 Node tests include [provider input and price checks](../tests/test_priority.py), [long analyses](../tests/test_passages.py) and [priority calculations](../tests/plan.test.cjs). Ruff lint and formatting passed. Both v1 reports matched the tracked files exactly.
 
 The test suite runs offline. The separate [live AI check](#live-ai-check) tests the hosted provider path.
+
+## Priority checks
+
+The [Harbour Hall case](../examples/priority-demo.txt) contains 12 fictional messages. The simple closing list provides three open actions. We checked the following quick map results against the [scoring formula](evaluation.md#priority-matrix). These values test the rules and arithmetic. AI may weigh the wording differently.
+
+| Action | Impact, deadline, dependency, delay risk | Expected | Observed |
+| --- | --- | --- | --- |
+| Inspection fee | 4, 4, 4, unknown | Critical · 90 | Critical · 90, quoted EUR 480 |
+| Contact sheet | 2, 2, unknown, unknown | Medium · 50 | Medium · 50 |
+| Optional badge colour | 1, 0, 0, unknown | Low · 18 | Low · 18 |
+
+In Chromium and WebKit the reviewer filtered to the optional action, moved all four factors to 4, changed cost and effort, and saved. The action moved to first place at 100. Its original quote remained accessible. The Flow view updated the first contact. The private 29-email quick map also passed the mobile and desktop regression checks. Browser emulation is separate from testing a physical device.
+
+The [hosted follow-up](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pulls?q=is%3Apr+head%3Afeature%2FM3-M4-priority-matrix) records the release status and any separate provider result. The v1 decision benchmark does not score urgency.
 
 ## Numbered PDF check
 
@@ -101,7 +115,7 @@ For 12 or more messages the [new analysis path](../app/passages.py) asks the mod
 | Offline failure cases | Invented keys, missing messages, empty evidence, invalid topic numbers and altered quotes rejected | Invalid maps cannot pass these checks. |
 | Large synthetic input | 300 messages kept their original words within the passage limit | Index coverage only. No live request at that size. |
 
-See the [M2 pull request](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pulls?q=is%3Apr+head%3Afeature%2FM2-source-passages) for the separate hosted follow-up. Check source agreement and coverage of the closing list independently. A real excerpt can still support an incorrect interpretation.
+The [hosted follow-up on PR 12](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/12) completed in 42.2 seconds. It returned 141 matching excerpts, all six confirmed decisions and all five open items. Nine of those 11 owner labels matched. Two handovers appeared as decisions. Four other actions were also included. This predates the priority matrix.
 
 ### Earlier credit issue
 

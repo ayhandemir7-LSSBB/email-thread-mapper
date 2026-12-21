@@ -32,7 +32,7 @@
 ### M3 and M4 · Interaction
 
 - **M3.1** Use topics as tracks. The same contractor appears on multiple tracks. Show the main issue, split, stations and blocking dependencies, with text as well as colour.
-- **M3.2** Rank open decisions by impact on the main line, urgency and then cost as a tie-breaker. Missing values stay unknown. Explain why the first item matters.
+- **M3.2** Use the [priority matrix](docs/evaluation.md#priority-matrix) to rank open actions by business impact, deadline proximity, dependencies and delay risk. Show provisional scores, source links and confidence. Preserve reviewer overrides.
 - **M4.1** Preserve cited emails while changing the working assessment. Recalculate after edits. Any edit after confirmation returns the result to draft.
 
 - **M3.3** Show the project, forks, labelled owners and active dependencies together at phone sizes. A branch opens the supporting messages without losing the overview. Check all five loading stages and reduced motion.
@@ -53,7 +53,7 @@
 | PDF | Digital exports with a usable text layer | Sample documents require OCR or different layouts |
 | Language | English first | The director supplies other header formats |
 | Source coverage | Only the supplied history is available | Decisions live in attachments or separate threads |
-| Cost and urgency | Editable suggestions, unknown unless supported | The user defines bands and priority rules |
+| Cost and urgency | Use the four approved weights and editable estimates. Only show source-backed prices or clearly labelled cost bands | Review disagreements with human reviewers |
 | Hosting | Local app plus a public fictional demo and an invitation-only Render workspace | Before expanding to additional people or sensitive data |
 
 ## Later

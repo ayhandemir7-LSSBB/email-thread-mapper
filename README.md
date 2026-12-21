@@ -55,17 +55,29 @@ For AI maps of 12 or more emails, the app numbers passages and asks the model to
 
 The pilot handles up to 12 MiB per file, 80 PDF pages, 180,000 characters and 300 messages. English headers work best. Scanned pages require a text layer. Missing replies, other inbox threads and attachments cannot be recovered. [Data flow](docs/data-handling.md) · [MVP scope](mvp/README.md)
 
+## Which action comes first?
+
+Open **Decisions** to see a matrix of urgency and business impact. Tap a count to see the actions in that group. Open **Score breakdown** for the four ratings, then tap a message ID to check the source. **Edit** recalculates the order in your tab without another AI request.
+
+<img src="docs/screenshots/priority-matrix.png" width="300" alt="Phone view of the Harbour Hall example with three open tasks and the inspection fee ranked first at 90 out of 100">
+
+The app weights business impact at 30%, deadline proximity at 25%, blocking dependencies at 25% and delay risk at 20%. Missing factors use a neutral midpoint and the score is marked provisional. Timing is relative to the conversation. Confirm deadlines before acting on an old thread.
+
+AI suggests the factors in the same request that creates the map. The quick map uses local text rules. A quoted price, a reviewer's cost band and estimated effort have different meanings. [Try the 12-message example](examples/priority-demo.txt) by pasting it into the workspace. [See the scoring rules](docs/evaluation.md#priority-matrix).
+
 ## Quality at a glance
 
 | Check | Result on 21 December 2026 |
 | --- | --- |
-| Automated checks | [113 of 113 tests passed](docs/quality.md#automated-checks) across Python (108) and Node (5). Ruff lint and formatting passed. |
+| Automated checks | [135 of 135 tests passed](docs/quality.md#automated-checks) across Python (124) and Node (11). Ruff lint and formatting passed. |
 | Mobile and desktop | Chromium and WebKit passed five viewport sizes each, from 320 × 568 to 1440 × 900. Physical iPhone check pending. |
 | Import | 72 unique messages matched in PDF, EML and text. All 216 comparisons passed. |
 | Quick map with topic headings | 13 of 13 decision matches, 100% F1. First version scored 88.89%. |
 | Same emails without headings | 10 matches from 12 predictions against 13 expected, 80% F1. Four extra branches. |
+| [Priority matrix](docs/quality.md#priority-checks) | The three fictional actions ranked in the expected order. Editing the factors changed the first action and kept its citation. |
 | Numbered PDF · quick map | 29 of 29 messages and dates, three labelled tracks, six decisions, five open items and two handovers. The closing email contained the lists. |
-| Hosted OpenAI check | Main St returned a brief in 18.5 seconds. All 12 excerpts matched their sources. The brief covered three of four reference decisions and missed the permit action. |
+| Hosted OpenAI check · eight messages | Main St returned a brief in 18.5 seconds. All 12 excerpts matched their sources. The brief covered three of four reference decisions and missed the permit action. |
+| Hosted OpenAI check · 29 messages | [PR 12](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/12) covered all 11 closing items. Nine owner labels matched. There were six additional entries. |
 
 The F1 scores measure browser rules on fictional development cases. Real-world accuracy remains unmeasured. [Live AI check](docs/quality.md#live-ai-check) · [Reference answers](benchmarks/v1/expected.json) · [Scoring method](docs/evaluation.md) · [Missed decisions](benchmarks/v1/unlabelled.json)
 

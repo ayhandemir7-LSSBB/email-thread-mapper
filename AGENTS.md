@@ -32,6 +32,7 @@ Use a fresh branch name for each new workstream. Start from the agreed base. Kee
 | --- | --- |
 | `app/intake.py` | In-memory text, PDF and email parsing, chronology and page references |
 | `app/analysis.py` | Extraction schema, evidence checks and model boundary |
+| `app/priority.py` | AI factor definitions, confidence limits and currency evidence checks |
 | `app/passages.py` | Numbered passages and required message assignments for long AI analyses |
 | `app/service.py` | Application operations and safe error messages |
 | `app/web/` | Shared local and hosted UI, quick mapping rules, phone tree, progress, ranking and review |

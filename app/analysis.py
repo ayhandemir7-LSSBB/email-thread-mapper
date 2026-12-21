@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict
 from .intake import Thread, read_thread
 from .passages import (
     LONG_THREAD,
+    Action,
     CitationError,
     CoverageError,
     MissingOutputError,
@@ -18,6 +19,7 @@ from .passages import (
     plan_schema,
     unpack_plan,
 )
+from .priority import PRIORITY_INSTRUCTIONS, check_estimate
 
 EXAMPLES = Path(__file__).resolve().parent.parent / "examples"
 DEFAULT_MODEL = "gpt-6-luna"
@@ -46,14 +48,8 @@ class Track(Record):
     evidence: list[Evidence]
 
 
-class Decision(Record):
+class Decision(Action):
     track_id: str
-    action: str
-    state: Literal["Open", "Decided"]
-    owner: str | None
-    basis: Basis
-    urgency: Literal["High", "Medium", "Low"] | None
-    cost: Literal["$", "$$", "$$$"] | None
     evidence: list[Evidence]
 
 
@@ -107,6 +103,9 @@ def validate_sources(thread: Thread, brief: Brief) -> Brief:
             )
             if item.owner.casefold() not in source.casefold():
                 item.basis = "Inferred"
+    for decision in brief.decisions:
+        if decision.priority is not None:
+            check_estimate(decision.priority, [ref.quote for ref in decision.evidence])
     return brief
 
 
@@ -122,13 +121,14 @@ only where supported. Do not invent dates, delays or deadlines. Do not derive el
 from silence. A proposal is not an approval. A requirement is not proof of failure.
 List made and still-open decisions, deduplicating repeated requests.
 Use an owner only if directly supported, otherwise null. For an approved decision use its
-actual decision-maker. Do not assume the sender is responsible. Missing urgency and cost
-are null. Never fabricate estimates. Use Explicit only when every claim on that item is
+actual decision-maker. Do not assume the sender is responsible.
+Use Explicit only when every factual claim on that item is
 directly supported, Inferred for interpretation, Unknown for insufficient evidence.
 """
 
 INSTRUCTIONS = (
     COMMON
+    + PRIORITY_INSTRUCTIONS
     + """Give each track a unique short ID. Attach decisions by track ID.
 Every track and decision needs at least one short, verbatim, nonempty contiguous quote
 from a cited message body. Use exact message IDs. Do not quote the header or subject.
@@ -138,6 +138,7 @@ For a decision, cite its actual approval or request. Include no HTML or markup."
 
 LONG_INSTRUCTIONS = (
     COMMON
+    + PRIORITY_INSTRUCTIONS
     + """The message bodies are split into ordered passages.
 For every topic and action select one or more exact passage keys in sources.
 Use only keys attached to the supplied passages. Select the actual approval, request
@@ -188,6 +189,12 @@ def extract(thread: Thread, *, consent: bool, client: OpenAI | None = None) -> B
     brief = response.output_parsed
     if lookup is not None:
         brief = Brief.model_validate(unpack_plan(brief, lookup))
+    # Manual bands are reserved for the hand-mapped sample and reviewer edits.
+    # An AI response cannot override the local calculation or assert a price band.
+    for decision in brief.decisions:
+        decision.urgency = decision.cost = None
+        if decision.state != "Open":
+            decision.priority = None
     return validate_sources(thread, brief)
 
 

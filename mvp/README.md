@@ -29,7 +29,7 @@ The team approved a drainage basket after two tests. A clip then came loose in a
 | Read | One text PDF, EML with quoted history, or pasted conversation | Sender, date, recovered order, warnings and page references where available |
 | Map | Browser rules after preview, or opt-in provider analysis when configured | Topics, status labels, dependencies and the emails behind them |
 | Review | Tap a branch, search emails, bookmark evidence and correct decisions | Original message stays unchanged. A correction updates the draft. |
-| Prioritise | Rank dependencies first, then urgency and cost band | Missing owners need confirmation. Cost bands are estimates. |
+| Prioritise | Use the [impact and urgency matrix](../docs/evaluation.md#priority-matrix) to inspect the first action and edit its factors | Confirm provisional scores and deadlines. Cost and effort are separate. |
 | Confirm | Hold to confirm or use the confirmation dialog | Editing reopens the draft. Nothing is sent to another system. |
 | Finish | Clear and sign out | A private preview requires sign-in again. There is no map history. |
 
