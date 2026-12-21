@@ -17,7 +17,7 @@ Use the [public demo](https://email-thread-mapper.onrender.com/) to explore a fi
 ## How a request moves through the app
 
 1. The public page loads the hand-mapped sample. Review changes stay in that tab.
-2. The private page submits credentials to the hosted service. The access module checks either the owner login or an invitation. The server issues a temporary session cookie.
+2. The private page submits the workspace password or an access code. The optional username stays in the browser. The server issues a temporary session cookie.
 3. The private preview endpoint passes one file or text submission to a short-lived parser process. The browser receives the recovered timeline. The session keeps a digest to check that the reviewed messages match any analysis request. **Try the sample PDF** runs the parser on a fixed file and clears that digest. The sample can only open its hand-mapped brief.
 4. If the owner has configured the provider and a reviewer gives permission, the analysis step checks the returned quotes against the supplied messages. The browser renders the brief and recalculates the plan as the reviewer edits it.
 

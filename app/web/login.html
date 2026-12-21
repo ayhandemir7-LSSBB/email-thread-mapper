@@ -4,8 +4,9 @@
   <p>Review a PDF, an EML file or pasted emails.</p>
   <p class="login-error" role="alert">{{error}}</p>
   <form method="post" action="/login" {{password_hidden}}>
-    <label for="username">Username</label>
-    <input id="username" name="username" type="text" required maxlength="128"
+    <label for="username">Username (optional)</label>
+    <!-- Omit the name attribute so the browser only submits the password. -->
+    <input id="username" type="text" placeholder="Enter any name or leave blank"
       autocomplete="username" spellcheck="false" autocapitalize="none" autocorrect="off" />
     <label for="password">Password</label>
     <input id="password" name="password" type="password" required maxlength="256"

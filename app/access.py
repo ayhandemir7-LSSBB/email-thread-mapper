@@ -22,10 +22,7 @@ class Access:
         }
         if OWNER not in self.codes:
             raise RuntimeError("Set a random MAPPER_ACCESS_CODE of at least 24 characters.")
-        self.username = os.environ.get("MAPPER_USERNAME", "").strip().encode()
         self.password_hash = os.environ.get("MAPPER_PASSWORD_HASH", "").strip()
-        if bool(self.username) != bool(self.password_hash):
-            raise RuntimeError("Configure both workspace login settings together.")
         if self.password_hash:
             try:
                 params = extract_parameters(self.password_hash)
@@ -56,18 +53,19 @@ class Access:
                 (name for name, value in self.codes.items() if secrets.compare_digest(code, value)),
                 None,
             )
-        if not self.has_password or set(form) != {"username", "password"}:
+        # Older sign-in forms may still submit a username. All password
+        # sessions use the same quota regardless of the name entered.
+        form.pop("username", None)
+        if not self.has_password or set(form) != {"password"} or len(form["password"]) != 1:
             return None
         password = form["password"][0]
         if not password or len(password) > 256:
             return None
-        matches = secrets.compare_digest(form["username"][0].strip().encode(), self.username)
         try:
-            # Also check the hash for unknown usernames. Both paths give the same response.
             valid = HASHER.verify(self.password_hash, password)
         except (InvalidHashError, VerificationError):
             return None
-        return OWNER if matches and valid else None
+        return OWNER if valid else None
 
 
 if __name__ == "__main__":

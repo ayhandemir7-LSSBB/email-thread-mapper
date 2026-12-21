@@ -84,10 +84,7 @@ def check(sign_in: bool = False) -> None:
     if not sign_in:
         return
 
-    credentials = {
-        "username": input("Workspace username ").strip(),
-        "password": getpass.getpass("Workspace password (hidden) "),
-    }
+    credentials = {"password": getpass.getpass("Workspace password (hidden) ")}
     request("/login", 303, urlencode(credentials).encode())
     del credentials
     try:

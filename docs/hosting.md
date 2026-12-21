@@ -14,7 +14,7 @@ The Render web service runs the public demo and private workspace in one Python 
 | Start | `python -m uvicorn app.hosted:create_app --factory --host 0.0.0.0 --port "$PORT" --workers 1 --no-access-log --no-server-header` |
 | Health check | `/healthz` |
 | Public route | `/` opens the interactive, hand-mapped example |
-| Private route | `/workspace` requires the owner login or an access code before preview or analysis |
+| Private route | `/workspace` requires the workspace password or an access code before preview or analysis |
 
 Use the service's HTTPS URL. The app checks POST origins against `RENDER_EXTERNAL_URL`. Review the allowed origin and the location notice if adding a domain or changing region. The free instance can sleep after inactivity. Reopening it may take a minute. No database or disk is required.
 
@@ -30,7 +30,7 @@ The pilot needs no n8n workflow. Render handles releases, and preview and consen
 
 In the Render Dashboard open the service, then **Environment**. Keep the following values out of the repository, chat, logs and URLs.
 
-- **Owner login.** Choose a private username and a long, unique password. Run `python -m app.access` locally in the project environment. Enter the password twice at the hidden prompts. Save the resulting Argon2id hash in `MAPPER_PASSWORD_HASH` and the username in `MAPPER_USERNAME` together. Keep the password in a password manager. Omit both variables for a code-only installation.
+- **Workspace password.** Choose a long, unique password. Run `python -m app.access` locally in the project environment. Enter the password twice at the hidden prompts. Save the resulting Argon2id hash in `MAPPER_PASSWORD_HASH`. The username field accepts any text and can be left blank. The service ignores any previous `MAPPER_USERNAME` setting. Anyone with the password can sign in. Omit the hash for a code-only installation.
 - **Owner backup.** Keep `MAPPER_ACCESS_CODE` configured. Use a password manager to create a unique random code of 32 or more ASCII letters and digits. Startup fails if the owner code is missing or shorter than 24 characters. Select **Use an access code** to sign in this way. Both owner methods share the same usage limits.
 - **Guest.** Add a separate random value for each invited reviewer, for example under `MAPPER_GUEST_01`. Share just that guest's code privately. Guests have the same preview and analysis capabilities as the owner. Delete the guest variable and deploy to revoke access.
 - **Optional analysis.** Set a dedicated `OPENAI_API_KEY` with appropriate model access and spending controls. The default model is configured in `app/analysis.py`. Use `OPENAI_MODEL` to override it. The public demo never calls the provider. Without a key, signed-in reviewers can still preview messages.
@@ -40,7 +40,7 @@ In the Render Dashboard open the service, then **Environment**. Keep the followi
 
 Sessions last up to four hours and end on restart or sleep. The service holds up to 128 sessions, the most recent preview digest per session and usage counters in memory. Users may need to preview again after working in another tab. The app does not save a history of emails or maps.
 
-The app accepts up to 30 login submissions per minute in total, including at most six username and password attempts. Each member can request 20 previews per ten minutes. The service handles one private preview and one analysis at a time. Analysis requires a matching preview and explicit consent. The service accepts up to five analysis requests per member and 20 overall per hour while the process runs. These limits reset on restart and do not guarantee a monetary ceiling. The provider may retry a request.
+The app accepts up to 30 login submissions per minute in total, including at most six password attempts. All password users share the same usage limits, regardless of the username entered. Each member can request 20 previews per ten minutes. The service handles one private preview and one analysis at a time. Analysis requires a matching preview and explicit consent. The service accepts up to five analysis requests per member and 20 overall per hour while the process runs. These limits reset on restart and do not guarantee a monetary ceiling. The provider may retry a request.
 
 ## Verify the live service
 
