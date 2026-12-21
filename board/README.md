@@ -14,7 +14,7 @@ Read the decision log below. Check the latest commits, open pull requests and [R
 | Ready | Q2 · Independent reviewer | Draft unseen fictional conversations with forwarded and nested replies. Freeze the answer key before running the mapper. | New versioned cases, first-pass scores and a record of what was held out |
 | Ready | UX1 · Pilot lead | Try a physical iPhone in Safari with larger text, portrait and landscape, rotation and VoiceOver. | Device, OS, checks and issues, using fictional content |
 | Ready | P1 · Product owner | Observe an invited reviewer on one sample. Ask for the blocking decision and the email proving it. | Anonymised timing and corrections in the [pilot scorecard](../gtm/README.md) |
-| Investigating | A1 · Workspace owner | Determine why the service detected the key but returned no brief. Review shared access and usage limits before expanding the pilot. | One successful authorised fictional analysis with verified citations. Keep credentials and raw errors out of Git. |
+| Investigating | A1 · Workspace owner | Check the [server category](../docs/hosting.md#diagnose-an-ai-failure) for the approved follow-up test. Review shared access and usage limits before expanding the pilot. | One successful authorised fictional analysis with verified citations. Keep credentials and raw errors out of Git. |
 | Needs review | D1 · Privacy and deployment leads | Evaluate actual data use, roles, contracts, retention and locations before a client pilot. | [GDPR checklist](../gdpr/README.md) and [AI review](../eu-ai-act/README.md) with scope, date and accountable reviewer |
 | Later | F1 · Product owner | Evaluate OCR, MSG, exports and inbox requests against user evidence. | A separate scoped decision before adding integrations or persistence |
 
@@ -33,6 +33,7 @@ Dates use Berlin time. Owner means the project owner. Entries marked implemented
 | D07 · 21 Dec | Organise documentation, add screenshots, quality history and this board. Track ROI as an assumption until measured. | Owner requested repository improvements. This board is maintained in Git. |
 | D08 · 21 Dec | Add both [Cedar Depot videos](../demo/README.md), matching captions, scripts and the separate Sarah narration. Keep the original pitch. | Owner approved a media and documentation merge after checks. The owner will send the invitation. No external message or repository access grant is included. |
 | D09 · 21 Dec | Verify the existing Render deployment after the owner configured OpenAI. | Owner authorised one fictional Main St analysis. [Results](../docs/quality.md#live-ai-check) distinguish configuration, preview and provider response. This did not authorise a paid benchmark. |
+| D10 · 21 Dec | Add a server-side category for failed analysis. Keep the existing browser response and avoid recording content or exception details. | Owner approved a tested diagnostic merge, deployment and one further fictional test for A1. No model, key or billing changes. [Coverage](../docs/quality.md#diagnostic-coverage) |
 
 ## Updating the board
 
