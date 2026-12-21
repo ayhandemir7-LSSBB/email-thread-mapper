@@ -1,6 +1,9 @@
 """Classify analysis failures without copying provider data into logs."""
 
 import openai
+from pydantic import ValidationError
+
+from .passages import AssignmentError, CitationError, CoverageError, MissingOutputError
 
 # Only the values in this table and the literals below may enter the log.
 # A specific limit takes precedence over a broad insufficient_quota type.
@@ -59,6 +62,16 @@ def failure_category(error: Exception) -> str:
         return "response_format"
     if isinstance(error, openai.OpenAIError):
         return "provider_client"
+    if isinstance(error, CitationError):
+        return "source_mismatch"
+    if isinstance(error, AssignmentError):
+        return "unknown_topic"
+    if isinstance(error, CoverageError):
+        return "timeline_coverage"
+    if isinstance(error, MissingOutputError):
+        return "missing_output"
+    if isinstance(error, ValidationError):
+        return "response_format"
     if isinstance(error, (ValueError, KeyError)):
         return "response_validation"
     if isinstance(error, ImportError):

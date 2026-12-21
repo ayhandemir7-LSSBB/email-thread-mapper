@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Engineering guide](../AGENTS.md) · [Quality results](../docs/quality.md) · [Delivery cards](../project_structure.md)
 
-**21 December 2026 · Invited pilot.** The [live AI check](../docs/quality.md#live-ai-check) returned a cited brief after credits were restored. [All 102 automated tests passed](../docs/quality.md#automated-checks). See the [numbered PDF result](../docs/quality.md#numbered-pdf-check) and [Cedar Depot walkthrough](../demo/README.md).
+**21 December 2026 · Invited pilot.** The [live AI check](../docs/quality.md#live-ai-check) returned a cited brief after credits were restored. [All 113 automated tests passed](../docs/quality.md#automated-checks). See the [numbered PDF result](../docs/quality.md#numbered-pdf-check) and [Cedar Depot walkthrough](../demo/README.md).
 
 ## Before picking up work
 
@@ -37,6 +37,7 @@ Dates use Berlin time. Owner means the project owner. Entries marked implemented
 | D10 · 21 Dec | Add a server-side category for failed analysis. Keep the existing browser response and avoid recording content or exception details. | Owner approved a tested diagnostic merge, deployment and one further fictional test for A1. No model, key or billing changes. [Coverage](../docs/quality.md#diagnostic-coverage) |
 | D11 · 21 Dec | Record the [PR 9](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/9) test results and the confirmed credit issue. A1 stays open until a successful live check. | Owner approved a documentation commit and merge after checks. No new provider request or billing change. |
 | D12 · 21 Dec | Close A1 after the [successful follow-up](../docs/quality.md#live-ai-check). Improve numbered PDF intake and quick maps, then check the [29-message export](../docs/quality.md#numbered-pdf-check). | Owner approved fixes, regression tests, documentation, merge and deploy after checks, plus one AI analysis of the fictional export after preview verification. The supplied PDF stays outside Git. |
+| D13 · 21 Dec | M2 · Require a timeline assignment for each email and resolve citations from numbered passages for long AI analyses. Preserve source checks after the [first long analysis failed validation](../docs/quality.md#long-thread-ai-checks). | Owner approved a separate fix, merge after checks and one more paid test on the same fictional PDF. Record only aggregate results in the pull request. No additional runs, model or billing changes. |
 
 ## Updating the board
 
