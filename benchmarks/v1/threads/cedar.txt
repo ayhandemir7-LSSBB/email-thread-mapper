@@ -1,0 +1,167 @@
+From: Iris Holt <iris.holt@example.invalid>
+Date: Tue, 22 Sep 2026 15:25:00 +0000
+Subject: Cedar tram depot handover
+To: Fictional project team <cedar@example.invalid>
+
+The meeting minutes now separate the two reinstatement checks from the stores order. The control schedule and locker layout are in the accepted section. The team can take delivery of loose stock next month. Please bring the wash witness sheet and the night shift record when we reconvene.
+
+From: Kit Rowe <kit.rowe@example.invalid>
+Date: Tue, 22 Sep 2026 09:08:00 +0000
+Subject: Cedar tram depot handover
+To: Fictional project team <cedar@example.invalid>
+
+Night training: We are waiting for Noah Vale to approve the Friday yard roster. Handover depends on a signed night training record. There is a second problem with the overtime budget. Who can authorise the mentor's extra hours? No budget holder was named on the call.
+
+From: Luz Vega <luz.vega@example.invalid>
+Date: Mon, 21 Sep 2026 15:44:00 +0000
+Subject: Cedar tram depot handover
+To: Fictional project team <cedar@example.invalid>
+
+Drainage: Handover is blocked until the replacement clips pass a witnessed heavy wash. Luz Vega owns the retest. Keep the wash bay out of the acceptance pack for the moment. The supplier has reserved a crew, but a reservation is not a successful retest.
+
+From: Theo Ross <theo.ross@example.invalid>
+Date: Mon, 21 Sep 2026 08:27:00 +0000
+Subject: Cedar tram depot handover
+To: Fictional project team <cedar@example.invalid>
+
+Spare parts: Would Priya Nair sign off the order for two loose pins by Tuesday? The warehouse loan covers the first month. The commercial order can wait until after handover if the vendor extends the price, so it is outside the opening conditions.
+
+From: Jules Hart <jules.hart@example.invalid>
+Date: Fri, 18 Sep 2026 14:10:00 +0000
+Subject: Cedar tram depot handover
+To: Fictional project team <cedar@example.invalid>
+
+Crew rooms: I checked the replacement hinge at the end of the late shift. The guard now clears the door and the lockers can be used as agreed. I have put the keys on the issue board. This was a fit adjustment and the original approval stands.
+
+From: Uma Dean <uma.dean@example.invalid>
+Date: Fri, 18 Sep 2026 08:46:00 +0000
+Subject: Cedar tram depot handover
+To: Fictional project team <cedar@example.invalid>
+
+Drainage: The basket clips came loose during a third cycle with the heavy wash setting. We found one clip in the collection tray. The inspector has withdrawn yesterday's acceptance, and the supplier is cutting a deeper slot before the next witnessed run.
+
+From: Amir Shah <amir.shah@example.invalid>
+Date: Thu, 17 Sep 2026 16:29:00 +0000
+Subject: Cedar tram depot handover
+To: Fictional project team <cedar@example.invalid>
+
+Traction power: I approve the revised switching schedule and the road-three labels. Control has read back the feeder number from revision D and the two station copies now match. Please archive last month's draft with the audit record so it stays out of the shift folder.
+
+From: Kit Rowe <kit.rowe@example.invalid>
+Date: Thu, 17 Sep 2026 10:12:00 +0000
+Subject: Cedar tram depot handover
+To: Fictional project team <cedar@example.invalid>
+
+Night training: The duty planner withdrew Thursday's yard slot because two delivery trams will arrive late. We could use Friday after the last inspection movement. The alternative involves overtime for the mentor and needs a fresh roster before anyone is called in.
+
+From: Theo Ross <theo.ross@example.invalid>
+Date: Wed, 16 Sep 2026 16:48:00 +0000
+Subject: Cedar tram depot handover
+To: Fictional project team <cedar@example.invalid>
+
+Spare parts: Purchasing returned the price comparison. Two loose pins from the vendor cost 86 euros before freight. Stores would prefer to keep the borrowed pin as a contingency and return it at the next stock count. The vendor quote expires on Tuesday.
+
+From: Fran Wong <fran.wong@example.invalid>
+Date: Wed, 16 Sep 2026 09:31:00 +0000
+Subject: Cedar tram depot handover
+To: Fictional project team <cedar@example.invalid>
+
+Crew rooms: The joiner installed both lockers. The night supervisor tried the doors with a coat hanging inside and the hinge on the second unit fouled the heater guard. I have asked the joiner to change that hinge. The original locker layout is still accepted.
+
+From: Luz Vega <luz.vega@example.invalid>
+Date: Tue, 15 Sep 2026 15:14:00 +0000
+Subject: Cedar tram depot handover
+To: Fictional project team <cedar@example.invalid>
+
+Drainage: I approve the clipped basket following two successful wash cycles. The water cleared within six minutes each time. Please add the basket check to the existing cleaning round and keep a photograph of the clips behind the maintenance card.
+
+From: Amir Shah <amir.shah@example.invalid>
+Date: Tue, 15 Sep 2026 09:50:00 +0000
+Subject: Cedar tram depot handover
+To: Fictional project team <cedar@example.invalid>
+
+Traction power: The field crew matched both cable ends to revision D and installed the replacement plate. A witness from the operator signed the inspection register. I sent the marked schedule to control, which will retain it with the original for the audit.
+
+From: Iris Holt <iris.holt@example.invalid>
+Date: Mon, 14 Sep 2026 14:33:00 +0000
+Subject: Cedar tram depot handover
+To: Fictional project team <cedar@example.invalid>
+
+At the inspection walk we found no reason to combine the stores order with the operational handover. Please keep the warehouse loan separate in the minutes. The training roster still needs to match the yard access schedule and the power team will take the first five minutes.
+
+From: Kit Rowe <kit.rowe@example.invalid>
+Date: Mon, 14 Sep 2026 08:16:00 +0000
+Subject: Cedar tram depot handover
+To: Fictional project team <cedar@example.invalid>
+
+Night training: The simulator room is booked for Thursday at 20:00. The second group will need the physical yard after 22:00 because the simulator has no wash-road view. A training sign-off for the simulator alone would not demonstrate the blind-corner procedure.
+
+From: Jules Hart <jules.hart@example.invalid>
+Date: Fri, 11 Sep 2026 14:52:00 +0000
+Subject: Cedar tram depot handover
+To: Fictional project team <cedar@example.invalid>
+
+Crew rooms: I approve the two ventilated lockers beside the benches. The floor plan shows the clear width and the accessible bench stays in place. Please leave space below each unit so the cleaning crew can reach the floor drain without taking the doors off.
+
+From: Theo Ross <theo.ross@example.invalid>
+Date: Fri, 11 Sep 2026 10:35:00 +0000
+Subject: Cedar tram depot handover
+To: Fictional project team <cedar@example.invalid>
+
+Spare parts: The exploded drawing treats the retaining pin as a separate consumable. Stores found two compatible pins in the central warehouse and offered to lend one. Can purchasing compare the price of a loose pin with the emergency delivery surcharge before we call the vendor?
+
+From: Uma Dean <uma.dean@example.invalid>
+Date: Thu, 10 Sep 2026 16:18:00 +0000
+Subject: Cedar tram depot handover
+To: Fictional project team <cedar@example.invalid>
+
+Drainage: We fitted the trial basket for a full wash cycle. It caught the silt but also lifted at one corner when the pump restarted. The supplier can fit two clips tomorrow without cutting the frame. I would like to repeat the test during a second wash.
+
+From: Amir Shah <amir.shah@example.invalid>
+Date: Thu, 10 Sep 2026 10:54:00 +0000
+Subject: Cedar tram depot handover
+To: Fictional project team <cedar@example.invalid>
+
+Traction power: Engineering found the discrepancy in the cable schedule. The old feeder is still live on the adjacent road. They sent revision D with a separate border around road three and asked us to check each end of the cable against the switching book.
+
+From: Kit Rowe <kit.rowe@example.invalid>
+Date: Wed, 09 Sep 2026 15:37:00 +0000
+Subject: Cedar tram depot handover
+To: Fictional project team <cedar@example.invalid>
+
+Night training: Shift B will have six new operators and one mentor at the handover. The practice move takes 45 minutes with a second person watching the blind corner. We should run two small groups rather than move everyone through the wash road together.
+
+From: Theo Ross <theo.ross@example.invalid>
+Date: Wed, 09 Sep 2026 09:20:00 +0000
+Subject: Cedar tram depot handover
+To: Fictional project team <cedar@example.invalid>
+
+Spare parts: The vendor packed three sets of guide rollers but only one matching retaining pin. Our order lists a kit by catalogue number. I asked for a parts breakdown before we argue about whether a second pin was included in the unit price.
+
+From: Fran Wong <fran.wong@example.invalid>
+Date: Tue, 08 Sep 2026 15:56:00 +0000
+Subject: Cedar tram depot handover
+To: Fictional project team <cedar@example.invalid>
+
+Crew rooms: The induction group could not find a dry locker for winter coats. We can convert the two open shelves beside the benches to ventilated lockers without moving the accessible bench. The joiner has offered to fit them during the floor waxing shift.
+
+From: Uma Dean <uma.dean@example.invalid>
+Date: Tue, 08 Sep 2026 08:39:00 +0000
+Subject: Cedar tram depot handover
+To: Fictional project team <cedar@example.invalid>
+
+Drainage: The channel outside the wash bay collected a thin layer of silt during the storm on Monday. It drained in twelve minutes after the screen was lifted. The contractor suggests a removable basket and a weekly cleaning round rather than another length of pipe.
+
+From: Amir Shah <amir.shah@example.invalid>
+Date: Mon, 07 Sep 2026 14:22:00 +0000
+Subject: Cedar tram depot handover
+To: Fictional project team <cedar@example.invalid>
+
+Traction power: The isolation panel on road three carries the old feeder number. That number also appears in the draft switching schedule. Could engineering reconcile the two drawings before anyone prints the permanent labels? We have enough space for a second line on the plate.
+
+From: Iris Holt <iris.holt@example.invalid>
+Date: Mon, 07 Sep 2026 08:05:00 +0000
+Subject: Cedar tram depot handover
+To: Fictional project team <cedar@example.invalid>
+
+We have twelve business days to hand over the Cedar tram depot extension. The acceptance meeting covers traction power, drainage, crew rooms, spare parts and night training. The first tram is due to leave the temporary shed the following week. Please keep superseded choices in this thread so the inspector can see why they changed.

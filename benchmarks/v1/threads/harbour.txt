@@ -1,0 +1,167 @@
+From: Nina Cole <nina.cole@example.invalid>
+Date: Tue, 24 Mar 2026 15:25:00 +0000
+Subject: Harbour Road crossing renewal
+To: Fictional project team <harbour@example.invalid>
+
+Thanks, I have updated the call sheet. The controller's notice goes in the confirmed column. The west footing release and the purchasing signature are still separate items. I will keep the detour notice in draft and check the file again before the coordination call.
+
+From: Pavel Jones <pavel.jones@example.invalid>
+Date: Tue, 24 Mar 2026 09:08:00 +0000
+Subject: Harbour Road crossing renewal
+To: Fictional project team <harbour@example.invalid>
+
+Cost share: We are waiting for Tess Ward to approve the capped standby allowance. The order cannot be released until that approval is recorded. Keep the two-hour cap on the line and send the signed copy to purchasing before the Friday call.
+
+From: Maya Singh <maya.singh@example.invalid>
+Date: Mon, 23 Mar 2026 15:44:00 +0000
+Subject: Harbour Road crossing renewal
+To: Fictional project team <harbour@example.invalid>
+
+Cable route: Drilling is blocked until the utility signs the revised clearance. Maya Singh owns the clearance request. I will take the exposure plan to the reviewer at 09:00. An email acknowledging receipt arrived today, but we have no signed release.
+
+From: Owen Reed <owen.reed@example.invalid>
+Date: Mon, 23 Mar 2026 08:27:00 +0000
+Subject: Harbour Road crossing renewal
+To: Fictional project team <harbour@example.invalid>
+
+Cable route: The second measurement puts the fibre 210 mm from the revised excavation. The owner wants a vacuum exposure plan with the witness point marked. I sent a sketch this morning and asked for it to be attached to the consent rather than filed separately.
+
+From: Sara Lin <sara.lin@example.invalid>
+Date: Fri, 20 Mar 2026 14:10:00 +0000
+Subject: Harbour Road crossing renewal
+To: Fictional project team <harbour@example.invalid>
+
+Rail access: I approve the revised overnight possession in revision C. The controller has reserved the Saturday and Sunday paths and the track-two hold appears in the operating notice. Keep the 75-minute proving run in the handback sequence and call dispatch if the start moves.
+
+From: Pavel Jones <pavel.jones@example.invalid>
+Date: Fri, 20 Mar 2026 08:46:00 +0000
+Subject: Harbour Road crossing renewal
+To: Fictional project team <harbour@example.invalid>
+
+Cost share: I checked the standby cap against the purchase order. The base amount fits, but the additional line needs a second signature because the original order has already been varied twice. The revised sheet is now with capital finance.
+
+From: Nina Cole <nina.cole@example.invalid>
+Date: Thu, 19 Mar 2026 16:29:00 +0000
+Subject: Harbour Road crossing renewal
+To: Fictional project team <harbour@example.invalid>
+
+The city has asked for a single call before it publishes the detour. The school would like two full weekdays to update its bus stops. I have held a ten-minute call on the calendar for Friday afternoon and will release it if the package is incomplete.
+
+From: Maya Singh <maya.singh@example.invalid>
+Date: Thu, 19 Mar 2026 10:12:00 +0000
+Subject: Harbour Road crossing renewal
+To: Fictional project team <harbour@example.invalid>
+
+Cable route: The utility reviewer sent the draft consent back. The measured depth on the signed sheet was taken at the road edge, two metres from the proposed footing. A second measurement is booked for Friday. Nobody should treat that draft as permission.
+
+From: Ben Howe <ben.howe@example.invalid>
+Date: Wed, 18 Mar 2026 16:48:00 +0000
+Subject: Harbour Road crossing renewal
+To: Fictional project team <harbour@example.invalid>
+
+Rail access: The siding supervisor has released track two for the grain consist. We can take possession ten minutes later and still keep the proving run. My foreman has acknowledged that 03:00 is a target and the controller retains the final handback.
+
+From: Tess Ward <tess.ward@example.invalid>
+Date: Wed, 18 Mar 2026 09:31:00 +0000
+Subject: Harbour Road crossing renewal
+To: Fictional project team <harbour@example.invalid>
+
+Cost share: The paving supplier will cap standby at two hours if our foreman calls from the welding truck. That makes the largest possible addition 1,480. I can put the trigger and the cap on a separate line of the order if finance agrees.
+
+From: Owen Reed <owen.reed@example.invalid>
+Date: Tue, 17 Mar 2026 15:14:00 +0000
+Subject: Harbour Road crossing renewal
+To: Fictional project team <harbour@example.invalid>
+
+Cable route: The orange conduit belongs to the city traffic counter. The road group will abandon it when the new detector goes live. They sent a sketch and a name, but the sketch has no survey reference. We still need a signed offset before drilling.
+
+From: Sara Lin <sara.lin@example.invalid>
+Date: Tue, 17 Mar 2026 09:50:00 +0000
+Subject: Harbour Road crossing renewal
+To: Fictional project team <harbour@example.invalid>
+
+Rail access: Dispatch returned revision C with a conflict. An empty grain consist is due through at 23:15 on Saturday. They offered to hold it at Mile 7 if the siding supervisor can keep the eastern track clear for 40 minutes.
+
+From: Nina Cole <nina.cole@example.invalid>
+Date: Mon, 16 Mar 2026 14:33:00 +0000
+Subject: Harbour Road crossing renewal
+To: Fictional project team <harbour@example.invalid>
+
+The contractor has agreed to keep the milling machine on a nearby job until our call. That gives us two extra business days before the mobilisation charge starts. Please use Thursday's coordination meeting to bring back anything that still needs a signature.
+
+From: Pavel Jones <pavel.jones@example.invalid>
+Date: Mon, 16 Mar 2026 08:16:00 +0000
+Subject: Harbour Road crossing renewal
+To: Fictional project team <harbour@example.invalid>
+
+Cost share: We have room for the pavement and signs under the existing capital order. The standby charge falls outside that authority even though the number looks small. I would like to see an upper limit and the person who can release the truck.
+
+From: Maya Singh <maya.singh@example.invalid>
+Date: Fri, 13 Mar 2026 14:52:00 +0000
+Subject: Harbour Road crossing renewal
+To: Fictional project team <harbour@example.invalid>
+
+Cable route: Tuesday's pit exposed a second conduit. The telecommunications team recognises the blue duct but has no record for the orange one. They will send a joint surveyor on Thursday. Please leave the offset dimensions in pencil until we identify both owners.
+
+From: Ben Howe <ben.howe@example.invalid>
+Date: Fri, 13 Mar 2026 10:35:00 +0000
+Subject: Harbour Road crossing renewal
+To: Fictional project team <harbour@example.invalid>
+
+Rail access: I added two hours for the inspection and another 75 minutes for signal proving after the last panel goes in. We can still hand back at 03:00 if the service truck is staged before the closure. The sequence is in revision C.
+
+From: Tess Ward <tess.ward@example.invalid>
+Date: Thu, 12 Mar 2026 16:18:00 +0000
+Subject: Harbour Road crossing renewal
+To: Fictional project team <harbour@example.invalid>
+
+Cost share: I split the quote into four rows. Pavement and traffic signs total 26,400 Canadian dollars. Timber removal and panels are 39,600. There is also a standby rate of 740 per hour if the paving truck arrives before the welds are cleared.
+
+From: Sara Lin <sara.lin@example.invalid>
+Date: Thu, 12 Mar 2026 10:54:00 +0000
+Subject: Harbour Road crossing renewal
+To: Fictional project team <harbour@example.invalid>
+
+Rail access: The contractor returned a bar chart with six hours for removal and ten hours for installation. It omitted the weld inspection and the gate test. Can you send the revised sequence by noon so I can check the handback margin with the controller?
+
+From: Owen Reed <owen.reed@example.invalid>
+Date: Wed, 11 Mar 2026 15:37:00 +0000
+Subject: Harbour Road crossing renewal
+To: Fictional project team <harbour@example.invalid>
+
+Cable route: A fresh locate came back with a different depth on either side of the driveway. The utility coordinator wants a small witness pit before releasing the easement. Can the survey crew reserve a slot on Tuesday and photograph the exposed duct against the staff?
+
+From: Nina Cole <nina.cole@example.invalid>
+Date: Wed, 11 Mar 2026 09:20:00 +0000
+Subject: Harbour Road crossing renewal
+To: Fictional project team <harbour@example.invalid>
+
+I walked the west approach this morning. The school bus stop is 35 metres upstream and a temporary stop can fit outside the works. I will tell the school once we have a date. Please keep the public notice in draft for now.
+
+From: Pavel Jones <pavel.jones@example.invalid>
+Date: Tue, 10 Mar 2026 15:56:00 +0000
+Subject: Harbour Road crossing renewal
+To: Fictional project team <harbour@example.invalid>
+
+Cost share: The city agreed to cover the wearing surface in last year's meeting. Our current quote includes the crossing panels and two days of traffic management under the same line. Please separate them so the city does not pay for railway equipment.
+
+From: Sara Lin <sara.lin@example.invalid>
+Date: Tue, 10 Mar 2026 08:39:00 +0000
+Subject: Harbour Road crossing renewal
+To: Fictional project team <harbour@example.invalid>
+
+Rail access: Dispatch has pencilled in 22:40 on Saturday to 04:40 on Monday. We would give 90 minutes back for a proving run before the first passenger train. This is a planning window, not a confirmed possession. I need the contractor to verify its sequence.
+
+From: Owen Reed <owen.reed@example.invalid>
+Date: Mon, 09 Mar 2026 14:22:00 +0000
+Subject: Harbour Road crossing renewal
+To: Fictional project team <harbour@example.invalid>
+
+Cable route: Our survey found a live fibre duct under the proposed gate footing on the west side. The owner marks are 600 mm east of the record drawing. I can move the footing north, but that puts our excavation inside the utility easement. Has anyone obtained a fresh locate?
+
+From: Nina Cole <nina.cole@example.invalid>
+Date: Mon, 09 Mar 2026 08:05:00 +0000
+Subject: Harbour Road crossing renewal
+To: Fictional project team <harbour@example.invalid>
+
+Team, the highway group has offered the second weekend in May for the Harbour Road crossing renewal. We have 34 hours between the last inbound freight and the first passenger train. I need one record of what is agreed before we commit the paving crew. Please use the same thread for the three workstreams.
