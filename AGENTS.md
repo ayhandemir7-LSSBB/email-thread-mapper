@@ -1,5 +1,7 @@
 # Engineering guide
 
+Start with the [project board](board/README.md). Check the open card, relevant approvals, current branch and any newer work in GitHub. Prior approvals cover only the recorded action. Keep client material and credentials out of decisions and screenshots.
+
 Read [README.md](README.md), [the product brief](docs/project-idea.md) and [the cards](project_structure.md) before changing behaviour. Keep the original illustrations and pitch as reference material. The first release adds saved PDF input to the brief.
 
 ## Stack and run commands
@@ -16,10 +18,13 @@ python -m pytest -q
 node --test tests/plan.test.cjs
 python -m ruff check .
 python -m ruff format --check .
+python -m scripts.evaluate
+python -m scripts.evaluate --strip-topics
+python -m scripts.check_docs
 python -m app
 ```
 
-Use a fresh branch name for each new workstream. Start from the agreed base. Keep card IDs in commit subjects. Work in dependency order, one independently reviewable card per commit where practical. Open a pull request and leave merging to the owner.
+Use a fresh branch name for each new workstream. Start from the agreed base. Keep card IDs in commit subjects. Work in dependency order, one independently reviewable card per commit where practical. Open a pull request. Merge only with owner authorisation for that scope. Include the board card, verification results and remaining limitations in the handoff.
 
 ## Repository map
 
@@ -28,13 +33,17 @@ Use a fresh branch name for each new workstream. Start from the agreed base. Kee
 | `app/intake.py` | In-memory text, PDF and email parsing, chronology and page references |
 | `app/analysis.py` | Extraction schema, evidence checks and model boundary |
 | `app/service.py` | Application operations and safe error messages |
-| `app/web/` | Gradio page, rail diagram, review controls and local browser state |
+| `app/web/` | Shared local and hosted UI, quick mapping rules, phone tree, progress, ranking and review |
 | `app/__main__.py` | Local entry point |
 | `app/hosted.py`, `app/preview.py` | Public example, gated workspace and bounded parser process |
 | `app/access.py` | Owner password verification and optional guest codes |
 | `scripts/check_deployment.py` | Public and signed-in checks using a fictional fixture |
 | `deploy/render.yaml` | Existing free web service, project placement and deploy settings |
 | `examples/` | Fictional inputs and annotated reference |
+| `benchmarks/v1/` | Three public fictional inputs, reference annotations and score history. Keep runtime inputs in place. |
+| `scripts/evaluate.py`, `scripts/check_mobile.py` | Development scoring and local HTTPS browser walkthrough |
+| `board/`, `mvp/`, `gtm/`, `roi/` | Decision log, product boundary, pilot plan and cost assumptions |
+| `gdpr/`, `eu-ai-act/` | Review questions, engineering controls and open decisions |
 | `tests/` | Offline contract, regression and privacy checks |
 | `docs/`, `visuals/`, `pitch/` | Original product and design sources |
 | `project_structure.md` | Card scope, acceptance and open pilot decisions |
@@ -48,6 +57,8 @@ Use a fresh branch name for each new workstream. Start from the agreed base. Kee
 - Keep secrets in the environment. Avoid logging model requests, raw exceptions, uploaded content and personal identifiers.
 
 ## Definition of Done
+
+Follow [quality checks](docs/quality.md). For mapping changes, compare both v1 reports before replacing any current scores. Preserve the baseline and explain changes. For interface changes, capture only fictional examples and test reduced motion, small screens and supported input paths. Update the [board](board/README.md) for material changes with evidence, open questions and scope.
 
 A card meets its acceptance criteria, includes a regression test for new behaviour, passes the offline suite and lint, and updates relevant docs. For UI changes, exercise the example and the affected input path. Report untested behaviour, especially live calls. Check the staged diff for secrets and real messages before committing.
 

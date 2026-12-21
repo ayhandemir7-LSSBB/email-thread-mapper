@@ -2,7 +2,7 @@
 
 **Date:** 20 December 2026  
 **Owner:** Ayhan Demir  
-**Original scope** · This document preserves the December 2026 pitch. The [live pilot](../README.md#hosted-pilot) now supports a public example and signed-in preview of PDF, EML and pasted text. Inbox access, forwarding and attachments remain outside the pilot.
+**Original scope** · This document preserves the December 2026 pitch. The [live pilot](../README.md#hosted-pilot) now supports public examples, signed-in preview of PDF, EML and pasted text, browser quick maps and optional provider analysis. See the [current MVP](../mvp/README.md) and [board](../board/README.md) for shipped scope. Inbox access, forwarding and attachments remain outside the pilot.
 
 ## 1. One-line summary
 
@@ -181,4 +181,4 @@ So you walk into the first client meeting with the full picture, instead of digg
 
 1. Send the pitch (message plus video or deck) to the first user.
 2. Ask for one old thread, names removed, and map it by hand first to test the format.
-3. Decide the MVP Musts, write `project_structure.md` and `agents.md`, and start building on a branch.
+3. Decide the MVP Musts, write `project_structure.md` and `AGENTS.md`, and start building on a branch.

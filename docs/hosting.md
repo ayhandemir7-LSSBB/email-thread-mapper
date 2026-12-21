@@ -2,6 +2,8 @@
 
 The Render web service runs the public demo and private workspace in one Python process. It starts a short-lived child to read each private input. Keep the local Gradio entry point private.
 
+[Workspace](https://email-thread-mapper.onrender.com/workspace) · [Service dashboard](https://dashboard.render.com/web/srv-dck3ns8m7kps73bvp1og) · [Access](#manage-access) · [AI setup](#enable-optional-ai)
+
 ## Render settings
 
 | Setting | Value |
@@ -13,7 +15,7 @@ The Render web service runs the public demo and private workspace in one Python 
 | Build | `pip install -r requirements-hosted.txt` |
 | Start | `python -m uvicorn app.hosted:create_app --factory --host 0.0.0.0 --port "$PORT" --workers 1 --no-access-log --no-server-header` |
 | Health check | `/healthz` |
-| Public route | `/` opens the interactive, hand-mapped example |
+| Public route | `/` opens the hand-mapped example. **Examples** offers three more fictional cases |
 | Private route | `/workspace` requires the workspace password or an access code before preview or analysis |
 
 Use the service's HTTPS URL. The app checks POST origins against `RENDER_EXTERNAL_URL`. Review the allowed origin and the location notice if adding a domain or changing region. The free instance can sleep after inactivity. Reopening it may take a minute. No database or disk is required.
@@ -33,8 +35,22 @@ In the Render Dashboard open the service, then **Environment**. Keep the followi
 - **Workspace password.** Choose a long, unique password. Run `python -m app.access` locally in the project environment. Enter the password twice at the hidden prompts. Save the resulting Argon2id hash in `MAPPER_PASSWORD_HASH`. The username field accepts any text and can be left blank. The service ignores any previous `MAPPER_USERNAME` setting. Anyone with the password can sign in. Omit the hash for a code-only installation.
 - **Owner backup.** Keep `MAPPER_ACCESS_CODE` configured. Use a password manager to create a unique random code of 32 or more ASCII letters and digits. Startup fails if the owner code is missing or shorter than 24 characters. Select **Use an access code** to sign in this way. Both owner methods share the same usage limits.
 - **Guest.** Add a separate random value for each invited reviewer, for example under `MAPPER_GUEST_01`. Share just that guest's code privately. Guests have the same preview and analysis capabilities as the owner. Delete the guest variable and deploy to revoke access.
-- **Optional analysis.** Set a dedicated `OPENAI_API_KEY` with appropriate model access and spending controls. The default model is configured in `app/analysis.py`. Use `OPENAI_MODEL` to override it. The public demo never calls the provider. Without a key, signed-in reviewers can still preview messages.
+- **Optional analysis.** Set a dedicated `OPENAI_API_KEY` with appropriate model access and spending controls. The default model is configured in `app/analysis.py`. Use `OPENAI_MODEL` to override it. The public demo never calls the provider. Without a key, signed-in reviewers can preview messages and build quick maps in their browser.
 - **Apply changes.** Choose **Save and deploy**. This resets all sessions and counters. Verify sign-in with the new code, then sign out.
+
+## Enable optional AI
+
+The owner sets one server-side key. Invited friends need only the workspace link and their own sign-in method. The app already supports quick maps without a provider account.
+
+1. Before enabling charges, replace any short or shared password as described above, or use individual codes and disable the password method. Keep the owner backup. A new guest code alone does not disable a shared password.
+2. In [OpenAI Platform](https://platform.openai.com/api-keys), choose a dedicated project, check [API billing](https://platform.openai.com/settings/organization/billing/overview) and create a secret key. Keep it private. API usage is billed separately from ChatGPT and Render.
+3. In the [existing Render service](https://dashboard.render.com/web/srv-dck3ns8m7kps73bvp1og), choose **Environment**, then **Edit** if shown and **Add variable**. Enter key name `OPENAI_API_KEY` and paste the secret in **Value**. Leave the login settings in place. Choose **Save and deploy** and wait for **Live**.
+4. Sign in again. Upload a [fictional EML](https://email-thread-mapper.onrender.com/assets/harbour.eml), choose **Review messages** and look for **Use AI analysis instead**. The built-in sample shortcut deliberately bypasses AI. Seeing the option confirms configuration only. A successful provider request also requires valid billing and model access.
+5. For a billable trial, verify the displayed messages, confirm permission and choose **Map with OpenAI**. Check cited decisions against the original. Never put the key into a thread, GitHub, a URL, a screenshot or a message to friends.
+
+The default is [gpt-6-luna](https://developers.openai.com/api/docs/models/gpt-6-luna). Verify the selected project supports the model and [structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs) before changing `OPENAI_MODEL`. If analysis fails, use **Build quick map** and check access, usage and billing privately. To disable provider use, remove `OPENAI_API_KEY` in Render and redeploy. Revoke an exposed key at the provider immediately.
+
+[Render environment instructions](https://render.com/docs/configure-environment-variables) · [OpenAI setup](https://developers.openai.com/api/docs/quickstart/) · [Data controls](https://developers.openai.com/api/docs/guides/your-data)
 
 ## Pilot boundaries
 
