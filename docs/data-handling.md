@@ -11,7 +11,7 @@
 | Review edits | Owners, status and estimates update in the current page. | Until cleared or the page closes |
 | Clear | The page removes its working data and ignores stale responses. This cannot recall an already submitted request. | The server-side digest is replaced on a new preview and expires with the session. Sign out to revoke the session. |
 
-Hosted sign-in checks a username and password against an Argon2id hash, or validates an invitation code. The app issues a secure HTTP-only cookie. Session records and usage counters live in the single running process. No client content is written to app logs or a thread database by design. Hosting infrastructure can process connection metadata. The preview child has a separate environment and resource limits. It still runs under the same OS identity. See [hosting](hosting.md) for boundaries and limits.
+The password form submits only the password. The optional username stays in the browser. The service verifies the password against an Argon2id hash or accepts a separate invitation code. The app issues a secure HTTP-only cookie. Session records and usage counters live in the single running process. No client content is written to app logs or a thread database by design. Hosting infrastructure can process connection metadata. The preview child has a separate environment and resource limits. It still runs under the same OS identity. See [hosting](hosting.md) for boundaries and limits.
 
 ## Before a real pilot
 
