@@ -24,7 +24,9 @@
 
 > Can you find what is holding up this depot handover? Try the [24-email example](https://email-thread-mapper.onrender.com/?example=cedar) on your phone. Tap a branch to check the original email. I’d like to know which decision you would chase first and what you found hard to verify. You can try it without signing in or sharing any email.
 
-This is draft copy. No invitations have been sent as part of this release.
+For a guided introduction, attach the [captioned walkthrough](../demo/Email-Thread-Mapper-Sarah.mp4) and share the public link. External reviewers cannot open private GitHub links. For an unassisted measurement, hold the walkthrough until after the first attempt. Record whether the reviewer had already seen the answer.
+
+The [share copy](../pitch/share-copy.txt) is a draft. The release sends no invitations.
 
 ## Pilot scorecard
 

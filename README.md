@@ -2,7 +2,21 @@
 
 **Which decision is holding up the project, and who needs to act?** Turn a saved conversation into a map of topics, open questions and owners. Tap a branch to read the emails behind it.
 
-[Try the five-branch demo](https://email-thread-mapper.onrender.com/?example=cedar) · [Sign in](https://email-thread-mapper.onrender.com/workspace) · [Project board](board/README.md) · [Quality results](docs/quality.md) · [Repository guide](docs/repository.md)
+[Try the live example](https://email-thread-mapper.onrender.com/?example=cedar) · [Watch the 2:29 demo](demo/Email-Thread-Mapper-Sarah.mp4) · [Sign in](https://email-thread-mapper.onrender.com/workspace) · [Project board](board/README.md) · [Quality results](docs/quality.md)
+
+## Can Cedar Depot open?
+
+One email approves a drainage fix. Five messages later, the inspector withdraws that approval. Follow the 24-email conversation from the first sign-off to the retest, then find the overtime decision that still needs an owner.
+
+[![Cedar Depot video preview. Five branches lead to two dependencies holding up handover.](demo/cedar-depot.jpg)](demo/Email-Thread-Mapper-Sarah.mp4)
+
+**[Download the narrated walkthrough](demo/Email-Thread-Mapper-Sarah.mp4)** · 2 min 29 sec · 1080p · English captions · 12 MB
+
+[Chapters and both versions](demo/README.md) · [Subtitles](demo/Email-Thread-Mapper-Sarah.srt) · [Timed script](demo/Email-Thread-Mapper-Sarah-Script.docx) · [Voice track](demo/narration/Email-Thread-Mapper-Sarah.mp3)
+
+Use **Download raw file** if GitHub shows a file page. For someone outside this private repository, attach the video and share the [public example](https://email-thread-mapper.onrender.com/?example=cedar). They can try it without signing in.
+
+## On a phone
 
 <p align="center">
   <img src="docs/screenshots/loading.png" width="31%" alt="Five map-building phases with branch counts and elapsed time">
@@ -46,8 +60,9 @@ The pilot handles up to 12 MiB per file, 80 PDF pages, 180,000 characters and 30
 | Import | 72 unique messages matched in PDF, EML and text. All 216 comparisons passed. |
 | Quick map with topic headings | 13 of 13 decision matches, 100% F1. First version scored 88.89%. |
 | Same emails without headings | 10 matches from 12 predictions against 13 expected, 80% F1. Four extra branches. |
+| Hosted OpenAI check | The workspace detected the key. The first live request failed. Use **Build quick map** while the cause is under review. |
 
-These fictional cases were used during development. Unseen customer threads and live OpenAI analysis remain unevaluated. [Reference answers](benchmarks/v1/expected.json) · [Scoring method](docs/evaluation.md) · [Missed decisions](benchmarks/v1/unlabelled.json)
+These scores measure the browser rules on fictional development cases. Accuracy on unseen customer threads and with OpenAI remains unmeasured. [Live AI check](docs/quality.md#live-ai-check) · [Reference answers](benchmarks/v1/expected.json) · [Scoring method](docs/evaluation.md) · [Missed decisions](benchmarks/v1/unlabelled.json)
 
 <details>
 <summary>Desktop view of Harbour Road</summary>
@@ -61,6 +76,7 @@ These fictional cases were used during development. Unseen customer threads and 
 | Start here | Use it for |
 | --- | --- |
 | [Board and decision log](board/README.md) | Next work, approvals, open decisions and release history |
+| [Demo kit](demo/README.md) | Narrated walkthrough, alternate cut, time codes and what to share |
 | [MVP](mvp/README.md) · [Delivery cards](project_structure.md) | User journey, acceptance checks and current limits |
 | [Go to market](gtm/README.md) · [ROI](roi/README.md) | Pilot interviews, adoption and time-saving assumptions |
 | [GDPR](gdpr/README.md) · [EU AI Act](eu-ai-act/README.md) | Data inventory, risks and reviews still needed |
@@ -84,6 +100,6 @@ You need repository access to clone. The public examples work without it. For op
 
 ## Original project materials
 
-[Product brief](docs/project-idea.md) · [Concept art](visuals/) · [Pitch deck](pitch/thread-map-pitch.pptx) · [Video](pitch/thread-map-pitch.mp4) · [Storyboard](pitch/video-storyboard.md) · [Share copy](pitch/share-copy.txt)
+[Product brief](docs/project-idea.md) · [Concept art](visuals/) · [Pitch deck](pitch/thread-map-pitch.pptx) · [Original pitch video](pitch/thread-map-pitch.mp4) · [Storyboard](pitch/video-storyboard.md) · [Share copy](pitch/share-copy.txt)
 
 Created by Ayhan Demir. The scenarios and participants are fictional.

@@ -1,0 +1,154 @@
+1
+00:00:00,406 --> 00:00:05,135
+Twenty-four emails. One question.
+Is Cedar Depot ready for handover?
+
+2
+00:00:05,509 --> 00:00:09,298
+Open Email Thread Mapper and select Examples
+in the top right.
+
+3
+00:00:09,410 --> 00:00:14,365
+Choose Cedar Depot. The EML button beside it
+downloads a copy for practice.
+
+4
+00:00:14,476 --> 00:00:18,524
+Watch the conversation split into five topics
+as the map takes shape.
+
+5
+00:00:18,651 --> 00:00:23,241
+Green means decided, amber means waiting,
+and red means blocked.
+
+6
+00:00:23,351 --> 00:00:27,735
+Follow the dashed lines. Drainage and night training
+are holding up the handover.
+
+7
+00:00:27,842 --> 00:00:30,531
+Spare parts are still pending,
+but they can wait.
+
+8
+00:00:30,919 --> 00:00:36,043
+Open Drainage. This branch brings together
+five emails and names Luz Vega.
+
+9
+00:00:36,250 --> 00:00:40,859
+Click M22 to check the original message.
+Luz owns the retest.
+
+10
+00:00:41,064 --> 00:00:46,011
+A crew is booked, but the test still has to pass.
+Click the heart to save this email.
+
+11
+00:00:46,130 --> 00:00:50,778
+Go back and choose Edit.
+You can correct the owner, decision and priority.
+
+12
+00:00:50,896 --> 00:00:55,622
+Set urgency to High and leave the decision open.
+Then save your changes.
+
+13
+00:00:56,006 --> 00:00:59,444
+Under Emails, turn on Saved
+to find that message again.
+
+14
+00:00:59,577 --> 00:01:04,188
+Switch Saved off. Open search and type “clips”
+to see what changed.
+
+15
+00:01:04,406 --> 00:01:09,867
+Four emails match. In M14,
+Luz approved the basket after two tests.
+
+16
+00:01:09,982 --> 00:01:14,678
+Then the clips came loose.
+M19 says the inspector withdrew that approval.
+
+17
+00:01:15,064 --> 00:01:19,764
+Open Decisions and turn on Open only.
+The drainage retest comes first.
+
+18
+00:01:19,880 --> 00:01:23,704
+Look at the third item.
+Who can approve the mentor’s extra hours?
+
+19
+00:01:23,809 --> 00:01:28,752
+M23 names Noah for the roster.
+It leaves the overtime approver unknown.
+
+20
+00:01:28,869 --> 00:01:34,168
+Leave that owner blank until you know.
+Tap the confirmation bar, then Confirm brief.
+
+21
+00:01:34,289 --> 00:01:38,354
+That confirms your review in this tab.
+The handover is still blocked.
+
+22
+00:01:38,557 --> 00:01:42,149
+Reset restores the original example
+and clears your edits.
+
+23
+00:01:42,544 --> 00:01:47,565
+For your own thread, select Sign in.
+Any username works, including a blank one.
+
+24
+00:01:47,674 --> 00:01:50,922
+Enter your workspace password,
+or use an invitation code.
+
+25
+00:01:51,028 --> 00:01:56,892
+Choose a PDF with selectable text, an EML file,
+or paste the expanded conversation.
+
+26
+00:01:56,999 --> 00:02:02,578
+Only share redacted threads with permission.
+Click Review messages to send the file to the server.
+
+27
+00:02:02,691 --> 00:02:08,892
+Check the message count, dates and senders.
+If replies are missing, expand the thread and export again.
+
+28
+00:02:09,014 --> 00:02:13,460
+Select Build quick map. It runs in your browser
+without an API key.
+
+29
+00:02:13,569 --> 00:02:18,610
+If AI is enabled, sending text to OpenAI
+requires a separate confirmation.
+
+30
+00:02:18,818 --> 00:02:23,453
+When you finish, clear the view and sign out.
+The app keeps no thread history.
+
+31
+00:02:23,844 --> 00:02:28,328
+Try Cedar Depot yourself.
+Which decision would you follow up first?

@@ -60,4 +60,6 @@ The app accepts up to 30 login submissions per minute in total, including at mos
 
 ## Verify the live service
 
+Check [the last hosted result](quality.md#live-ai-check) before inviting someone to rely on OpenAI. A green Render deployment checks the web service. The AI option appears when the workspace sees a nonempty key. Test access separately with a permitted fictional thread. Keep the public examples and **Build quick map** available if analysis fails.
+
 Run `python scripts/check_deployment.py --sign-in` from the repository root. The script checks the public map, signed-out access controls and sign-out. It compares all eight fictional messages across the sample shortcut, PDF, EML and text previews. This consumes four preview requests and makes no model calls. Verify the original HTTPS service address before entering credentials. Omit `--sign-in` for public checks only. Test live analysis only with approved data and billing. Review [data handling](data-handling.md) before inviting users.

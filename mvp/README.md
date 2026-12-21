@@ -6,7 +6,7 @@ A project lead inherits a long conversation before a handover meeting. They need
 
 ## Walk through Cedar Depot
 
-[Open the live case](https://email-thread-mapper.onrender.com/?example=cedar) · [Read all 24 emails](../benchmarks/v1/threads/cedar.txt) · [Expected answers](../benchmarks/v1/expected.json)
+[Open the live case](https://email-thread-mapper.onrender.com/?example=cedar) · [Watch the 2:29 walkthrough](../demo/Email-Thread-Mapper-Sarah.mp4) · [Chapter guide](../demo/README.md#jump-to-a-chapter) · [Read all 24 emails](../benchmarks/v1/threads/cedar.txt) · [Expected answers](../benchmarks/v1/expected.json)
 
 <p>
   <img src="../docs/screenshots/five-branches.png" width="300" alt="Five branches. Only drainage and night training feed the waiting line.">

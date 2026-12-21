@@ -1,8 +1,6 @@
-Which decision is holding up the handover?
+I built Email Thread Mapper for those moments when you inherit a long email chain right before a meeting. It shows what’s still blocking progress, who needs to act and which email backs it up.
 
-Try this fictional 24-email conversation on your phone.
+I’ve attached a short walkthrough. You can try the same 24-email handover on your phone without signing in or uploading anything.
 https://email-thread-mapper.onrender.com/?example=cedar
 
-Tap a branch to see the original emails, then check who needs to act. Can you spot the approval that was withdrawn? I’d love to know what you would follow up first.
-
-You can try it without signing in. Please keep private emails out of your feedback.
+Which decision would you follow up first? I’d love to know if this would save you time before a handover meeting.
