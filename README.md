@@ -2,7 +2,7 @@
 
 **Which decision is holding up the project, and who needs to act?** Turn a saved conversation into a map of topics, open questions and owners. Tap a branch to read the emails behind it.
 
-[Try the live example](https://email-thread-mapper.onrender.com/?example=cedar) · [Watch the 2:29 demo](demo/Email-Thread-Mapper-Sarah.mp4) · [Sign in](https://email-thread-mapper.onrender.com/workspace) · [Project board](board/README.md) · [Quality results](docs/quality.md)
+[Try the live example](https://email-thread-mapper.onrender.com/?example=cedar) · [Watch the 2:29 demo](demo/Email-Thread-Mapper-Sarah.mp4) · [Sign in](https://email-thread-mapper.onrender.com/workspace) · [Project board](board/README.md) · [Decisions](board/decisions/README.md) · [Quality results](docs/quality.md)
 
 ## Can Cedar Depot open?
 
@@ -90,11 +90,12 @@ The F1 scores measure browser rules on fictional development cases. Real-world a
 
 ## Project handbook
 
-**First feature request · Backlog** · [FR-001 · Which decisions unlock the thread?](board/FR-001-decision-dependencies.md) · [GitHub issue #14](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/issues/14)
+**First feature request · Backlog** · [FR-001 · Which decisions unlock the thread?](board/feature-requests/FR-001-decision-dependencies.md) · [GitHub issue #14](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/issues/14)
 
 | Start here | Use it for |
 | --- | --- |
-| [Board and decision log](board/README.md) | Next work, approvals, open decisions and release history |
+| [Project board](board/README.md) · [Feature requests](board/feature-requests/README.md) | Find the next request, what to reproduce and the checks for completion |
+| [Decisions and approvals](board/decisions/README.md) | Review owner choices, implementation details, approval scope, release evidence and open questions |
 | [Demo kit](demo/README.md) | Narrated walkthrough, alternate cut, time codes and what to share |
 | [MVP](mvp/README.md) · [Delivery cards](project_structure.md) | User journey, acceptance checks and current limits |
 | [Go to market](gtm/README.md) · [ROI](roi/README.md) | Pilot interviews, adoption and time-saving assumptions |

@@ -2,7 +2,7 @@
 
 **Feature request 1 · Backlog · 21 December 2026**
 
-[GitHub issue #14](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/issues/14) · [Board](README.md) · [Engineering guide](../AGENTS.md) · [Current scoring rules](../docs/evaluation.md#priority-matrix)
+[GitHub issue #14](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/issues/14) · [Requests](README.md) · [Board](../README.md) · [Decision D15](../decisions/README.md#d15-decision-dependencies) · [Scoring rules](../../docs/evaluation.md#priority-matrix)
 
 **The reviewer should be able to answer three questions from one map.** How did the discussion split into topics? Who can act now? Which decisions would that unlock?
 
@@ -54,10 +54,10 @@ Arrows mean “required before”. Both incoming conditions for launch must hold
 
 ## Pickup guide for any coding agent
 
-1. Read [issue #14](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/issues/14) and the [board](README.md). Check for newer work. The request is parked for a future implementation session.
-2. Start with the fictional case above and [Harbour Hall](../examples/priority-demo.txt). Compare the input timeline, the extracted topics, the ranked decisions and the rendered map. Check AI and quick maps separately. Record the first point where a branch or link disappears.
-3. Inspect the schemas in [analysis](../app/analysis.py) and [passages](../app/passages.py), the [quick map](../app/web/draft.js), [ranking and corrections](../app/web/plan.js) and [map rendering](../app/web/flow.js). Consider stable decision IDs and evidence for each directed dependency. Preserve the existing source checks.
+1. Read [issue #14](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/issues/14) and the [board](../README.md). Check for newer work. The request is parked for a future implementation session.
+2. Start with the fictional case above and [Harbour Hall](../../examples/priority-demo.txt). Compare the input timeline, the extracted topics, the ranked decisions and the rendered map. Check AI and quick maps separately. Record the first point where a branch or link disappears.
+3. Inspect the schemas in [analysis](../../app/analysis.py) and [passages](../../app/passages.py), the [quick map](../../app/web/draft.js), [ranking and corrections](../../app/web/plan.js) and [map rendering](../../app/web/flow.js). Consider stable decision IDs and evidence for each directed dependency. Preserve the existing source checks.
 4. Before implementation, agree how to present uncertain dependencies and alternative routes where either approval is sufficient. Keep the example above as an explicit case requiring both.
-5. Verify branch grouping, directed dependency precision and recall, first actionable decisions, source support and reordering after edits. Include a phone walkthrough and compare [both existing benchmarks](../docs/quality.md). Record the outcome in the issue.
+5. Verify branch grouping, directed dependency precision and recall, first actionable decisions, source support and reordering after edits. Include a phone walkthrough and compare [both existing benchmarks](../../docs/quality.md). Record the outcome in the issue.
 
 **Handoff scope** · Recording the request leaves the feature open. No implementation, new provider analysis or production feature release is part of this card's intake.
