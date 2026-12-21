@@ -232,6 +232,13 @@ body,
 .etm .ghost:hover {
   background: #eaf1fa;
 }
+.etm .sample {
+  color: #fff;
+  border: 1px solid #7698bd;
+}
+.etm .sample:hover {
+  background: #213e63;
+}
 .etm .fine {
   margin: 12px 0 0;
 }

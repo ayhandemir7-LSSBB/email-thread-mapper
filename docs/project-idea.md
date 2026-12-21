@@ -2,7 +2,7 @@
 
 **Date:** 20 December 2026  
 **Owner:** Ayhan Demir  
-**Status:** idea and pitch ready, build not started
+**Original scope** · This document preserves the December 2026 pitch. The [live pilot](../README.md#hosted-pilot) now supports a public example and signed-in preview of PDF, EML and pasted text. Inbox access, forwarding and attachments remain outside the pilot.
 
 ## 1. One-line summary
 
@@ -177,7 +177,7 @@ So you walk into the first client meeting with the full picture, instead of digg
 >
 > **Why:** instead of spending a lot of time when you meet a client and follow everything in one email thread, the app makes intake easier and structured. All decisions get a priority ranking, cost estimate, urgency and a solution map with the most efficient way.
 
-## 10. Next steps
+## 10. Original next steps
 
 1. Send the pitch (message plus video or deck) to the first user.
 2. Ask for one old thread, names removed, and map it by hand first to test the format.

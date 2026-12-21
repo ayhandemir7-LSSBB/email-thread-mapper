@@ -80,6 +80,7 @@ function home() {
       <div class="mini-end">Installation on hold</div></div>
       <div class="first"><span>Suggested first call</span><strong>City PM and City finance</strong></div>
       <button id="demo" class="light wide">Open example <span>→</span></button>
+      ${workspace ? '<button id="sample" class="sample wide">Try the sample PDF <span>→</span></button>' : ""}
    </div></section>`;
   const pick = q("#pick"),
     file = q("#file");
@@ -128,6 +129,7 @@ function home() {
       ready();
     };
   q("#demo").onclick = () => request({ op: "demo" });
+  if (workspace) q("#sample").onclick = () => request({ op: "preview", kind: "sample" });
   q("#preview").onclick = () => {
     if (!q("#text-panel").hidden)
       return request({ op: "preview", kind: "text", content: q("#paste").value });
@@ -192,13 +194,27 @@ function warnings() {
 function messageCard(m) {
   return `<article class="mail"><small>${messageLabel(m)}</small><b>${esc(m.sender || "Unknown sender")}</b><p>${esc(m.body)}</p></article>`;
 }
+function previewActions({ sample, ready }) {
+  if (sample)
+    return `<p>These eight messages came from the <a href="/assets/main-st.pdf" target="_blank" rel="noopener">fictional sample PDF</a>. Compare them with the map prepared by hand. No AI was used.</p>
+      <button class="primary wide" id="demo">View the sample map <span>→</span></button>`;
+  if (ready)
+    return `<p>Analysis sends the displayed subject, senders, dates and message bodies to OpenAI. Usage may incur charges.</p>
+      <label class="consent"><input type="checkbox" id="consent">I have permission to send this text to OpenAI for analysis.</label>
+      <button class="primary wide" id="analyse" disabled>Map this thread <span>→</span></button>`;
+  if (workspace)
+    return `<p class="warning">AI mapping is disabled for this workspace. No text was sent to OpenAI.</p>
+      <a class="ghost wide" href="/" target="_blank" rel="noopener">Explore the fictional map in a new tab ↗</a>`;
+  return `<p class="warning">For AI analysis, set OPENAI_API_KEY and restart. You can explore the example offline.</p>
+    <button class="primary wide" id="demo">Open fictional example</button>`;
+}
 function renderPreview() {
-  q("#mode").textContent = workspace ? "Private preview" : "Local preview";
-  const { thread, ready } = session;
+  const { thread, ready, sample } = session;
+  q("#mode").textContent = sample ? "Sample PDF" : workspace ? "Private preview" : "Local preview";
   stage.innerHTML = `<div class="heading"><div class="eyebrow">Source review · ${thread.messages.length} messages</div><h1>${esc(thread.subject)}</h1></div>
     <div class="review-grid"><div>${warnings()}${thread.messages.map(messageCard).join("")}</div>
     <aside class="card"><h2>Check the history</h2><p>Check dates, senders and missing replies. Remove identifiers before external analysis. Expand hidden history and export again if anything is missing.</p>
-    ${ready ? `<p>Analysis sends the displayed subject, senders, dates and message bodies to OpenAI. Usage may incur charges.</p><label class="consent"><input type="checkbox" id="consent">I have permission to send this text to OpenAI for analysis.</label><button class="primary wide" id="analyse" disabled>Map this thread <span>→</span></button>` : `<p class="warning">${workspace ? "AI mapping is disabled for this workspace. No text was sent to OpenAI." : "For AI analysis, set OPENAI_API_KEY and restart. You can explore the example offline."}</p><button class="primary wide" id="demo">Open example</button>`}
+    ${previewActions(session)}
     <button class="ghost wide" id="again">Choose another thread</button></aside></div>`;
   if (ready) {
     q("#consent").onchange = () => {
@@ -206,7 +222,7 @@ function renderPreview() {
     };
     q("#analyse").onclick = () =>
       request({ op: "analyse", thread, consent: q("#consent").checked });
-  } else q("#demo").onclick = () => request({ op: "demo" });
+  } else if (q("#demo")) q("#demo").onclick = () => request({ op: "demo" });
   q("#again").onclick = home;
 }
 function sourceButtons(item) {
