@@ -57,3 +57,20 @@ def test_api_is_explicit_and_structured():
     assert args["text_format"] is Brief
     assert "pages" not in args["input"]
     assert "needs a city permit" in args["input"]
+
+
+def test_print_annotations_are_not_sent_to_the_provider():
+    import json
+
+    from app.intake import PrintedHeader
+
+    thread, brief = example()
+    thread.messages[0].printed = PrintedHeader(
+        reference="M087", subject="Printed caption", branch="Private branch", reply_to="M060"
+    )
+    client = Mock()
+    client.responses.parse.return_value.output_parsed = brief
+    extract(thread, consent=True, client=client)
+    payload = json.loads(client.responses.parse.call_args.kwargs["input"])
+    assert all(set(m) == {"sender", "date", "id", "body"} for m in payload["messages"])
+    assert "Private branch" not in str(payload)

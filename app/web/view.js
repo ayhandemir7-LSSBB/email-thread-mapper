@@ -197,13 +197,19 @@ async function request(payload) {
 }
 function messageLabel(m) {
   const pages = m.pages.length ? " · p. " + m.pages.join(", ") : "";
-  return esc(m.id + " · " + (m.date || "Date unknown") + pages);
+  const source = m.printed ? " · PDF " + m.printed.reference : "";
+  return esc(m.id + source + " · " + (m.date || "Date unknown") + pages);
 }
 function warnings() {
   return session.thread.warnings.map((x) => `<p class="warning">${esc(x)}</p>`).join("");
 }
 function messageCard(m) {
-  return `<article class="mail"><small>${messageLabel(m)}</small><b>${esc(m.sender || "Unknown sender")}</b><p>${esc(m.body)}</p></article>`;
+  const heading = m.printed
+    ? "<small>" +
+      esc([m.printed.branch, m.printed.subject].filter(Boolean).join(" · ")) +
+      "</small>"
+    : "";
+  return `<article class="mail"><small>${messageLabel(m)}</small><b>${esc(m.sender || "Unknown sender")}</b>${heading}<p>${esc(m.body)}</p></article>`;
 }
 function previewActions({ sample, ready }) {
   if (sample)

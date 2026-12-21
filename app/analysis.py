@@ -130,7 +130,10 @@ def extract(thread: Thread, *, consent: bool, client: OpenAI | None = None) -> B
         client = OpenAI(timeout=90, max_retries=1)
     payload = {
         "subject": thread.subject,
-        "messages": [m.model_dump(exclude={"pages"}) for m in thread.messages],
+        # Print annotations and the export's topic labels stay in the local preview.
+        "messages": [
+            m.model_dump(include={"id", "sender", "date", "body"}) for m in thread.messages
+        ],
     }
     response = client.responses.parse(
         model=os.getenv("OPENAI_MODEL") or DEFAULT_MODEL,

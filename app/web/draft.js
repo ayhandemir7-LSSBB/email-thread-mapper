@@ -1,5 +1,29 @@
 // An inspectable first pass, run in the current tab. No network or reference data.
+// Group only complete, explicit export labels. The cover index and tags are never inputs.
+function printedGroups(thread) {
+  const groups = new Map();
+  for (const m of thread.messages) {
+    const label = m.printed?.branch;
+    if (!label) return null;
+    const key = label.toLowerCase();
+    if (!groups.has(key)) {
+      const name = label.replace(/^[a-z][-_]/i, "").replace(/[-_]+/g, " ");
+      const title = name.length <= 4 ? name.toUpperCase() : name[0].toUpperCase() + name.slice(1);
+      groups.set(key, { title, items: [] });
+    }
+    groups.get(key).items.push(m);
+  }
+  const mainKey =
+    [...groups.keys()].find((key) => /^(?:[a-z][-_])?main$/i.test(key)) ||
+    groups.keys().next().value;
+  const main = groups.get(mainKey);
+  groups.delete(mainKey);
+  return [{ title: thread.subject, items: main.items }, ...groups.values()];
+}
+
 function topicGroups(thread) {
+  const printed = printedGroups(thread);
+  if (printed) return printed;
   const clean = (s) => s.trim().replace(/\s+/g, " ");
   const headings = new Map();
   thread.messages.forEach((m) => {
@@ -9,7 +33,7 @@ function topicGroups(thread) {
     );
     if (
       !heading ||
-      /^(hi|hello|thanks|note|subject|from|date|cc|to|sent|re|fwd?|action|update|decision|owner|status|priority|question|warning)$/i.test(
+      /^(hi|hello|thanks|note|subject|from|in reply to|reply-to|attachments|date|cc|to|sent|re|fwd?|action|update|decision|owner|status|priority|question|warning)$/i.test(
         heading[1].trim(),
       )
     )
@@ -157,6 +181,107 @@ function decisionsFor(finding) {
   return rows;
 }
 
+// A closing list can contain several independent decisions on the same track.
+// Require both sections in the last email. Earlier lists may have been superseded.
+function closingLog(message) {
+  const lists = { decided: [], open: [], handovers: [] };
+  let section = null;
+  for (const row of message.body.split("\n")) {
+    const line = row.trim();
+    const header = line.match(/^(decisions(?: made)?|open items|open actions|handovers?)\s*:?$/i);
+    if (header) {
+      section = /^open/i.test(line) ? "open" : /^handover/i.test(line) ? "handovers" : "decided";
+      continue;
+    }
+    if (!line || !section) continue;
+    const entry = line.match(/^(?:[-•*]|\d{1,3}[.)])\s+(.+)$/);
+    if (entry) {
+      lists[section].push({ text: entry[1], evidence: [{ message_id: message.id, quote: line }] });
+    } else {
+      section = null;
+    }
+  }
+  return lists.decided.length && lists.open.length ? lists : null;
+}
+
+function logDecision(entry, state, people, track) {
+  const { text, evidence } = entry;
+  // Accept only people actually named in this thread. Keep deadlines in the action.
+  const ownerMatch =
+    state === "Decided"
+      ? text.match(/\s+\(([^()]{1,120})\)$/)
+      : text.match(/:\s+([^,:()]{1,120})(?=,|$)/);
+  let owner = null,
+    action = text;
+  if (ownerMatch) {
+    const names = ownerMatch[1].split(/,\s*|\s+(?:and|&)\s+/i);
+    if (names.every((name) => people.has(name.trim().toLowerCase()))) {
+      owner = ownerMatch[1].trim();
+      action = text.replace(ownerMatch[0], "").trim();
+    }
+  }
+  return {
+    track_id: track.id,
+    state,
+    action,
+    owner,
+    basis: "Inferred",
+    urgency: null,
+    cost: null,
+    evidence,
+  };
+}
+
+function quickActions(thread, findings) {
+  const last = thread.messages[thread.messages.length - 1];
+  const log = closingLog(last);
+  if (!log) return { decisions: findings.flatMap(decisionsFor), handovers: [] };
+
+  const people = new Set();
+  for (const m of thread.messages) {
+    const name = m.sender
+      ?.split(/\s+/)
+      .filter((part) => !part.includes("@"))
+      .join(" ")
+      .trim()
+      .toLowerCase();
+    if (name) {
+      people.add(name);
+      people.add(name.split(/\s+/)[0]);
+    }
+  }
+  // Prefer one uniquely matching printed topic. Keep ambiguous entries with the recap.
+  const words = (s) => new Set(s.toLowerCase().match(/[\p{L}\d]{4,}/gu) || []);
+  const byId = new Map(thread.messages.map((m) => [m.id, m]));
+  const topics = findings.map(({ track }) => {
+    const first = byId.get(track.message_ids[0]);
+    return {
+      track,
+      keys: words(first.printed?.branch ? track.title + " " + first.printed.subject : ""),
+    };
+  });
+  const origin = findings.find((f) => f.track.message_ids.includes(last.id)).track;
+  function assign(entry, state) {
+    const tokens = words(entry.text);
+    const matches = topics.filter(({ keys }) => [...keys].some((k) => tokens.has(k)));
+    const track = matches.length === 1 ? matches[0].track : origin;
+    return logDecision(entry, state, people, track);
+  }
+  const decisions = [
+    ...log.decided.map((row) => assign(row, "Decided")),
+    ...log.open.map((row) => assign(row, "Open")),
+  ];
+  for (const { track } of findings) {
+    const open = decisions.filter((d) => d.track_id === track.id && d.state === "Open");
+    if (!open.length || track.status === "Blocked") continue;
+    track.status = "Waiting";
+    track.reason = open[0].action;
+    track.evidence = open[0].evidence;
+    track.basis = "Inferred";
+  }
+  return { decisions, handovers: log.handovers, fromLog: true };
+}
+
 function assembleDraft(thread, findings, decisions) {
   const [main, ...branches] = findings.map((f) => f.track);
   const gates = branches.filter((t) => t.gates_main && t.status !== "Decided");
@@ -180,7 +305,7 @@ function assembleDraft(thread, findings, decisions) {
 
 function draftThread(thread) {
   const findings = topicGroups(thread).map(topicSignal);
-  return assembleDraft(thread, findings, findings.flatMap(decisionsFor));
+  return assembleDraft(thread, findings, quickActions(thread, findings).decisions);
 }
 
 // Rare shared words carry more weight. A sender can strengthen a textual

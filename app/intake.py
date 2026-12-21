@@ -11,7 +11,7 @@ from typing import Self
 
 from bs4 import BeautifulSoup
 from dateutil.parser import UnknownTimezoneWarning, parse
-from pydantic import BaseModel, ConfigDict, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from pypdf import PdfReader
 
 MAX_BYTES = 12 * 1024 * 1024
@@ -24,6 +24,16 @@ class IntakeError(ValueError):
     """Only raise with fixed user-facing text, never raw email excerpts."""
 
 
+class PrintedHeader(BaseModel):
+    """Source labels are distinct from the mapper's chronological IDs."""
+
+    model_config = ConfigDict(extra="forbid")
+    reference: str
+    subject: str
+    branch: str | None = None
+    reply_to: str | None = None
+
+
 class Message(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     id: str
@@ -31,6 +41,7 @@ class Message(BaseModel):
     date: str | None
     body: str
     pages: list[int]
+    printed: PrintedHeader | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class Thread(BaseModel):
@@ -53,6 +64,12 @@ class Thread(BaseModel):
 
 
 HEADER = re.compile(r"^(From|To|Cc|Bcc|Sent|Date|Subject|Reply-To)\s*:\s*(.*)$", re.I)
+NUMBERED = re.compile(r"^(M\d{1,6})\s+[·•–-]\s+(.{1,400})$", re.I)
+ROUTING = re.compile(
+    r"^In reply to:\s*(?:(M\d{1,6})|\(new thread\))\s*[·•|]\s*"
+    r"Branch:\s*([^·•|]{1,80}?)(?:\s*[·•|]\s*Tags:.*)?$",
+    re.I,
+)
 REPLY = re.compile(
     r"^On\s+(.+?\d{1,2}:\d{2}(?:\s*(?:am|pm))?),?\s+(.+?<[^\s<>]+@[^<>]+>)\s+wrote:\s*$", re.I
 )
@@ -123,6 +140,23 @@ def _print_lines(pages: list[str]) -> tuple[list[tuple[int, str]], str, list[str
     ):
         subject = subject or result[1][1]
         result = result[2:]
+    # A printed index is not correspondence. Discard it only when the export
+    # has both section markers and a real numbered message directly after it.
+    seen_map = False
+    for i, (_, line) in enumerate(result):
+        if HEADER.match(line) or PRINTED.match(line):
+            break
+        if line.casefold() == "thread map":
+            seen_map = True
+        if (
+            seen_map
+            and line.casefold() in {"messages", "messages (chronological)"}
+            and i + 2 < len(result)
+            and NUMBERED.fullmatch(result[i + 1][1])
+            and result[i + 2][1].lower().startswith("from:")
+        ):
+            result = result[i + 1 :]
+            break
     return result, subject, notes
 
 
@@ -199,7 +233,7 @@ def _time(stamp: str | None):
         return None
 
 
-def _start(lines: list[tuple[int, str]], i: int):
+def _start(lines: list[tuple[int, str]], i: int, *, pdf: bool = False):
     """Recognise a header group without turning every 'From:' in prose into a split."""
     value = lines[i][1]
     if value.lower().startswith("on ") and len(value) < 800:
@@ -216,6 +250,12 @@ def _start(lines: list[tuple[int, str]], i: int):
         while end < len(lines) and lines[end][1].lower().startswith(("to:", "cc:", "bcc:")):
             end += 1
         return end, {"from": printed[1], "date": printed[2]}
+    title = NUMBERED.fullmatch(value) if pdf else None
+    if title and i + 1 < len(lines) and lines[i + 1][1].lower().startswith("from:"):
+        i += 1
+        value = lines[i][1]
+    else:
+        title = None
     first = HEADER.match(value)
     if not first or first[1].lower() not in ("from", "sent", "date", "subject"):
         return None
@@ -237,7 +277,32 @@ def _start(lines: list[tuple[int, str]], i: int):
             text = lines[end][1]
             end += 1
         fields[key] = text
+        # A long recipient list can wrap across lines or pages, hiding Date.
+        # Only skip address rows if a further header confirms the boundary.
+        if pdf and key in {"to", "cc", "bcc"}:
+            j = end
+            while j < min(i + 16, len(lines)):
+                continuation = lines[j][1]
+                if (
+                    len(continuation) > 1024
+                    or HEADER.match(continuation)
+                    or not re.search(r"\S+@\S+", continuation)
+                ):
+                    break
+                j += 1
+            if j < len(lines) and (following := HEADER.match(lines[j][1])):
+                if following[1].lower() in {"to", "cc", "bcc", "sent", "date", "subject"}:
+                    end = j
     if "from" in fields and (len(fields) > 1 or i == 0):
+        if title:
+            fields.setdefault("subject", title[2])
+            fields["reference"] = title[1]
+            if end < len(lines) and (route := ROUTING.fullmatch(lines[end][1])):
+                fields["branch"] = route[2].strip()
+                fields["reply_to"] = route[1]
+                end += 1
+                if end < len(lines) and lines[end][1].lower().startswith("attachments:"):
+                    end += 1
         return end, fields
     if i == 0 and set(fields).intersection({"date", "sent"}) and len(fields) > 1:
         return end, fields
@@ -283,17 +348,27 @@ def read_thread(kind: str, data: bytes) -> Thread:
         if sender and sender.startswith('"') and sender.endswith('"') and "@" not in sender:
             sender = sender[1:-1] or None
         date = fields.get("date") or fields.get("sent") or None
-        key = (sender, date, " ".join(text.split()))
+        key = (sender, date, " ".join(text.split()), fields.get("reference"))
         if sender and date and key in seen:
             notes.append("Repeated quoted messages were collapsed.")
             return
         seen.add(key)
         refs = sorted({n for n, row in lines[start:end] if row}) if kind == "pdf" else []
-        messages.append(Message(id="", sender=sender, date=date, body=text, pages=refs))
+        printed = None
+        if "reference" in fields:
+            printed = PrintedHeader(
+                reference=fields["reference"],
+                subject=fields["subject"],
+                branch=fields.get("branch"),
+                reply_to=fields.get("reply_to"),
+            )
+        messages.append(
+            Message(id="", sender=sender, date=date, body=text, pages=refs, printed=printed)
+        )
 
     i = 0
     while i < len(lines):
-        found = _start(lines, i)
+        found = _start(lines, i, pdf=kind == "pdf")
         if found:
             finish(i)
             start = i
