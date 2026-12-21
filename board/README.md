@@ -1,0 +1,43 @@
+# Project board
+
+[Home](../README.md) · [Engineering guide](../AGENTS.md) · [Quality results](../docs/quality.md) · [Delivery cards](../project_structure.md)
+
+**21 December 2026 · Invited pilot.** The public examples and signed-in quick map are live on Render Free. The next product question is how often the map misses a decision when the email has no topic label.
+
+## Before picking up work
+
+Read the decision log below. Check the latest commits, open pull requests and [Render service](https://dashboard.render.com/web/srv-dck3ns8m7kps73bvp1og) for newer facts. Pick a card, identify the affected scope and record evidence in the change. Use pull requests to keep this board current. The board records prior decisions. It cannot grant permission for new spending, disclosure or merges.
+
+| State | Card and owner role | Next action | Evidence to close |
+| --- | --- | --- | --- |
+| Ready | Q1 · Engineering | Investigate extra splits in Harbour and Cedar without headings. Review M22 and M23. | Compare both v1 score reports. Explain each gain or loss. Keep unknown owners unknown. |
+| Ready | Q2 · Independent reviewer | Draft unseen fictional conversations with forwarded and nested replies. Freeze the answer key before running the mapper. | New versioned cases, first-pass scores and a record of what was held out |
+| Ready | UX1 · Pilot lead | Try a physical iPhone in Safari with larger text, portrait and landscape, rotation and VoiceOver. | Device, OS, checks and issues, using fictional content |
+| Ready | P1 · Product owner | Observe an invited reviewer on one sample. Ask for the blocking decision and the email proving it. | Anonymised timing and corrections in the [pilot scorecard](../gtm/README.md) |
+| Owner decision | A1 · Workspace owner | Decide whether to enable billable AI. Strengthen shared access first. | Budget, dedicated key configured privately and a permitted sample call verified. Record no secrets. |
+| Needs review | D1 · Privacy and deployment leads | Evaluate actual data use, roles, contracts, retention and locations before a client pilot. | [GDPR checklist](../gdpr/README.md) and [AI review](../eu-ai-act/README.md) with scope, date and accountable reviewer |
+| Later | F1 · Product owner | Evaluate OCR, MSG, exports and inbox requests against user evidence. | A separate scoped decision before adding integrations or persistence |
+
+## Decision and approval log
+
+Dates use Berlin time. Owner means the project owner. Entries marked implemented describe engineering choices within the requested work. They do not imply a separate legal or budget approval.
+
+| ID and date | Decision | Authority and evidence |
+| --- | --- | --- |
+| D01 · 20 Dec | Merge the local MVP with PDF, EML and pasted text. Retain the source timeline and original pitch. | Owner requested the merge. [PR 1](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/1) |
+| D02 · 20 Dec | Deploy main on Render Free in **AI consulting and Integration**. Keep the public demo fictional and protect private intake. | Owner selected workspace and approved deployment. [PR 2](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/2) and [PR 3](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/3) |
+| D03 · 21 Dec | Move the existing service into **My project → Production**. Keep its URL and automatic application deploys. Blueprint sync stays manual. | Owner approved the [specific move plan](https://dashboard.render.com/blueprint/exs-dck7mfgm7kps73cbsh6g/sync/exe-dck7migm7kps73cbsplg). [PR 4](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/4) |
+| D04 · 21 Dec | Accept any username or none. Check the workspace password alone. Individual invitation codes remain available. | Owner requested. [PR 5](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/5) |
+| D05 · 21 Dec | Show forks on phones, animate processing milestones, add three downloadable long threads and compare against expected outcomes. | Owner requested delivery and merge. [PR 6](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/6) · [Live release evidence](../docs/quality.md#release-check) |
+| D06 · 21 Dec | Implement quick maps in the browser after the server preview. Optional AI stays behind a separate permission step. No n8n workflow is needed for this path. | Implemented in PR 6. n8n was optional. API setup instructions were requested, with no paid benchmark authorised. |
+| D07 · 21 Dec | Organise documentation, add screenshots, quality history and this board. Track ROI as an assumption until measured. | Owner requested repository improvements. This board is maintained in Git. |
+
+## Updating the board
+
+Use the next free ID. Keep old decisions visible. Link the entry that a later decision replaces. Do not copy private messages or credentials. Record the scope of the actual approval and its evidence. For an unresolved question, use **Owner decision** or **Needs review**.
+
+| Date | Card | State | Scope and exclusions | Decision maker | Evidence or open question | Next check |
+| --- | --- | --- | --- | --- | --- | --- |
+| YYYY-MM-DD | ID | Proposed | What would change | Role | PR or review link | Event or date |
+
+At handoff, record tests run, untested paths, changed files, deployment status and the next open question. Never include a real email, token or password. Snapshot dates refer to the latest review.

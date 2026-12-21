@@ -1,8 +1,10 @@
 # Email Thread Mapper | Delivery cards
 
+[Current board](board/README.md) · [MVP walkthrough](mvp/README.md) · [Quality evidence](docs/quality.md)
+
 **Goal**  A rail engineering director can enter a first client meeting knowing what is stuck, what the emails actually show, and who should act next.
 
-**Scope**  Start with one saved PDF containing selectable text, one EML with quoted history, or pasted text. Review what was recovered before sending any text to a model. The rail crossing in [the brief](docs/project-idea.md) is fictional. It is the reference example, not a customer result.
+**Scope**  Start with one saved PDF containing selectable text, one EML with quoted history, or pasted text. Review what was recovered before mapping in the browser or sending text to a model. The rail crossing in [the brief](docs/project-idea.md) is fictional. It is the original reference example.
 
 ## Musts and acceptance criteria
 
@@ -33,10 +35,14 @@
 - **M3.2** Rank open decisions by impact on the main line, urgency and then cost as a tie-breaker. Missing values stay unknown. Explain why the first item matters.
 - **M4.1** Preserve cited emails while changing the working assessment. Recalculate after edits. Any edit after confirmation returns the result to draft.
 
+- **M3.3** Show the project, forks, labelled owners and active dependencies together at phone sizes. A branch opens the supporting messages without losing the overview. Check all five loading stages and reduced motion.
+- **M4.2** Check both hold and dialog confirmation. Verify email search, tab-local favourites and the reset path.
+
 ### M5 and M6 · Verification
 
 - **M5.1** Separate deterministic parser and display checks from model quality. A fixture reproducing the hand map is not evidence that a model can infer it.
-- **M5.2** Before a real pilot, obtain permission for a closed, redacted thread. Have the director mark the expected outcomes independently. Compare decisions, owners, blockers and time to prepare. No baseline is measured yet.
+- **M5.2** Before a real pilot, obtain permission for a closed, redacted thread. Have the director mark the expected outcomes independently. Compare decisions, owners, blockers and time to prepare. Real preparation time remains unmeasured.
+- **M5.3** Compare [three 24-message cases](benchmarks/v1/README.md) with the fixed reference and repeat without topic headings. Track both precision and recall and document missed matches.
 - **M6.1** Keep raw messages out of Git, logs and analytics. Test opt-in, errors, empty inputs and reset. Apply data-handling constraints from the first card.
 - **M6.2** Before client use, check confidentiality, processing location, provider retention and training terms, applicable Canadian and European requirements, and AI classification. No approval or compliance finding is implied.
 

@@ -1,5 +1,7 @@
 # How to check a map
 
+[Results](quality.md) · [Reference cases](../benchmarks/v1/README.md) · [Pilot plan](../gtm/README.md)
+
 ## Offline regression
 
 Run `python -m pytest -q` and `node --test tests/plan.test.cjs` from the repository root. No API key is required. The JavaScript tests use Node's built-in test runner. Node is only needed for development.
@@ -26,7 +28,7 @@ The annotations use the brief's sample owners, urgency and cost bands. Some assi
 
 The offline checks establish behaviour on a controlled example. They cannot establish accuracy on unseen threads or measured time savings. Agree pilot thresholds with the first user after observing the workflow.
 
-## Three long threads · v1
+## Three long threads
 
 The [answer key](../benchmarks/v1/expected.json) records the intended messages, branch states, dependencies, owners, decisions and first steps. The [source emails](../benchmarks/v1/threads/) are fictional. Each thread has 24 emails. Keep the key and score reports out of the model input.
 

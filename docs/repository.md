@@ -1,26 +1,28 @@
 # Repository guide
 
-Use the [public demo](https://email-thread-mapper.onrender.com/) to explore a fictional case, or [sign in](https://email-thread-mapper.onrender.com/workspace) to preview an authorised, redacted export.
+[Home](../README.md) · [Board](../board/README.md) · [Engineering rules](../AGENTS.md) · [Live demo](https://email-thread-mapper.onrender.com/)
 
-| Directory | Contents |
-| --- | --- |
-| [app](../app/) | The local and hosted entry points, login, parser and evidence checks |
-| [app/web](../app/web/) | Shared thread map, ranking logic, review controls and hosted sign-in page |
-| [tests](../tests/) | Offline Python and JavaScript checks, including access and consent |
-| [scripts](../scripts/) | Deployment checks using fictional material |
-| [deploy](../deploy/) | Render settings for the existing free web service and its project |
-| [examples](../examples/) | The two-page PDF, its text and the manual brief |
-| [docs](./) | Product brief, [hosting](hosting.md), [data handling](data-handling.md) and [evaluation](evaluation.md) |
-| [visuals](../visuals/) | Concept illustrations |
-| [pitch](../pitch/) | Pitch deck, video and storyboard |
+## Find the right file
+
+| Area | Start with | What belongs there |
+| --- | --- | --- |
+| Planning | [Board](../board/README.md) · [MVP](../mvp/README.md) · [Delivery cards](../project_structure.md) | Decision log, open work, acceptance criteria |
+| Business | [Go to market](../gtm/README.md) · [ROI](../roi/README.md) | Pilot questions, adoption measures, assumptions and break-even |
+| Governance | [GDPR](../gdpr/README.md) · [EU AI Act](../eu-ai-act/README.md) · [Data flow](data-handling.md) | Reviews, roles, risks and technical boundaries |
+| Measurement | [Quality](quality.md) · [Benchmarks](../benchmarks/v1/README.md) · [Evaluation](evaluation.md) | Reference outcomes, historical scores and repeatable checks |
+| Interface | [Web](../app/web/) · [Screenshots](screenshots/) | Branch layout, loading, review and the phone interface |
+| Application | [App](../app/) · [Tests](../tests/) | Parser, evidence, optional provider, access and offline tests |
+| Operations | [Hosting](hosting.md) · [Deploy](../deploy/) · [Scripts](../scripts/) | Render settings, guest access, generation and release checks |
+| Product origins | [Brief](project-idea.md) · [Examples](../examples/) · [Visuals](../visuals/) · [Pitch](../pitch/) | Source material, original concept and the eight-message hand map |
 
 ## How a request moves through the app
 
-1. The public page loads the hand-mapped sample. Review changes stay in that tab.
-2. The private page submits the workspace password or an access code. The optional username stays in the browser. The server issues a temporary session cookie.
-3. The private preview endpoint passes one file or text submission to a short-lived parser process. The browser receives the recovered timeline. The session keeps a digest to check that the reviewed messages match any analysis request. **Try the sample PDF** runs the parser on a fixed file and clears that digest. The sample can only open its hand-mapped brief.
-4. If the owner has configured the provider and a reviewer gives permission, the analysis step checks the returned quotes against the supplied messages. The browser renders the brief and recalculates the plan as the reviewer edits it.
+1. **Entry.** [Gradio](../app/__main__.py) runs locally. [Starlette](../app/hosted.py) serves public examples, a protected workspace and the web assets. [Access](../app/access.py) checks credentials, ignoring the optional username.
+2. **Intake.** The hosted [preview process](../app/preview.py) calls the [parser](../app/intake.py). The workspace returns a timeline to the browser. The session keeps a digest to match a later analysis request. **Try the sample PDF** opens the eight-message practice path only.
+3. **Map.** [View](../app/web/view.js) manages intake, preview and working state. [Draft](../app/web/draft.js) runs quick-map rules in the browser. Optional provider requests go through [service](../app/service.py) and [analysis](../app/analysis.py). The latter validates evidence before returning the brief.
+4. **Review.** [Flow](../app/web/flow.js) builds the progress display, connector paths, branch sheets and email controls. [Plan](../app/web/plan.js) reorders decisions after corrections. The current tab holds working edits.
+5. **Verify.** [Evaluation](../scripts/evaluate.py) tests the rules on [synthetic threads](../benchmarks/v1/threads/). Those source files also power the public examples. Keep them available at startup. The answer key stays outside the web bundle.
 
-## Releases
+## Release path
 
-Develop on a feature branch, run the checks described in [the engineering guide](../agents.md), and merge an approved pull request. Render builds from `main` using [the hosted dependencies](../requirements-hosted.txt). The [local dependencies](../requirements.txt) also install Gradio. Use [the deployment check](../scripts/check_deployment.py) after Render reports the release live.
+Develop on a feature branch, follow the [engineering guide](../AGENTS.md) and submit a pull request. After an approved merge, Render builds from `main` using [hosted dependencies](../requirements-hosted.txt). The separate [local requirements](../requirements.txt) add Gradio. [Development requirements](../requirements-dev.txt) include test and sample-generation tools. See [quality](quality.md) for reproduction and [hosting](hosting.md) for verification.

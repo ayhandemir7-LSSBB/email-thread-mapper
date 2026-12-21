@@ -1,1 +1,8 @@
-A client problem that shows up as one long email thread with six people in it? Forward the last email and get a track map: every silo on its own line, every blocker as a red signal, and the one person to call first. Send me an old thread and I'll map it.
+Which decision is holding up the handover?
+
+Try this fictional 24-email conversation on your phone.
+https://email-thread-mapper.onrender.com/?example=cedar
+
+Tap a branch to see the original emails, then check who needs to act. Can you spot the approval that was withdrawn? I’d love to know what you would follow up first.
+
+You can try it without signing in. Please keep private emails out of your feedback.
