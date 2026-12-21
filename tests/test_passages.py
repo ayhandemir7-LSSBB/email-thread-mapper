@@ -54,6 +54,16 @@ def proposal(thread):
         "basis": "Explicit",
         "cost": None,
         "urgency": None,
+        "priority": {
+            "impact": 2,
+            "deadline": None,
+            "dependency": 2,
+            "risk": 1,
+            "reason": "A confirmation is outstanding. No deadline is stated.",
+            "confidence": "Medium",
+            "effort": "Small",
+            "quoted_cost": None,
+        },
         "sources": ["M2.3"],
     }
     return {
@@ -74,6 +84,8 @@ def test_real_sdk_resolves_only_selected_sources_and_all_message_ids():
         assert not body["store"] and body["text"]["format"]["strict"]
         schema = body["text"]["format"]["schema"]
         assert set(schema["$defs"]["Timeline"]["required"]) == {m.id for m in thread.messages}
+        assert "priority" in schema["$defs"]["CitedAction"]["required"]
+        assert "dependency" in schema["$defs"]["Assessment"]["required"]
         assert "Jo Lane" not in json.dumps(schema)
         assert "Private branch" not in request.content.decode()
         assert "Private caption" not in request.content.decode()
@@ -118,6 +130,7 @@ def test_real_sdk_resolves_only_selected_sources_and_all_message_ids():
     assert brief.main.message_ids == [m.id for m in thread.messages]
     assert brief.branches[0].message_ids == ["M2"]
     assert brief.decisions[0].track_id == brief.branches[0].id
+    assert brief.decisions[0].priority.effort == "Small"
     ref = brief.decisions[0].evidence[0]
     assert (ref.message_id, ref.quote) == ("M2", "Please confirm the paint.")
     ref.quote = "Invented after selection"

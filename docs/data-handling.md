@@ -9,7 +9,7 @@
 | Open example | The app supplies the fictional PDF and manual map or a fixed 24-message example for quick mapping. | The current page |
 | Build quick map | Browser rules group the recovered messages and suggest decisions. The hosted preview already sent the source to Render. No text goes to OpenAI on this path. | The current tab, including corrections and saved email markers |
 | Map with OpenAI | With a configured API key and a positive confirmation, the app sends the thread subject, chronological message IDs, sender labels, dates and extracted bodies to OpenAI. PDF bytes, EML attachments, page numbers and separate printed header metadata are excluded. Summaries written in email bodies are included. | The request uses `store=False`. Check [provider retention](https://developers.openai.com/api/docs/guides/your-data) separately, including abuse monitoring. |
-| Review edits | Owners, status and estimates update in the current page. | Until cleared or the page closes |
+| Review edits | The browser calculates priorities and updates factors, owners, urgency, effort and cost locally. The initial AI analysis includes factor suggestions in the same request. | Until cleared or the page closes |
 | Clear | The page removes its working data and ignores stale responses. This cannot recall an already submitted request. | The server-side digest is replaced on a new preview and expires with the session. Sign out to revoke the session. |
 
 For threads with at least 12 messages, the server sends the same reviewed bodies in ordered, numbered passages. The response schema contains generated IDs. The server uses a temporary index to look up selected quotes, then checks them against the messages. This step does not redact the source text.

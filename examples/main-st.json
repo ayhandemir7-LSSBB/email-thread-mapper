@@ -103,6 +103,16 @@
       "basis": "Inferred",
       "urgency": "High",
       "cost": "$",
+      "priority": {
+        "impact": 3,
+        "deadline": null,
+        "dependency": 4,
+        "risk": 3,
+        "confidence": "Medium",
+        "effort": null,
+        "quoted_cost": null,
+        "reason": "The utility move requires a permit. Check whether the city has received an application."
+      },
       "evidence": [
         {
           "message_id": "M5",
@@ -118,6 +128,16 @@
       "basis": "Inferred",
       "urgency": "High",
       "cost": "$$$",
+      "priority": {
+        "impact": 3,
+        "deadline": null,
+        "dependency": 4,
+        "risk": 2,
+        "confidence": "Medium",
+        "effort": null,
+        "quoted_cost": null,
+        "reason": "The cost breakdown is available. The project still needs agreement on who pays."
+      },
       "evidence": [
         {
           "message_id": "M7",
@@ -137,6 +157,16 @@
       "basis": "Inferred",
       "urgency": "Medium",
       "cost": "$$",
+      "priority": {
+        "impact": 3,
+        "deadline": null,
+        "dependency": 2,
+        "risk": null,
+        "confidence": "Low",
+        "effort": null,
+        "quoted_cost": null,
+        "reason": "The upgrade is proposed. Confirm the timing and other approvals before committing."
+      },
       "evidence": [
         {
           "message_id": "M2",

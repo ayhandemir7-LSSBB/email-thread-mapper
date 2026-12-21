@@ -17,6 +17,25 @@ The [fictional thread](../examples/main-st.pdf) was transcribed from the [worked
 
 The annotations use the brief's sample owners, urgency and cost bands. Some assignments depend on context outside the eight message bodies. The example marks them as inferences. The time since the last reply has no reference date, so the app does not calculate it.
 
+## Priority matrix
+
+For each open decision, rate business impact, deadline proximity, blocking dependencies and risk of delay independently from 0 to 4. A zero needs evidence of no pressure. A missing factor remains visibly unknown and contributes 2 for ranking. The result is provisional whenever any input is missing.
+
+| Factor | Weight | Examples of a high rating |
+| --- | ---: | --- |
+| Business impact | 30% | Customers, critical operations or contractual outcomes depend on it |
+| Deadline proximity | 25% | Due within seven days of the latest reliable email date, already due or overdue |
+| Blocking dependencies | 25% | A workstream or the main launch must wait |
+| Risk of delay | 20% | A delay would cause major disruption, loss or a missed window |
+
+The [application](../app/web/plan.js) rounds the weighted sum to the nearest whole point after dividing by 4. For example, 4, 4, 4 and unknown give `(30 × 4 + 25 × 4 + 25 × 4 + 20 × 2) / 4 = 90`. Critical starts at 85, High at 65, Medium at 40 and Low at 0. Impact columns group 3–4 as high, 2 as medium and 0–1 as low. Unrated impact has its own column.
+
+Sort first by urgency band, then descending score. Unresolved gates and lower explicit cost bands break ties. Reviewers can set an urgency override without rewriting the calculated score. Select **Automatic** to follow the score again. Closing a decision removes it from the matrix. Edits are session-only.
+
+The [AI instructions](../app/priority.py) request factor estimates, confidence, a short explanation, effort and any quoted price alongside the action's evidence. The SDK makes no separate scoring request. More output can increase tokens and latency. The server discards a price that has no exact currency and amount match in the cited excerpts. Check the context and price units yourself. Cost bands are reviewer estimates or part of the manual example. Effort is a separate size estimate.
+
+The quick map uses limited English wording, dates and dependency clues in the browser. Its suggestions have low confidence. Neither method sees new information after the last email. An urgent deadline does not prove a task is still outstanding. [Repeatable test case](quality.md#priority-checks).
+
 ## First user review
 
 1. Ask which mail client and export the director uses, how often threads arrive, how many people participate, and how long the last one took to reconstruct.

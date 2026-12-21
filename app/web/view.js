@@ -216,14 +216,14 @@ function previewActions({ sample, ready }) {
     return `<p>These eight messages came from the <a href="/assets/main-st.pdf" target="_blank" rel="noopener">fictional sample PDF</a>. Compare them with the map prepared by hand. No AI was used.</p>
       <button class="primary wide" id="demo">View the sample map <span>→</span></button>`;
   const quick =
-    '<p>Use text patterns to group replies and flag decisions in this tab. Review the results against the source emails.</p><button class="primary wide" id="quick">Build quick map ' +
+    '<p>Use text patterns to group replies and estimate priorities in this tab. Review the results against the source emails.</p><button class="primary wide" id="quick">Build quick map ' +
     icon("split") +
     "</button>";
   if (!ready)
     return quick + '<p class="fine">AI analysis is off. Quick mapping needs no API key.</p>';
   return (
     quick +
-    '<details class="ai-option"><summary>Use AI analysis instead</summary><p>OpenAI receives the displayed subject, senders, dates and messages. The workspace owner may be charged.</p><label class="consent"><input type="checkbox" id="consent">I have permission to send this text to OpenAI for analysis.</label><button class="primary wide" id="analyse" disabled>Map with OpenAI ' +
+    '<details class="ai-option"><summary>Use AI analysis instead</summary><p>AI assesses impact, deadlines, dependencies and delay risk. OpenAI receives the displayed subject, senders, dates and messages. The workspace owner may be charged.</p><label class="consent"><input type="checkbox" id="consent">I have permission to send this text to OpenAI for analysis.</label><button class="primary wide" id="analyse" disabled>Map with OpenAI ' +
     icon("right") +
     "</button></details>"
   );
@@ -270,6 +270,77 @@ function reviewControl() {
 function choices(field, label, values, current) {
   return `<label>${label}<select name="${field}">${values.map((v) => `<option value="${esc(v)}" ${current === v ? "selected" : ""}>${esc(v || "Unknown")}</option>`).join("")}</select></label>`;
 }
+function estimateEditor(item, rating) {
+  const scale = ["None", "Low", "Moderate", "High", "Very high"];
+  return `<fieldset class="priority-editor"${item.state === "Open" ? "" : " hidden"}>
+    <legend>Priority estimate</legend>
+    <output id="score-preview" aria-live="polite"></output>
+    <div class="factor-grid">
+      ${factors
+        .map(
+          ([key, title, weight]) => `<label>${title} · ${weight}%<select name="${key}">
+        <option value="">Unknown</option>
+        ${scale.map((name, n) => `<option value="${n}" ${rating[key] === n ? "selected" : ""}>${n} · ${name}</option>`).join("")}
+      </select></label>`,
+        )
+        .join("")}
+      <label>Urgency<select name="urgency"><option value="">Automatic</option>${bands.map((u) => `<option ${item.urgency === u ? "selected" : ""}>${u}</option>`).join("")}</select></label>
+      ${choices("confidence", "Confidence", ["Low", "Medium", "High"], rating.confidence)}
+      ${choices("cost", "Rough cost", [null, "$", "$$", "$$$"], item.cost)}
+      ${choices("effort", "Effort", [null, "Small", "Medium", "Large"], rating.effort)}
+    </div>
+    ${rating.quoted_cost ? '<p class="fine">Quoted cost · ' + esc(rating.quoted_cost) + "</p>" : ""}
+    <label>Reason for priority<textarea name="priorityReason" maxlength="800">${esc(rating.reason)}</textarea></label>
+    <p class="fine">Unknown factors count as 2/4. An urgency override moves the action to that band and keeps the calculated score visible.</p>
+  </fieldset>`;
+}
+
+function bindEstimate(item, track) {
+  const form = q("#correction"),
+    fields = form.elements;
+  const rating = priorityFor(item, track, session.thread);
+  const read = (name) => fields.namedItem(name).value.trim() || null;
+  function collect() {
+    const priority = {
+      confidence: read("confidence"),
+      effort: read("effort"),
+      quoted_cost: rating.quoted_cost,
+      reason: read("priorityReason") || "Priority set by reviewer.",
+    };
+    let changed = false;
+    for (const [key] of factors) {
+      priority[key] = read(key) == null ? null : Number(read(key));
+      changed ||= priority[key] !== rating[key];
+    }
+    if (changed && priority.reason === rating.reason)
+      priority.reason = "A reviewer adjusted the priority factors.";
+    const urgency = read("urgency"),
+      cost = read("cost");
+    const edited =
+      changed ||
+      priority.reason !== rating.reason ||
+      priority.effort !== rating.effort ||
+      priority.confidence !== rating.confidence ||
+      urgency !== (item.urgency ?? null) ||
+      cost !== (item.cost ?? null);
+    return edited ? { priority, urgency, cost, priorityEdited: true } : {};
+  }
+  function preview() {
+    q(".priority-editor").hidden = read("state") !== "Open";
+    const p = priorityFor({ ...item, ...collect() }, track, session.thread);
+    q("#score-preview").textContent =
+      p.urgency +
+      " · " +
+      p.score +
+      "/100" +
+      (p.urgency !== p.computed ? " · Calculated " + p.computed : "");
+  }
+  form.oninput = preview;
+  form.onchange = preview;
+  preview();
+  return collect;
+}
+
 function edit(kind, index) {
   const brief = session.brief,
     { tracks } = plan(brief),
@@ -285,8 +356,7 @@ function edit(kind, index) {
       ${
         decision
           ? choices("state", "Decision", ["Open", "Decided"], item.state) +
-            choices("urgency", "Urgency", [null, "High", "Medium", "Low"], item.urgency) +
-            choices("cost", "Rough cost", [null, "$", "$$", "$$$"], item.cost)
+            estimateEditor(item, priorityFor(item, track, session.thread))
           : choices(
               "status",
               "Track status",
@@ -298,6 +368,7 @@ function edit(kind, index) {
       ${related ? `<p class="fine">This track has one decision. Owner and resolution changes apply to both. Mark it decided only after confirmation.</p>` : ""}
       <div class="line"><button class="ghost" type="button" id="cancel">Cancel</button><button type="submit" class="primary">Save changes</button></div>
     </form>`;
+  const collectEstimate = decision ? bindEstimate(item, track) : null;
   q("#cancel").onclick = () => modal.close();
   q("#correction").onsubmit = (e) => {
     e.preventDefault();
@@ -307,14 +378,21 @@ function edit(kind, index) {
       ? {
           state: value("state"),
           owner: value("owner"),
-          urgency: value("urgency"),
-          cost: value("cost"),
+          ...collectEstimate(),
         }
       : { owner: value("owner"), status: value("status"), reason: value("reason") || track.reason };
     revise(brief, kind, index, changes);
     reviewed = false;
     modal.close();
     renderMap();
+    if (decision && activeView === "actions") {
+      const updated = stage.querySelector('[data-decision="' + index + '"]');
+      const focus = updated?.closest("article")?.getClientRects().length
+        ? updated
+        : q("#open-only");
+      focus?.focus({ preventScroll: true });
+      focus?.closest("article")?.scrollIntoView?.({ block: "nearest" });
+    }
   };
   modal.showModal();
   modal.scrollTop = 0;

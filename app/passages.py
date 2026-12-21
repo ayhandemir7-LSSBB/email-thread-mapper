@@ -8,6 +8,7 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, create_model
 
 from .intake import Thread
+from .priority import Assessment
 
 # Leave room for status, basis and decision enums within the provider's schema budget.
 MAX_PASSAGES = 850
@@ -42,8 +43,9 @@ class Claim(PlanRecord):
 class Action(Claim):
     action: str
     state: Literal["Open", "Decided"]
-    urgency: Literal["High", "Medium", "Low"] | None
-    cost: Literal["$", "$$", "$$$"] | None
+    priority: Assessment | None = Field(default=None, exclude_if=lambda value: value is None)
+    urgency: Literal["High", "Medium", "Low"] | None = None
+    cost: Literal["$", "$$", "$$$"] | None = None
 
 
 class Topic(Claim):
