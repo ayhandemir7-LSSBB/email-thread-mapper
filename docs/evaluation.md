@@ -25,3 +25,27 @@ The annotations use the brief's sample owners, urgency and cost bands. Some assi
 6. Ask which first action the director would take, what the page should show first and what still required reading the original. Record actual preparation time and corrections.
 
 The offline checks establish behaviour on a controlled example. They cannot establish accuracy on unseen threads or measured time savings. Agree pilot thresholds with the first user after observing the workflow.
+
+## Three long threads · v1
+
+The [answer key](../benchmarks/v1/expected.json) records the intended messages, branch states, dependencies, owners, decisions and first steps. The [source emails](../benchmarks/v1/threads/) are fictional. Each thread has 24 emails. Keep the key and score reports out of the model input.
+
+| Browser rules | Decision precision | Recall | F1 | Report |
+| --- | ---: | ---: | ---: | --- |
+| First version, topic headings intact | 85.71% | 92.31% | 88.89% | [Baseline](../benchmarks/v1/baseline.json) |
+| Current, topic headings intact | 100% | 100% | 100% | [Current](../benchmarks/v1/current.json) |
+| Current, topic headings removed | 83.33% | 76.92% | 80% | [Harder variant](../benchmarks/v1/unlabelled.json) |
+
+Run these from the project root after installing the development requirements and Node.
+
+```sh
+python -m scripts.thread_samples /tmp/thread-examples
+python -m scripts.evaluate
+python -m scripts.evaluate --strip-topics
+```
+
+The [evaluator](../scripts/evaluate.py) first checks text, PDF and EML against the independently split source records. It compares identifiers, order, sender, date, subject and whitespace-normalised body. All 216 message comparisons passed across the nine exports. Each of the 72 original messages counts only once for mapping. Removing the leading topic tags happens after parsing.
+
+For each reference branch, take the best unused overlap of message IDs in reference order. Require at least 50% intersection over union. Each predicted decision can match only one remaining reference, with matching branch, source message, state and owner. Precision is matches divided by predictions. Recall is matches divided by references. F1 is their harmonic mean. Source quotes must pass validation. The wording, first-step recommendation, urgency and cost still need human review.
+
+These are development examples used to tune the browser rules. The harder variant uses the same content. It over-splits 12 branches into 16 and misses three of 13 decision matches, including an unassigned overtime approval. Keep separate results for unseen cases and for any provider evaluation. Only add `--use-ai` with explicit permission for three billable requests on fictional material. Record the model and date separately.

@@ -25,6 +25,7 @@ function status(text = "", error = false) {
 }
 function home() {
   generation++;
+  resetView();
   busy = false;
   session = null;
   selected = null;
@@ -34,9 +35,9 @@ function home() {
   status();
   stage.inert = false;
   if (publicDemo) {
-    q("#clear").textContent = "Reset demo";
+    q("#clear").textContent = "Reset";
     stage.replaceChildren();
-    return request({ op: "demo" });
+    return request(exampleKey() ? { op: "example", slug: exampleKey() } : { op: "demo" });
   }
   q("#mode").textContent = workspace ? "Private workspace" : "Local session";
   q("#clear").hidden = true;
@@ -66,7 +67,7 @@ function home() {
         workspace
           ? root.dataset.ready === "yes"
             ? '<p class="fine">Sending extracted messages to OpenAI requires separate confirmation.</p>'
-            : '<p class="fine"><strong>Preview only.</strong> AI mapping is currently disabled. You can explore a complete map in the example.</p>'
+            : '<p class="fine"><strong>Quick map available.</strong> Group messages in this browser without sending them to OpenAI.</p>'
           : ""
       }
     </div>
@@ -130,6 +131,7 @@ function home() {
     };
   q("#demo").onclick = () => request({ op: "demo" });
   if (workspace) q("#sample").onclick = () => request({ op: "preview", kind: "sample" });
+  magnetic(q("#preview"));
   q("#preview").onclick = () => {
     if (!q("#text-panel").hidden)
       return request({ op: "preview", kind: "text", content: q("#paste").value });
@@ -154,31 +156,40 @@ async function request(payload) {
   busy = true;
   stage.inert = true;
   q("#clear").hidden = false;
-  status(
-    payload.op === "analyse" ? "Checking decisions against the messages…" : "Reading the thread…",
-  );
+  const activity = loader(payload, token);
   try {
-    const result = await server.exchange(payload);
+    const result = payload.op === "quick" ? { ...session } : await server.exchange(payload);
     if (token !== generation) return;
     if (result.error) {
+      activity.close();
       status(result.error, true);
       return;
     }
-    session = payload.op === "analyse" ? { ...session, ...result } : result;
+    let data = payload.op === "analyse" ? { ...session, ...result } : result;
+    if (payload.op === "preview") {
+      await activity.phase(1, data.thread.messages.length + " messages ready");
+    } else {
+      data = await prepareMap(data, activity);
+    }
+    if (token !== generation) return;
+    session = data;
     selected = null;
-    status();
+    activity.close();
     if (session.brief) renderMap();
     else renderPreview();
   } catch {
-    if (token === generation)
+    if (token === generation) {
+      activity.close();
       status(
-        hosted
-          ? "Could not reach the server. Please try again."
-          : "Unable to load the brief. Check the local app and try again.",
+        payload.op === "quick"
+          ? "Could not build the quick map. Check the original messages."
+          : "Could not finish loading. Please try again.",
         true,
       );
+    }
   } finally {
     if (token === generation) {
+      activity.close();
       stage.inert = false;
       busy = false;
     }
@@ -198,15 +209,18 @@ function previewActions({ sample, ready }) {
   if (sample)
     return `<p>These eight messages came from the <a href="/assets/main-st.pdf" target="_blank" rel="noopener">fictional sample PDF</a>. Compare them with the map prepared by hand. No AI was used.</p>
       <button class="primary wide" id="demo">View the sample map <span>→</span></button>`;
-  if (ready)
-    return `<p>Analysis sends the displayed subject, senders, dates and message bodies to OpenAI. Usage may incur charges.</p>
-      <label class="consent"><input type="checkbox" id="consent">I have permission to send this text to OpenAI for analysis.</label>
-      <button class="primary wide" id="analyse" disabled>Map this thread <span>→</span></button>`;
-  if (workspace)
-    return `<p class="warning">AI mapping is disabled for this workspace. No text was sent to OpenAI.</p>
-      <a class="ghost wide" href="/" target="_blank" rel="noopener">Explore the fictional map in a new tab ↗</a>`;
-  return `<p class="warning">For AI analysis, set OPENAI_API_KEY and restart. You can explore the example offline.</p>
-    <button class="primary wide" id="demo">Open fictional example</button>`;
+  const quick =
+    '<p>Use text patterns to group replies and flag decisions in this tab. Review the results against the source emails.</p><button class="primary wide" id="quick">Build quick map ' +
+    icon("split") +
+    "</button>";
+  if (!ready)
+    return quick + '<p class="fine">AI analysis is off. Quick mapping needs no API key.</p>';
+  return (
+    quick +
+    '<details class="ai-option"><summary>Use AI analysis instead</summary><p>OpenAI receives the displayed subject, senders, dates and messages. The workspace owner may be charged.</p><label class="consent"><input type="checkbox" id="consent">I have permission to send this text to OpenAI for analysis.</label><button class="primary wide" id="analyse" disabled>Map with OpenAI ' +
+    icon("right") +
+    "</button></details>"
+  );
 }
 function renderPreview() {
   const { thread, ready, sample } = session;
@@ -216,6 +230,10 @@ function renderPreview() {
     <aside class="card"><h2>Check the history</h2><p>Check dates, senders and missing replies. Remove identifiers before external analysis. Expand hidden history and export again if anything is missing.</p>
     ${previewActions(session)}
     <button class="ghost wide" id="again">Choose another thread</button></aside></div>`;
+  if (q("#quick")) {
+    magnetic(q("#quick"));
+    q("#quick").onclick = () => request({ op: "quick" });
+  }
   if (ready) {
     q("#consent").onchange = () => {
       q("#analyse").disabled = !q("#consent").checked;
@@ -233,66 +251,6 @@ function sourceButtons(item) {
     )
     .join(" ");
 }
-function stations(track) {
-  return track.message_ids
-    .map((id) => {
-      const m = session.thread.messages[Number(id.slice(1)) - 1];
-      return `<button class="station" data-source="${esc(id)}"><small>${messageLabel(m)}</small><b>${esc(m.sender || "Unknown sender")}</b><span>${esc(m.body.slice(0, 170))}${m.body.length > 170 ? "…" : ""}</span></button>`;
-    })
-    .join("");
-}
-function showSource(id, quote) {
-  const message = session.thread.messages.find((m) => m.id === id);
-  if (!message) return;
-  modal.innerHTML = `<form method="dialog"><button class="ghost">Close</button></form><div class="eyebrow">Original message</div>${quote ? `<blockquote>${esc(quote)}</blockquote>` : ""}${messageCard(message)}`;
-  modal.showModal();
-}
-function renderMap() {
-  const { thread, brief, demo } = session;
-  const { tracks, blockers, open, next, done } = plan(brief);
-  q("#mode").textContent = demo ? "Fictional example" : "Session only";
-  const main = brief.main;
-  const gate = blockers.length
-    ? "Waiting on " + blockers.map((t) => t.title).join(" and ")
-    : "No unresolved side dependency marked";
-  const lane = (track, index) => `<section class="track">
-    <h3><span>${esc(track.id)}</span>${esc(track.title)}</h3>
-    <div class="stops">${stations(track)}</div>
-    <div class="outcome ${track.status.toLowerCase()}">${pill(track.status)}
-      <p>${esc(track.reason)}</p><b>${esc(track.owner || "Owner unknown")}</b>
-      <div class="meta">${esc(track.basis)} ${sourceButtons(track)}</div>${trackControl(index)}
-    </div></section>`;
-  const decision = (d, i) => {
-    const track = tracks.find((t) => t.id === d.track_id);
-    return `<article class="decision">
-      <span class="number">${d.state === "Open" ? i + 1 : "✓"}</span>
-      <div><small>${esc(track.title)} · ${esc(d.basis)}</small><b>${esc(d.action)}</b>
-      <p>${esc(d.owner || "Owner unknown")}</p>
-      <div class="meta">${d.state === "Open" ? `<span>Urgency ${esc(d.urgency || "unknown")}</span><span>Cost ${esc(d.cost || "unknown")}</span>` : ""}${sourceButtons(d)}
-      ${decisionControl(brief.decisions.indexOf(d))}</div></div></article>`;
-  };
-  stage.innerHTML = `<div class="heading"><div class="eyebrow">${reviewed ? "Confirmed" : "Draft"} · ${demo ? "Hand-mapped example" : "AI-assisted brief"} · ${thread.messages.length} messages</div><h1>${esc(brief.title)}</h1>
-    ${publicDemo ? '<div class="demo-guide"><p>Explore a fictional thread. Select a message to read the evidence or edit a decision to see what changes.</p><a href="/assets/main-st.pdf" target="_blank" rel="noopener">View sample PDF ↗</a></div>' : ""}</div>
-    ${demo ? "" : warnings()}<div class="summary"><div><small>Suggested next step</small><h2>${esc(next)}</h2>
-      <p>${esc(open[0]?.action || gate)}</p></div><div class="count"><b>${open.length}</b> Open</div><div class="count"><b>${done.length}</b> Decided</div></div>
-    <div class="map-grid"><div class="card board">
-      <div class="line"><h2>Thread map</h2>${pill(blockers.length ? "Blocked" : main.status)}</div>
-      <div class="spine"><div class="eyebrow">${esc(main.title)}</div>${stations(main)}</div>
-      <div class="rails" style="--tracks:${Math.max(1, brief.branches.length)}">${brief.branches.map((t, i) => lane(t, i + 1)).join("")}</div>
-      <div class="terminus"><b>${esc(gate)}</b><p>${esc(main.reason)}</p><div class="meta">${esc(main.owner || "Owner unknown")} · ${esc(main.basis)} ${sourceButtons(main)} ${trackControl(0)}</div></div>
-    </div>
-    <aside class="card decisions"><h2>Open decisions</h2>
-      <p class="fine">Dependencies first, then urgency and rough cost. Confirm estimates before use.</p>
-      ${open.map(decision).join("") || "<p>No open decisions identified.</p>"}
-      <h2>Decided</h2>${done.map(decision).join("") || "<p>No approvals identified.</p>"}
-      ${reviewControl()}
-    </aside></div>
-    <details class="history"><summary>Source history · ${thread.messages.length} messages</summary>${warnings()}${thread.messages.map(messageCard).join("")}</details>`;
-  for (const button of root.querySelectorAll("[data-source]"))
-    button.onclick = () => showSource(button.dataset.source, button.title);
-  bindReview();
-}
-
 function trackControl(index) {
   return `<button class="edit" data-track="${index}">Edit track</button>`;
 }
@@ -301,7 +259,7 @@ function decisionControl(index) {
 }
 function reviewControl() {
   return `<p class="fine">${reviewed ? "Confirmed for this session. Any change reopens the draft." : "Review inferred claims and missing owners. Changes stay in this session."}</p>
-   <button id="confirm" class="primary wide" ${reviewed ? "disabled" : ""}>${reviewed ? "Brief confirmed ✓" : "Confirm brief"}</button>`;
+   <button id="confirm" class="primary wide" ${reviewed ? "disabled" : ""}>${reviewed ? "Brief confirmed ✓" : "Hold to confirm or tap to review"}</button>`;
 }
 function choices(field, label, values, current) {
   return `<label>${label}<select name="${field}">${values.map((v) => `<option value="${esc(v)}" ${current === v ? "selected" : ""}>${esc(v || "Unknown")}</option>`).join("")}</select></label>`;
@@ -353,22 +311,15 @@ function edit(kind, index) {
     renderMap();
   };
   modal.showModal();
+  modal.scrollTop = 0;
 }
-function bindReview() {
-  for (const b of root.querySelectorAll("[data-track]"))
-    b.onclick = () => edit("track", Number(b.dataset.track));
-  for (const b of root.querySelectorAll("[data-decision]"))
-    b.onclick = () => edit("decision", Number(b.dataset.decision));
-  q("#confirm").onclick = () => {
-    reviewed = true;
-    renderMap();
-    status(
-      publicDemo
-        ? "Brief confirmed in this tab. Reset demo restores the original example."
-        : "Brief confirmed for this session. Clear removes the current brief.",
-    );
-  };
-  if (!reviewed) status();
-}
+stage.addEventListener(
+  "click",
+  (event) => {
+    const button = event.target.closest(".wide");
+    actionOrigin = button?.getBoundingClientRect() || null;
+  },
+  true,
+);
 q("#clear").onclick = home;
 home();

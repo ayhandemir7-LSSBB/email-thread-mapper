@@ -24,7 +24,7 @@ from starlette.routing import Route
 
 from .access import Access
 from .analysis import EXAMPLES
-from .intake import MAX_BYTES, MAX_CHARS
+from .intake import MAX_BYTES, MAX_CHARS, read_thread
 from .service import exchange
 
 WEB = Path(__file__).with_name("web")
@@ -123,14 +123,25 @@ def create_app() -> Starlette:
     login_form = login_form.replace("{{code_open}}", "" if access.has_password else "open")
     bundle = "\n".join(
         (WEB / filename).read_text(encoding="utf-8")
-        for filename in ("hosted.js", "plan.js", "view.js")
+        for filename in ("hosted.js", "plan.js", "draft.js", "flow.js", "view.js")
     )
     assets = {
         "mapper.js": ("(() => {\n" + bundle + "\n})();", "text/javascript"),
-        "style.css": ((WEB / "style.css").read_bytes(), "text/css"),
+        "style.css": (
+            b"\n".join((WEB / f).read_bytes() for f in ("style.css", "flow.css")),
+            "text/css",
+        ),
         "icon.svg": ((WEB / "icon.svg").read_bytes(), "image/svg+xml"),
         "main-st.pdf": ((EXAMPLES / "main-st.pdf").read_bytes(), "application/pdf"),
     }
+
+    # Only these fixed, synthetic conversations are available without signing in.
+    cases = {}
+    for slug in ("harbour", "quay", "cedar"):
+        raw = (WEB.parents[1] / "benchmarks" / "v1" / "threads" / f"{slug}.txt").read_bytes()
+        cases[slug] = read_thread("text", raw).model_dump()
+        email = b"MIME-Version: 1.0\nContent-Type: text/plain; charset=us-ascii\n" + raw
+        assets[f"{slug}.eml"] = (email.replace(b"\n", b"\r\n"), "message/rfc822")
 
     def consume(key: str, maximum: int, period: int) -> None:
         now = time.monotonic()
@@ -276,6 +287,12 @@ def create_app() -> Starlette:
     async def demo(request: Request) -> Response:
         return JSONResponse(example)
 
+    async def case(request: Request) -> Response:
+        slug = request.path_params["slug"]
+        if slug not in cases:
+            raise HTTPException(404, "Example not found.")
+        return JSONResponse({"thread": cases[slug], "fictional": True})
+
     async def health(request: Request) -> Response:
         return JSONResponse({"status": "ok"})
 
@@ -297,6 +314,7 @@ def create_app() -> Starlette:
             Route("/logout", logout, methods=["POST"]),
             Route("/assets/{filename}", asset),
             Route("/api/demo", demo),
+            Route("/api/examples/{slug}", case),
             Route("/api/preview/{kind}", preview, methods=["POST"]),
             Route("/api/analyse", analyse, methods=["POST"]),
             Route("/healthz", health),

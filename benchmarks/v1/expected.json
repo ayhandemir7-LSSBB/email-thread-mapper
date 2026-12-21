@@ -1,0 +1,204 @@
+{
+  "harbour": {
+    "main": ["M1", "M5", "M12", "M18", "M24"],
+    "branches": [
+      {
+        "title": "Cable route",
+        "messages": ["M2", "M6", "M10", "M14", "M17", "M21", "M22"],
+        "status": "Blocked",
+        "gates_main": true,
+        "owner": "Maya Singh"
+      },
+      {
+        "title": "Rail access",
+        "messages": ["M3", "M7", "M9", "M13", "M16", "M20"],
+        "status": "Decided",
+        "gates_main": false,
+        "owner": "Sara Lin"
+      },
+      {
+        "title": "Cost share",
+        "messages": ["M4", "M8", "M11", "M15", "M19", "M23"],
+        "status": "Waiting",
+        "gates_main": true,
+        "owner": "Tess Ward"
+      }
+    ],
+    "decisions": [
+      {
+        "topic": "Cable route",
+        "source": "M22",
+        "state": "Open",
+        "owner": "Maya Singh",
+        "action": "Obtain signed utility clearance for drilling."
+      },
+      {
+        "topic": "Rail access",
+        "source": "M20",
+        "state": "Decided",
+        "owner": "Sara Lin",
+        "action": "Use the revised overnight possession in revision C."
+      },
+      {
+        "topic": "Cost share",
+        "source": "M23",
+        "state": "Open",
+        "owner": "Tess Ward",
+        "action": "Approve the capped standby allowance."
+      }
+    ],
+    "next": "Obtain the clearance and standby approval before releasing the order and public notice.",
+    "main_status": "Blocked"
+  },
+  "quay": {
+    "main": ["M1", "M11", "M19", "M24"],
+    "branches": [
+      {
+        "title": "Access ramp",
+        "messages": ["M2", "M6", "M10", "M14", "M18", "M21"],
+        "status": "Blocked",
+        "gates_main": true,
+        "owner": "Rae Fox"
+      },
+      {
+        "title": "Ticket readers",
+        "messages": ["M3", "M8", "M13", "M17", "M20"],
+        "status": "Decided",
+        "gates_main": false,
+        "owner": "Dan Frost"
+      },
+      {
+        "title": "Wayfinding",
+        "messages": ["M4", "M7", "M12", "M15", "M22"],
+        "status": "Waiting",
+        "gates_main": true,
+        "owner": "Mia Costa"
+      },
+      {
+        "title": "Retail kiosk",
+        "messages": ["M5", "M9", "M16", "M23"],
+        "status": "Waiting",
+        "gates_main": false,
+        "owner": null
+      }
+    ],
+    "decisions": [
+      {
+        "topic": "Access ramp",
+        "source": "M21",
+        "state": "Open",
+        "owner": "Rae Fox",
+        "action": "Witness the low-tide inspection and release the retainer."
+      },
+      {
+        "topic": "Ticket readers",
+        "source": "M20",
+        "state": "Decided",
+        "owner": "Dan Frost",
+        "action": "Use build 4.7 on the six gates and two handheld units."
+      },
+      {
+        "topic": "Wayfinding",
+        "source": "M22",
+        "state": "Open",
+        "owner": "Mia Costa",
+        "action": "Approve the replacement matte panel after the earlier approval was reopened."
+      },
+      {
+        "topic": "Retail kiosk",
+        "source": "M23",
+        "state": "Open",
+        "owner": null,
+        "action": "Agree who pays for the counter move. No signatory assigned."
+      }
+    ],
+    "next": "Require the low-tide inspection and new panel sign-off. The kiosk is independent.",
+    "main_status": "Blocked"
+  },
+  "cedar": {
+    "main": ["M1", "M12", "M24"],
+    "branches": [
+      {
+        "title": "Traction power",
+        "messages": ["M2", "M7", "M13", "M18"],
+        "status": "Decided",
+        "gates_main": false,
+        "owner": "Amir Shah"
+      },
+      {
+        "title": "Drainage",
+        "messages": ["M3", "M8", "M14", "M19", "M22"],
+        "status": "Blocked",
+        "gates_main": true,
+        "owner": "Luz Vega"
+      },
+      {
+        "title": "Crew rooms",
+        "messages": ["M4", "M10", "M15", "M20"],
+        "status": "Decided",
+        "gates_main": false,
+        "owner": "Jules Hart"
+      },
+      {
+        "title": "Spare parts",
+        "messages": ["M5", "M9", "M16", "M21"],
+        "status": "Waiting",
+        "gates_main": false,
+        "owner": "Priya Nair"
+      },
+      {
+        "title": "Night training",
+        "messages": ["M6", "M11", "M17", "M23"],
+        "status": "Waiting",
+        "gates_main": true,
+        "owner": "Noah Vale"
+      }
+    ],
+    "decisions": [
+      {
+        "topic": "Traction power",
+        "source": "M18",
+        "state": "Decided",
+        "owner": "Amir Shah",
+        "action": "Approve revised schedule and road-three labels."
+      },
+      {
+        "topic": "Drainage",
+        "source": "M22",
+        "state": "Open",
+        "owner": "Luz Vega",
+        "action": "Witness a heavy wash after the initial acceptance was withdrawn."
+      },
+      {
+        "topic": "Crew rooms",
+        "source": "M10",
+        "state": "Decided",
+        "owner": "Jules Hart",
+        "action": "Accept two ventilated lockers. The hinge change does not reopen approval."
+      },
+      {
+        "topic": "Spare parts",
+        "source": "M21",
+        "state": "Open",
+        "owner": "Priya Nair",
+        "action": "Sign off the two-pin order independently of handover."
+      },
+      {
+        "topic": "Night training",
+        "source": "M23",
+        "state": "Open",
+        "owner": "Noah Vale",
+        "action": "Approve the Friday roster."
+      },
+      {
+        "topic": "Night training",
+        "source": "M23",
+        "state": "Open",
+        "owner": null,
+        "action": "Authorise mentor overtime. No budget holder was assigned."
+      }
+    ],
+    "next": "Get the heavy wash retest and night training sign-off. Confirm the overtime approver separately.",
+    "main_status": "Blocked"
+  }
+}

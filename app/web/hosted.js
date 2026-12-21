@@ -1,4 +1,4 @@
-// The hosted app only serves a fixed example publicly. The server checks each private operation.
+// The hosted app only serves fixed examples publicly. The server checks each private operation.
 "use strict";
 const element = document.getElementById("mapper");
 const server = {
@@ -6,6 +6,8 @@ const server = {
     let response;
     if (payload.op === "demo") {
       response = await fetch("/api/demo");
+    } else if (payload.op === "example") {
+      response = await fetch("/api/examples/" + encodeURIComponent(payload.slug));
     } else if (payload.op === "preview") {
       response = await fetch("/api/preview/" + payload.kind, {
         method: "POST",

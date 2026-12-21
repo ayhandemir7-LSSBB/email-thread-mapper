@@ -16,7 +16,8 @@ def page():
         gr.HTML(
             html_template=(WEB / "page.html").read_text(encoding="utf-8"),
             js_on_load="\n".join(
-                (WEB / f).read_text(encoding="utf-8") for f in ("plan.js", "view.js")
+                (WEB / f).read_text(encoding="utf-8")
+                for f in ("plan.js", "draft.js", "flow.js", "view.js")
             ),
             apply_default_css=False,
             server_functions=[exchange],
@@ -37,6 +38,6 @@ if __name__ == "__main__":
         footer_links=[],
         run_history=False,
         ssr_mode=False,
-        css=(WEB / "style.css").read_text(encoding="utf-8"),
+        css="\n".join((WEB / f).read_text(encoding="utf-8") for f in ("style.css", "flow.css")),
         theme=gr.themes.Base(font=["Inter", "system-ui", "sans-serif"], font_mono=["monospace"]),
     )

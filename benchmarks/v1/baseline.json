@@ -1,0 +1,117 @@
+{
+  "mode": "Browser rules",
+  "headings_removed": false,
+  "parser": {
+    "harbour": {
+      "text": {
+        "matched": 24,
+        "parsed": 24
+      },
+      "eml": {
+        "matched": 24,
+        "parsed": 24
+      },
+      "pdf": {
+        "matched": 24,
+        "parsed": 24
+      }
+    },
+    "quay": {
+      "text": {
+        "matched": 24,
+        "parsed": 24
+      },
+      "eml": {
+        "matched": 24,
+        "parsed": 24
+      },
+      "pdf": {
+        "matched": 24,
+        "parsed": 24
+      }
+    },
+    "cedar": {
+      "text": {
+        "matched": 24,
+        "parsed": 24
+      },
+      "eml": {
+        "matched": 24,
+        "parsed": 24
+      },
+      "pdf": {
+        "matched": 24,
+        "parsed": 24
+      }
+    }
+  },
+  "cases": {
+    "harbour": {
+      "message_topics": 24,
+      "messages": 24,
+      "branches": 3,
+      "predicted_branches": 3,
+      "branch_status": 3,
+      "branch_dependency": 3,
+      "branch_owner": 3,
+      "main_status": 1,
+      "correct": 3,
+      "predicted": 4,
+      "expected": 3,
+      "missed": [],
+      "extra_sources": [
+        "M12"
+      ]
+    },
+    "quay": {
+      "message_topics": 24,
+      "messages": 24,
+      "branches": 4,
+      "predicted_branches": 4,
+      "branch_status": 4,
+      "branch_dependency": 4,
+      "branch_owner": 4,
+      "main_status": 1,
+      "correct": 4,
+      "predicted": 5,
+      "expected": 4,
+      "missed": [],
+      "extra_sources": [
+        "M1"
+      ]
+    },
+    "cedar": {
+      "message_topics": 24,
+      "messages": 24,
+      "branches": 5,
+      "predicted_branches": 5,
+      "branch_status": 5,
+      "branch_dependency": 5,
+      "branch_owner": 5,
+      "main_status": 1,
+      "correct": 5,
+      "predicted": 5,
+      "expected": 6,
+      "missed": [
+        "M23 Authorise mentor overtime. No budget holder was assigned."
+      ],
+      "extra_sources": []
+    }
+  },
+  "totals": {
+    "message_topics": 72,
+    "messages": 72,
+    "branches": 12,
+    "predicted_branches": 12,
+    "branch_status": 12,
+    "branch_dependency": 12,
+    "branch_owner": 12,
+    "main_status": 3,
+    "correct": 12,
+    "predicted": 14,
+    "expected": 13
+  },
+  "decision_precision": 0.8571,
+  "decision_recall": 0.9231,
+  "decision_f1": 0.8889
+}
