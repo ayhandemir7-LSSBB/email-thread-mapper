@@ -6,9 +6,26 @@
 
 ## Automated checks
 
-**94 of 94 tests passed** on [69074a5](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/commit/69074a575516c52dc917ae0dbc52f489e0279c61) after [PR 9](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/9). The 90 Python tests include 19 new checks for diagnostics and privacy. All four Node tests passed, as did Ruff lint and formatting. Both quick-map reports matched the tracked files exactly.
+**102 of 102 tests passed.** The 97 Python and five Node tests include eight additions since the [94-test release](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/9). They cover printed message boundaries, wrapped addresses, privacy, topic grouping, closing lists, owners, handovers and superseded summaries. Ruff lint and formatting passed. Both v1 reports matched the tracked files exactly.
 
-The test suite runs offline. The separate [live AI check](#live-ai-check) reached a billing error before a brief could be scored.
+The test suite runs offline. The separate [live AI check](#live-ai-check) tests the hosted provider path.
+
+## Numbered PDF check
+
+The owner supplied an 11-page fictional export. We counted its numbered messages independently, checked their dates and senders, then compared the quick map with the printed groups and the final email. Only the aggregate results and newly written synthetic tests are in Git.
+
+| Check | Earlier version | Updated quick map |
+| --- | --- | --- |
+| Message boundaries | 30 entries including a false message from the index | 29 of 29 message bodies and senders matched |
+| Dates | 12 of 29 | 29 of 29 in chronological order |
+| Topic groups | A header was mistaken for a topic | 18 on the main track, six and five on the two side tracks |
+| Closing lists | One open item, no confirmed decisions | Six decisions, five open items and two handovers, each with a link to the closing email |
+
+The export explicitly labels branches and includes the closing lists. This checks recovery of those labels and lists. Inferring the same structure from an unlabelled conversation is a separate task. An incomplete recap can omit earlier decisions. Check every source before acting.
+
+Chromium and WebKit passed the private upload, branch, citation, handover, search and filter checks at 320 × 568, 390 × 844 and 1440 × 900. The screenshot uses a separate fictional gallery example.
+
+<img src="screenshots/printed-map.png" width="300" alt="Gallery opening quick map showing the Access and Lighting branches and an action owner for each">
 
 ## Decision quality
 
@@ -68,9 +85,13 @@ The walkthrough checks for horizontal overflow, visible connectors, side-by-side
 
 ## Live AI check
 
-**Follow-up on 21 December 2026.** After Render [deployed PR 9](https://dashboard.render.com/web/srv-dck3ns8m7kps73bvp1og/deploys/dep-dckjbbc9v7es73bpmvig), sign-in and preview passed for all eight fictional [Main St messages](../examples/main-st.txt). The owner-approved analysis returned no brief. The server recorded `credits_exhausted`, the [category](../app/diagnostics.py) for OpenAI's `credit_balance_exhausted` error. Sign-out and access denial after sign-out passed.
+**Access restored on 21 December 2026.** After the owner added credits, the [hosted workspace](https://email-thread-mapper.onrender.com/workspace) on [365412a](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/commit/365412a88bb3b2e151083bb5d8eab73822965667) returned a Main St brief in 18.5 seconds. All eight messages were represented and all 12 excerpts matched their cited bodies after whitespace normalisation. The configured default was `gpt-6-luna`. The app did not return a model receipt or cost.
 
-**Next step for A1.** The workspace owner should check the [API billing account](https://platform.openai.com/account/billing) for the key's project. After credit is available, a new authorised test must return a brief with verifiable source quotes before A1 can close. Public examples and **Build quick map** remain available. There is no live AI accuracy score yet.
+Comparing cited actions and states with the [reference](../examples/main-st.json) gives three of four matches. The permit requirement appeared in a topic but was missing as an action. The model returned Waiting for the main track, while the reference says Blocked. Two inferred owners were left unspecified. This single example measures coverage separately from owner agreement and the v1 benchmark.
+
+### Earlier credit issue
+
+**Follow-up on 21 December 2026.** After Render [deployed PR 9](https://dashboard.render.com/web/srv-dck3ns8m7kps73bvp1og/deploys/dep-dckjbbc9v7es73bpmvig), sign-in and preview passed for all eight fictional [Main St messages](../examples/main-st.txt). The owner-approved analysis returned no brief. The server recorded `credits_exhausted`, the [category](../app/diagnostics.py) for OpenAI's `credit_balance_exhausted` error. Sign-out and access denial after sign-out passed.
 
 ### Initial check before diagnostics
 

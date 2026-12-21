@@ -57,3 +57,61 @@ def test_runtime_has_no_answer_key():
     js = Path("app/web/draft.js").read_text()
     assert "expected.json" not in js and "fetch(" not in js
     assert not any(key in js.lower() for key in NAMES)
+
+
+def test_closing_lists_match_owners_deadlines_and_exact_evidence():
+    from app.intake import PrintedHeader
+
+    text = (
+        "From: Jules Hall <j@example.invalid>\nDate: Jan 3\nSubject: Office move\nMoving soon.\n"
+        "From: Iris North\nDate: Jan 4\nCan we inspect the roof?\n"
+        "From: Lee Wood\nDate: Jan 5\nThe broadband quote is ready.\n"
+        "From: Jules Hall <j@example.invalid>\nDate: Jan 6\nHere is the recap.\n"
+        "Decisions\n1. Book the lift (Jules)\n2. Quote for broadband approved (Lee)\n"
+        "Handovers\n- Door keys from Lee to Jules\n"
+        "Open items\n- Roof inspection: Iris, by 5 Feb\n"
+        "- Test network: Lee and Jules\n- Find a removal van: Unassigned\nThanks"
+    )
+    thread = read_thread("text", text.encode())
+    for i, (m, label) in enumerate(
+        zip(thread.messages, ["A-main", "B-roof", "C-broadband", "A-main"], strict=True)
+    ):
+        m.printed = PrintedHeader(branch=label, subject=label, reference=f"M{i + 1:02}")
+    brief = quick([thread])[0]
+    assert brief.main.message_ids == ["M1", "M4"]
+    assert [b.message_ids for b in brief.branches] == [["M2"], ["M3"]]
+    assert [(d.state, d.owner) for d in brief.decisions] == [
+        ("Decided", "Jules"),
+        ("Decided", "Lee"),
+        ("Open", "Iris"),
+        ("Open", "Lee and Jules"),
+        ("Open", None),
+    ]
+    assert brief.decisions[1].track_id == brief.branches[1].id
+    assert brief.decisions[2].track_id == brief.branches[0].id
+    assert brief.decisions[2].action == "Roof inspection, by 5 Feb"
+    assert all(d.evidence[0].message_id == "M4" for d in brief.decisions)
+    assert all(d.evidence[0].quote in thread.messages[-1].body for d in brief.decisions)
+
+
+def test_later_reply_takes_precedence_over_an_old_list():
+    t = read_thread(
+        "text",
+        b"From: Jo\nDate: Jan 3\nDecisions\n1. Sell the desk (Jo)\n"
+        b"Open items\n- Key pickup: Jo\nFrom: Kim\nDate: Jan 4\n"
+        b"The sale was revoked.",
+    )
+    b = quick([t])[0]
+    assert len(b.decisions) == 1
+    assert b.decisions[0].state == "Open"
+    assert b.decisions[0].evidence[0].message_id == "M2"
+
+
+def test_list_headings_and_routing_prose_are_not_topics_or_decisions():
+    t = read_thread(
+        "text",
+        b"From: Jo\nDate: Jan 3\nIn reply to: River\nDecisions\n"
+        b"From: Pat\nDate: Jan 4\nIn reply to: Park\nDecisions\n- Which one?",
+    )
+    b = quick([t])[0]
+    assert not b.branches and not b.decisions

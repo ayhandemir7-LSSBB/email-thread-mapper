@@ -56,3 +56,20 @@ test("reopening a decision restores the dependency and keeps sources", () => {
   assert.equal(b.main.status, "Blocked");
   assert.equal(b.branches[0].evidence[0].message_id, "M5");
 });
+
+const { closingLog } = Function(
+  fs.readFileSync("app/web/draft.js", "utf8") + ";return {closingLog}",
+)();
+
+test("a recap keeps transfers separate from decisions and cites the original bullet", () => {
+  const log = closingLog({
+    id: "M12",
+    body: "Decisions made:\n1) Launch approved\nHandovers:\n• Keys from Jo to Kim\n- Budget to Alex\nOpen actions:\n* Send keys: Kim\nThanks",
+  });
+  assert.equal(log.decided.length, 1);
+  assert.equal(log.open.length, 1);
+  assert.equal(log.handovers.length, 2);
+  assert.deepEqual(log.handovers[0].evidence, [
+    { message_id: "M12", quote: "• Keys from Jo to Kim" },
+  ]);
+});

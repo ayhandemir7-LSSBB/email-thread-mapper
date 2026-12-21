@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | Main St example | Authored map paired with eight fictional messages | [Source annotations](../examples/main-st.json). Demonstrates interaction only. |
 | Quick map | Browser rules group messages, identify language patterns and infer owners and decisions | [Rules](../app/web/draft.js) and [synthetic scores](../docs/quality.md). Assess this mode separately under the applicable definition. |
-| Optional model | The server submits reviewed message text to the configured OpenAI model, requests structured output and checks references | [Provider boundary](../app/analysis.py). Model ID can be changed through the environment. Live model accuracy remains unmeasured. |
+| Optional model | The server submits reviewed message text to the configured OpenAI model, requests structured output and checks references | [Provider boundary](../app/analysis.py). Model ID can be changed through the environment. The [live check](../docs/quality.md#live-ai-check) found a missing action despite valid quotes. Real-world accuracy remains unmeasured. |
 | Reviewer | Checks underlying messages, corrects the working view and confirms in the current tab | No autonomous email, payment, task assignment or external approval. Source text can be incomplete. |
 
 **Intended use.** Help a project lead prepare questions for a meeting. An inferred owner is a person to ask. Confirmation means the reviewer has checked this draft.

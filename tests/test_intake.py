@@ -151,3 +151,55 @@ def test_pdf_outlook_without_colons():
 def test_page_numbers_alone_are_not_text():
     with pytest.raises(IntakeError, match="selectable"):
         read_thread("pdf", make_pdf("Page 1 of 1"))
+
+
+def test_numbered_export_skips_index_but_preserves_original_references_and_pages():
+    pdf = make_pdf(
+        "Fictional correspondence\nThread map\nM02 Jo [A-main]\nM01 Sam [B-Site]",
+        "Messages (chronological)\nM02 · Building move\nFrom: Jo\nTo: Sam <s@example.invalid>,",
+        "Lee <l@example.invalid>\nCc: Pat <p@example.invalid>,\nAsh <a@example.invalid>\n"
+        "Date: 2026-03-01 09:00\nIn reply to: (new thread) · Branch: A-main · Tags: intro\n"
+        "Attachments: drawing.pdf\nThe move is planned.\nM01 · Gate access\nFrom: Sam",
+        "Date: 2026-03-02 12:00\nIn reply to: M02 · Branch: B-Site · Tags: follow-up\n"
+        "Book the gate.\nM99 · Just a line of prose",
+    )
+    thread = read_thread("pdf", pdf)
+    first, second = thread.messages
+    assert thread.subject == "Building move" and not thread.warnings
+    assert (first.id, first.sender, first.date, first.pages) == (
+        "M1",
+        "Jo",
+        "2026-03-01 09:00",
+        [2, 3],
+    )
+    assert first.body == "The move is planned."
+    assert first.printed.reference == "M02" and first.printed.branch == "A-main"
+    assert (second.printed.reference, second.printed.reply_to) == ("M01", "M02")
+    assert second.printed.subject == "Gate access" and second.pages == [3, 4]
+    assert second.body == "Book the gate.\nM99 · Just a line of prose"
+
+
+def test_printed_recipients_need_a_confirming_header():
+    pdf = make_pdf(
+        "From: Sam\nTo: Ben,\nBea <bea@example.invalid>\nSent: 1 Mar 2025\n"
+        "Please call.\nFrom: Lee\nDate: 2 Mar 2025\nTo: Sam\n"
+        "Write to help@example.invalid for support.\nThread map\nMessages (chronological)\n"
+        "M03 · Flight\nFrom: Pat\nDate: 3 Mar 2025\nLanding soon."
+    )
+    a, b, c = read_thread("pdf", pdf).messages
+    assert a.date == "1 Mar 2025" and a.body == "Please call."
+    assert (
+        b.body == "Write to help@example.invalid for support.\nThread map\nMessages (chronological)"
+    )
+    assert c.body == "Landing soon."
+
+
+def test_unmarked_intro_and_routing_prose_are_not_discarded():
+    pdf = make_pdf(
+        "Review this round.\nM28 · Workshop\nFrom: Alex\nDate: May 3\n"
+        "In reply to: your question about the schedule.\nAttachments: none"
+    )
+    intro, mail = read_thread("pdf", pdf).messages
+    assert intro.body == "Review this round."
+    assert mail.printed.branch is None and mail.body.startswith("In reply to:")
+    assert mail.body.endswith("Attachments: none")

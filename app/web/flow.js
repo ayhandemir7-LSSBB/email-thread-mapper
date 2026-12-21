@@ -222,13 +222,15 @@ async function prepareMap(data, activity) {
     branches,
   );
   const findings = quick ? groups.map(topicSignal) : null;
+  const { decisions, handovers, fromLog } = quick
+    ? quickActions(thread, findings)
+    : { decisions: data.brief.decisions, handovers: [] };
   const tracks = quick ? findings.slice(1).map((f) => f.track) : branches;
   await activity.phase(
     2,
     tracks.filter((t) => t.status === "Blocked").length + " blocked branches",
     tracks,
   );
-  const decisions = quick ? findings.flatMap(decisionsFor) : data.brief.decisions;
   await activity.phase(
     3,
     decisions.filter((d) => d.owner).length + " of " + decisions.length + " decisions with owners",
@@ -241,26 +243,30 @@ async function prepareMap(data, activity) {
     ranked.open.length + " open · " + ranked.done.length + " decided",
     tracks,
   );
-  return { ...data, brief, quick };
+  return { ...data, brief, quick, handovers, fromLog };
 }
 
-function mapNode(t, index) {
+function mapNode(t, index, open) {
   const n = t.message_ids.length;
   const word = t.status.toLowerCase();
+  const actions = open.filter((d) => d.track_id === t.id);
+  const owner =
+    t.owner ||
+    (actions.length === 1 && actions[0].owner ? "Action · " + actions[0].owner : "Unassigned");
   return (
     '<button class="branch-node route-' +
     word +
     '" data-branch="' +
     index +
     '" aria-label="' +
-    esc([t.title, t.status, t.owner || "Owner unknown", n + " emails"].join(", ")) +
+    esc([t.title, t.status, owner, n + " emails"].join(", ")) +
     '">' +
     '<span class="stop-symbol">' +
     icon(word, 21) +
     "</span><strong>" +
     esc(t.title) +
     '</strong><span class="node-owner">' +
-    esc(t.owner || "Unassigned") +
+    esc(owner) +
     '</span><span class="node-state">' +
     esc(t.status) +
     '</span><span class="node-total">' +
@@ -304,7 +310,7 @@ function treeMarkup(brief, ranked) {
       ? '<div class="branch-grid" data-count="' +
         branches.length +
         '">' +
-        branches.map((t, i) => mapNode(t, i + 1)).join("") +
+        branches.map((t, i) => mapNode(t, i + 1, ranked.open)).join("") +
         "</div>"
       : '<p class="solo">No distinct side topics found. Tap the main conversation to inspect the messages.</p>') +
     '<button class="terminus route-' +
@@ -637,7 +643,15 @@ function drawInbox() {
   const messages = session.thread.messages.filter(
     (m) =>
       (!onlySaved || favourites.has(m.id)) &&
-      [m.sender, m.body, m.id, m.date].some((t) => t?.toLowerCase().includes(term)),
+      [
+        m.sender,
+        m.body,
+        m.id,
+        m.date,
+        m.printed?.subject,
+        m.printed?.reference,
+        m.printed?.branch,
+      ].some((t) => t?.toLowerCase().includes(term)),
   );
   q("#hits").textContent = messages.length + " of " + session.thread.messages.length;
   target.innerHTML =
@@ -781,7 +795,7 @@ function bindConfirmation() {
   button.oncontextmenu = (e) => e.preventDefault();
 }
 function renderMap() {
-  const { thread, brief, demo, quick, fictional } = session;
+  const { thread, brief, demo, quick, fictional, handovers = [] } = session;
   const { blockers, open, next, done } = plan(brief);
   scrollCleanup?.();
   const type = demo
@@ -837,7 +851,11 @@ function renderMap() {
     "<aside>" +
     summary +
     (quick
-      ? '<div class="rule-note"><b>Quick map · check against the emails</b><p>Topics and decisions are suggested by text patterns. Missing headings and indirect replies can cause mistakes. No AI was used.</p></div>'
+      ? '<div class="rule-note"><b>Quick map · check against the emails</b><p>' +
+        (session.fromLog
+          ? "Decisions and open items come from the last email’s lists. Check earlier messages for missing details."
+          : "Topics and decisions are suggested by text patterns. Missing headings and indirect replies can cause mistakes.") +
+        " No AI was used.</p></div>"
       : "") +
     '<section class="mini-actions"><div class="line"><h2>Open decisions</h2><button class="inline-link" id="all-actions">See all ' +
     icon("right", 16) +
@@ -876,6 +894,13 @@ function renderMap() {
     done.length +
     "</h3>" +
     (done.map((d, i) => decisionRow(d, i)).join("") || "<p>No approvals identified.</p>") +
+    (handovers.length
+      ? '<section class="handovers"><h3>Handovers · ' +
+        handovers.length +
+        "</h3>" +
+        handovers.map((h) => "<p>" + esc(h.text) + " " + sourceButtons(h) + "</p>").join("") +
+        "</section>"
+      : "") +
     "</div>" +
     reviewControl() +
     "</section>" +
