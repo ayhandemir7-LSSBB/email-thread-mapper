@@ -464,12 +464,6 @@ body,
   color: #922b26;
   background: #fce5de;
 }
-.etm .spine {
-  max-width: 420px;
-  margin: 22px auto 0;
-  text-align: center;
-  position: relative;
-}
 .etm .station {
   text-align: left;
   background: #fff;
@@ -496,96 +490,6 @@ body,
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow-wrap: anywhere;
-}
-.etm .station:before,
-.etm .terminus:before,
-.etm .outcome:before,
-.etm .track h3:before {
-  content: "";
-  position: absolute;
-  width: 3px;
-  height: 15px;
-  background: #345f94;
-  left: 50%;
-  bottom: 100%;
-}
-.etm .station,
-.etm .outcome {
-  margin-top: 14px;
-}
-.etm .rails {
-  display: grid;
-  grid-template-columns: repeat(var(--tracks), minmax(155px, 1fr));
-  gap: 12px;
-  overflow-x: auto;
-  padding: 28px 0 8px;
-}
-.etm .track {
-  display: flex;
-  flex-direction: column;
-  position: relative;
-}
-.etm .track:before {
-  content: "";
-  position: absolute;
-  top: -15px;
-  left: -6px;
-  right: -6px;
-  height: 3px;
-  background: #345f94;
-}
-.etm .track:first-child:before {
-  left: 50%;
-}
-.etm .track:last-child:before {
-  right: calc(50% - 3px);
-}
-.etm .track h3 {
-  position: relative;
-  color: white;
-  background: var(--blue);
-  font-size: 14px;
-  padding: 9px;
-  border-radius: 9px;
-  text-align: center;
-}
-.etm .track h3 span {
-  opacity: 0.78;
-  margin-right: 6px;
-}
-.etm .spine:after {
-  content: "";
-  width: 3px;
-  position: absolute;
-  left: 50%;
-  height: 14px;
-  background: #345f94;
-  top: 100%;
-}
-.etm .stops {
-  flex: 1;
-  background: linear-gradient(#345f94, #345f94) center / 3px 100% no-repeat;
-}
-.etm .outcome {
-  position: relative;
-  border-radius: 10px;
-  padding: 12px;
-  font-size: 13px;
-  min-height: 157px;
-}
-.etm .outcome p {
-  margin: 6px 0;
-  color: var(--navy);
-}
-.etm .outcome .signal {
-  padding: 0;
-}
-.etm .terminus {
-  margin-top: 14px;
-  padding: 14px;
-  background: #edf3fb;
-  border-radius: 11px;
-  position: relative;
 }
 .etm .meta {
   flex-wrap: wrap;
@@ -719,27 +623,6 @@ body,
     font-size: 10px;
     padding: 4px;
   }
-  .etm .rails {
-    display: flex;
-    flex-direction: column;
-    border-left: 3px solid #345f94;
-    padding: 12px 0 10px 12px;
-    margin: 0 0 0 8px;
-    overflow: visible;
-  }
-  .etm .track:before,
-  .etm .track:first-child:before {
-    top: 17px;
-    left: -13px;
-    width: 14px;
-  }
-  .etm .track h3:before,
-  .etm .spine:after {
-    display: none;
-  }
-  .etm .outcome {
-    min-height: 0;
-  }
   .etm .mini {
     margin-top: 24px;
   }
@@ -750,9 +633,6 @@ body,
 .etm .edit {
   margin-left: auto;
   font-weight: 650;
-}
-.etm .outcome > .edit {
-  margin-top: 7px;
 }
 .etm dialog h2 {
   margin: 8px 0 16px;
@@ -853,16 +733,6 @@ body#mapper {
   display: inline-block;
   margin-top: 20px;
   font-size: 14px;
-}
-.etm .demo-guide {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 5px 16px;
-  font-size: 14px;
-}
-.etm .demo-guide a {
-  white-space: nowrap;
 }
 @media (max-width: 500px) {
   .etm[data-mode] .wordmark {

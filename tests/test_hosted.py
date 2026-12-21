@@ -183,3 +183,18 @@ def test_login_rate_limit(client, config):
     for _ in range(30):
         assert client.post("/login", data={"code": "incorrect"}).status_code == 401
     assert client.post("/login", data={"code": config}).status_code == 429
+
+
+@pytest.mark.parametrize("slug", ["harbour", "quay", "cedar"])
+def test_public_long_examples_are_fixed_and_downloadable(client, slug):
+    from app.intake import read_thread
+
+    result = client.get("/api/examples/" + slug).json()
+    assert result["fictional"] and len(result["thread"]["messages"]) == 24
+    assert "brief" not in result and "expected" not in result
+    attachment = client.get("/assets/" + slug + ".eml")
+    assert attachment.headers["content-type"].startswith("message/rfc822")
+    assert read_thread("eml", attachment.content).model_dump() == result["thread"]
+    assert client.post("/api/examples/" + slug, content=b"synthetic").status_code == 405
+    assert client.get("/api/examples/expected.json").status_code == 404
+    assert client.get("/assets/expected.json").status_code == 404
