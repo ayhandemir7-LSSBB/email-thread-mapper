@@ -4,6 +4,12 @@
 
 **What passed.** The app recovered all 72 source messages in three file formats. The quick map matched every reference decision on the structured development set. Removing topic labels lowered decision F1 to **80%**. The first improvement target is grouping related replies without explicit headings.
 
+## Automated checks
+
+**94 of 94 tests passed** on [69074a5](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/commit/69074a575516c52dc917ae0dbc52f489e0279c61) after [PR 9](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/9). The 90 Python tests include 19 new checks for diagnostics and privacy. All four Node tests passed, as did Ruff lint and formatting. Both quick-map reports matched the tracked files exactly.
+
+The test suite runs offline. The separate [live AI check](#live-ai-check) reached a billing error before a brief could be scored.
+
 ## Decision quality
 
 Each reference pairs a topic with a source message, state and owner. Matching is one-to-one. The score does not evaluate wording, whether the proposed first call is best, or the real-world truth of an email. [Full matching rules](evaluation.md#three-long-threads)
@@ -24,6 +30,8 @@ Each reference pairs a topic with a source message, state and owner. Matching is
 The full set matched 12/12 branch states, owners and dependency flags. The harder run matched 10/12 on each of those checks. Both got all three main statuses right. The cases were used to develop the rules. Removing labels tests sensitivity on the same emails. A fresh, independently annotated set and an approved model run are still needed.
 
 ## Release check
+
+The table below preserves the original PR 6 results. See [automated checks](#automated-checks) for the latest counts.
 
 [PR 6](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/pull/6) · [Application commit 9d608d1](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/commit/9d608d12dc2102420894b1fc3b949fc1a2af8b82) · [Live app](https://email-thread-mapper.onrender.com/)
 
@@ -60,6 +68,12 @@ The walkthrough checks for horizontal overflow, visible connectors, side-by-side
 
 ## Live AI check
 
+**Follow-up on 21 December 2026.** After Render [deployed PR 9](https://dashboard.render.com/web/srv-dck3ns8m7kps73bvp1og/deploys/dep-dckjbbc9v7es73bpmvig), sign-in and preview passed for all eight fictional [Main St messages](../examples/main-st.txt). The owner-approved analysis returned no brief. The server recorded `credits_exhausted`, the [category](../app/diagnostics.py) for OpenAI's `credit_balance_exhausted` error. Sign-out and access denial after sign-out passed.
+
+**Next step for A1.** The workspace owner should check the [API billing account](https://platform.openai.com/account/billing) for the key's project. After credit is available, a new authorised test must return a brief with verifiable source quotes before A1 can close. Public examples and **Build quick map** remain available. There is no live AI accuracy score yet.
+
+### Initial check before diagnostics
+
 On 21 December 2026 the Frankfurt service was running [d022e26](https://github.com/ayhandemir7-LSSBB/email-thread-mapper/commit/d022e26d0eb78d9b5aaccd20dc1cb67d1c83ab18). Render reported the [settings deployment](https://dashboard.render.com/web/srv-dck3ns8m7kps73bvp1og/deploys/dep-dckdn7l6e07s73fnc1vg) live.
 
 | Test | Result |
@@ -69,7 +83,7 @@ On 21 December 2026 the Frankfurt service was running [d022e26](https://github.c
 | Preview | The sample, PDF, EML and pasted text each returned all eight Main St messages. AI was available for the three private inputs and disabled for the sample shortcut. |
 | Optional AI | One owner-approved request used [eight fictional messages](../examples/main-st.txt). The app returned HTTP 400 without a brief. Its generic error did not identify an upstream status or cause. No model quality score was computed. |
 
-The service detects a configured key before it knows whether the provider will accept a request. The provider code uses the default model unless the deployment overrides it. The offline SDK check accepted a simulated structured response. Only a successful live response can confirm end-to-end access. Use [the hosting guide](hosting.md#verify-the-live-service) for follow-up.
+The workspace checks for a configured key before a provider call. The [hosting guide](hosting.md#verify-the-live-service) explains how to check live access separately.
 
 ### Diagnostic coverage
 
