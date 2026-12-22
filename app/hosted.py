@@ -131,6 +131,8 @@ def create_app() -> Starlette:
             b"\n".join((WEB / f).read_bytes() for f in ("style.css", "flow.css")),
             "text/css",
         ),
+        "favicon.png": ((WEB / "favicon.png").read_bytes(), "image/png"),
+        "apple-touch-icon.png": ((WEB / "apple-touch-icon.png").read_bytes(), "image/png"),
         "icon.svg": ((WEB / "icon.svg").read_bytes(), "image/svg+xml"),
         "main-st.pdf": ((EXAMPLES / "main-st.pdf").read_bytes(), "application/pdf"),
     }
@@ -297,7 +299,9 @@ def create_app() -> Starlette:
         return JSONResponse({"status": "ok"})
 
     async def asset(request: Request) -> Response:
-        name = request.path_params["filename"]
+        name = request.path_params.get("filename", request.url.path.lstrip("/"))
+        if name == "favicon.ico":
+            name = "favicon.png"
         if name not in assets:
             raise HTTPException(404)
         content, kind = assets[name]
@@ -312,6 +316,9 @@ def create_app() -> Starlette:
             Route("/workspace", workspace),
             Route("/login", login, methods=["POST"]),
             Route("/logout", logout, methods=["POST"]),
+            Route("/favicon.ico", asset),
+            Route("/favicon.png", asset),
+            Route("/apple-touch-icon.png", asset),
             Route("/assets/{filename}", asset),
             Route("/api/demo", demo),
             Route("/api/examples/{slug}", case),

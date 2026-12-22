@@ -218,3 +218,16 @@ def test_public_long_examples_are_fixed_and_downloadable(client, slug):
     assert client.post("/api/examples/" + slug, content=b"synthetic").status_code == 405
     assert client.get("/api/examples/expected.json").status_code == 404
     assert client.get("/assets/expected.json").status_code == 404
+
+
+def test_public_bookmark_icons(client):
+    for path in ("/", "/workspace"):
+        head = client.get(path).text.split("</head>")[0]
+        assert 'href="/apple-touch-icon.png?v=2"' in head
+        assert 'href="/favicon.png?v=2"' in head
+    for name, size in (("favicon.png", 64), ("favicon.ico", 64), ("apple-touch-icon.png", 180)):
+        response = client.get("/" + name)
+        assert response.status_code == 200
+        assert response.headers["content-type"] == "image/png"
+        assert response.content.startswith(b"\x89PNG")
+        assert response.content[16:24] == size.to_bytes(4, "big") * 2
