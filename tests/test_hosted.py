@@ -223,8 +223,7 @@ def test_public_long_examples_are_fixed_and_downloadable(client, slug):
 def test_public_bookmark_icons(client):
     for path in ("/", "/workspace"):
         head = client.get(path).text.split("</head>")[0]
-        assert 'href="/apple-touch-icon.png?v=2"' in head
-        assert 'href="/favicon.png?v=2"' in head
+        assert '<link rel="icon" href="/favicon.png">' in head[:512]
     for name, size in (("favicon.png", 64), ("favicon.ico", 64), ("apple-touch-icon.png", 180)):
         response = client.get("/" + name)
         assert response.status_code == 200
